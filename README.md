@@ -1,6 +1,8 @@
 # GearPick — Zero-Stock Storefront
 
-A single-file static storefront for gear comparison content and instant-download digital kits.
+A single-file static storefront: a zero-stock global curation catalogue. Five categories — tech & gear,
+home & living, outdoor & sports, digital & AI kits — all built the same way: the products people search
+for, the numbers that decide the purchase, and a plain "skip it if". No inventory, no shipping, no returns.
 
 **Live:** https://janus1209-luke.github.io/gear-pick-store/
 **Stack:** one `index.html` — no build step, no framework, no external CDN, no analytics.
@@ -37,14 +39,17 @@ Consequences that shape every page here:
 
 | Section | Anchor | Notes |
 |---|---|---|
-| Hero + quick verdict | — | KR/EN, dark/light, sticky header |
+| Hero + category shortlists | — | KR/EN, dark/light, sticky header |
 | Operating principle | `#principle` | Track A / Track B, what we refuse to list |
-| Power station comparison | `#compare` | BLUETTI AC180 / EcoFlow DELTA 3 Plus / Anker SOLIX C1000 Gen 2 |
-| Camping shelters | `#camping` | Fit checklist + 3 affiliate slots |
-| MTB brakes & computers | `#mtb` | Compatibility checklists + 2 slots |
-| Golf rangefinders | `#golf` | 3 tier slots |
-| Digital kits | `#digital` | 3 kits + bundle, preview modal, consent-gated checkout |
-| Affiliate disclosure | `#disclosure` | Amazon Associates / Coupang Partners / AliExpress statements |
+| Category doors | `#categories` | Tech & gear / Home & living / Outdoor & sports / Digital & AI kits |
+| Tech & gear | `#tech` | Charger, ANC headphones, portable SSD — 3 slots, checks per slot |
+| Home & living | `#home` | Robot vacuum, air purifier, espresso — 3 slots, consumable cost first |
+| Power station comparison | `#compare` | BLUETTI AC180 / EcoFlow DELTA 3 Plus / Anker SOLIX C1000 Gen 2 (Outdoor & sports 03) |
+| Camping shelters | `#camping` | Fit checklist + 3 affiliate slots (04) |
+| MTB brakes & computers | `#mtb` | Compatibility checklists + 2 slots (05) |
+| Golf rangefinders | `#golf` | 3 tier slots (06) |
+| Digital kits | `#digital` | 3 kits + bundle, preview modal, consent-gated checkout (07) |
+| Affiliate disclosure | `#disclosure` | Amazon Associates / Coupang Partners / AliExpress statements (08) |
 | FAQ | `#faq` | Mirrored in FAQPage JSON-LD |
 
 ### Affiliate slots
@@ -60,6 +65,12 @@ To go live, replace `href="#"` with the tracked URL and keep the slot name uncha
 
 | Slot | Product type |
 |---|---|
+| `tech-usbc-charger-140w` | 140W USB-C PD charger |
+| `tech-anc-headphones` | Noise-cancelling headphones |
+| `tech-portable-ssd-2tb` | 2TB portable SSD |
+| `home-robot-vacuum` | Robot vacuum |
+| `home-air-purifier` | Air purifier |
+| `home-espresso-machine` | Espresso machine |
 | `power-bluetti-ac180` | BLUETTI AC180 |
 | `power-ecoflow-delta3plus` | EcoFlow DELTA 3 Plus |
 | `power-anker-solix-c1000-g2` | Anker SOLIX C1000 Gen 2 |
@@ -73,7 +84,9 @@ To go live, replace `href="#"` with the tracked URL and keep the slot name uncha
 | `golf-rangefinder-premium` | Premium rangefinder |
 
 Digital products use `data-buy="finance|ai|outdoor|bundle"` and `data-preview="…"` instead, so
-checkout links are wired in one place (`#checkoutBtn` handler).
+checkout links are wired in one place: the `CHECKOUT` map beside the `#checkoutBtn` handler.
+The finance kit is live at https://janusphere2.gumroad.com/l/finance-fcst-kit; a kit with no entry
+in the map keeps the "not connected yet" notice.
 
 ---
 

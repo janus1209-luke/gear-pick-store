@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>1,000Wh Power Stations Compared (2026) — GearPick</title>
-<meta name="description" content="BLUETTI AC180 vs EcoFlow DELTA 3 Plus vs Anker SOLIX C1000 Gen 2: real specs, cost per Wh, who each one fits, and which camp/MTB/golf gear is worth it. Zero-inventory curation plus instant-download digital kits.">
+<title>GearPick — Zero-stock global curation: tech, home, outdoor &amp; digital kits</title>
+<meta name="description" content="GearPick curates what people actually search for across US, Korean and global retailers — tech and gear, home and living, outdoor and sports, plus instant-download digital kits. Comparisons built on manufacturer specs, with a plain skip-it-if for every pick. No stock held, no returns handled. Includes the 1,000Wh power station comparison, camping shelters, MTB parts and golf rangefinders.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="GearPick">
 <!-- Live URL: GitHub Pages (main / root). If a custom domain is added later, update canonical + hreflang + og:url here. -->
@@ -15,14 +15,14 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GearPick">
-<meta property="og:title" content="1,000Wh Power Stations Compared (2026) — GearPick">
-<meta property="og:description" content="Three 1kWh stations, one table, no sponsored winner. Plus zero-stock digital kits for finance, AI work, and outdoor planning.">
+<meta property="og:title" content="GearPick — the whole catalogue, narrowed to what's worth buying">
+<meta property="og:description" content="Tech and gear, home and living, outdoor and sports, digital kits — curated from what people actually search for. No stock held, no returns handled, every affiliate link disclosed.">
 <meta property="og:url" content="https://janus1209-luke.github.io/gear-pick-store/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="1,000Wh Power Stations Compared (2026) — GearPick">
-<meta name="twitter:description" content="BLUETTI AC180 vs EcoFlow DELTA 3 Plus vs Anker SOLIX C1000 Gen 2 — specs, $/Wh, and who should skip each one.">
+<meta name="twitter:title" content="GearPick — global curation, zero stock, zero returns">
+<meta name="twitter:description" content="Five categories, one rule: only what does not create inventory or returns. Comparisons on maker specs, plus instant-download digital kits.">
 <meta name="theme-color" content="#0f3d2e" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0f0d" media="(prefers-color-scheme: dark)">
 
@@ -313,6 +313,23 @@
   .bundle h3{font-size:17px; color:var(--ink)}
   .bundle p{margin:4px 0 0; font-size:13px; color:var(--ink-soft)}
 
+  /* ---------- category doors ---------- */
+  .cat-grid{display:grid; gap:16px; margin-top:24px}
+  @media (min-width:700px){ .cat-grid{grid-template-columns:1fr 1fr} }
+  @media (min-width:1080px){ .cat-grid{grid-template-columns:repeat(4,1fr)} }
+  .cat{
+    display:flex; flex-direction:column; gap:9px; text-decoration:none; color:inherit;
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px; transition:border-color .15s ease, transform .15s ease;
+  }
+  .cat:hover{border-color:var(--line-strong); transform:translateY(-2px)}
+  .cat .cat-k{font-family:var(--mono); font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--accent)}
+  .cat h3{font-size:17px; color:var(--ink)}
+  .cat p{margin:0; font-size:12.5px; color:var(--ink-soft)}
+  .cat .cat-go{margin-top:6px; font-family:var(--mono); font-size:11px; color:var(--ink-soft)}
+  a.hero-stat{text-decoration:none; color:inherit}
+  a.hero-stat:hover b{color:var(--accent)}
+
   /* ---------- steps ---------- */
   .steps{display:grid; gap:14px; counter-reset:s; margin-top:24px}
   @media (min-width:820px){ .steps{grid-template-columns:repeat(4,1fr)} }
@@ -430,11 +447,11 @@
     </a>
 
     <nav class="nav" aria-label="Primary">
-      <a href="#compare"><span class="lang-en">Compare</span><span class="lang-ko">비교표</span></a>
-      <a href="#camping"><span class="lang-en">Camping</span><span class="lang-ko">캠핑</span></a>
-      <a href="#mtb"><span class="lang-en">MTB</span><span class="lang-ko">MTB</span></a>
-      <a href="#golf"><span class="lang-en">Golf</span><span class="lang-ko">골프</span></a>
-      <a href="#digital"><span class="lang-en">Digital kits</span><span class="lang-ko">디지털 상품</span></a>
+      <a href="#categories"><span class="lang-en">All categories</span><span class="lang-ko">전체</span></a>
+      <a href="#tech"><span class="lang-en">Tech &amp; gear</span><span class="lang-ko">테크·장비</span></a>
+      <a href="#home"><span class="lang-en">Home &amp; living</span><span class="lang-ko">홈·리빙</span></a>
+      <a href="#compare"><span class="lang-en">Outdoor &amp; sports</span><span class="lang-ko">아웃도어·스포츠</span></a>
+      <a href="#digital"><span class="lang-en">Digital &amp; AI kits</span><span class="lang-ko">디지털·AI</span></a>
       <a href="#disclosure"><span class="lang-en">Disclosure</span><span class="lang-ko">제휴 고지</span></a>
     </nav>
 
@@ -457,11 +474,11 @@
   </div>
   <div class="mobile-nav" id="mobileNav" data-open="false">
     <ul>
-      <li><a href="#compare"><span class="lang-en">Compare</span><span class="lang-ko">비교표</span></a></li>
-      <li><a href="#camping"><span class="lang-en">Camping</span><span class="lang-ko">캠핑</span></a></li>
-      <li><a href="#mtb"><span class="lang-en">MTB</span><span class="lang-ko">MTB</span></a></li>
-      <li><a href="#golf"><span class="lang-en">Golf</span><span class="lang-ko">골프</span></a></li>
-      <li><a href="#digital"><span class="lang-en">Digital kits</span><span class="lang-ko">디지털 상품</span></a></li>
+      <li><a href="#categories"><span class="lang-en">All categories</span><span class="lang-ko">전체</span></a></li>
+      <li><a href="#tech"><span class="lang-en">Tech &amp; gear</span><span class="lang-ko">테크·장비</span></a></li>
+      <li><a href="#home"><span class="lang-en">Home &amp; living</span><span class="lang-ko">홈·리빙</span></a></li>
+      <li><a href="#compare"><span class="lang-en">Outdoor &amp; sports</span><span class="lang-ko">아웃도어·스포츠</span></a></li>
+      <li><a href="#digital"><span class="lang-en">Digital &amp; AI kits</span><span class="lang-ko">디지털·AI</span></a></li>
       <li><a href="#disclosure"><span class="lang-en">Disclosure</span><span class="lang-ko">제휴 고지</span></a></li>
     </ul>
   </div>
@@ -474,38 +491,83 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="kicker"><span class="lang-en">Independent buying guide · Updated 15 Dec 2026</span><span class="lang-ko">독립 구매 가이드 · 2026년 12월 15일 갱신</span></p>
+        <p class="kicker"><span class="lang-en">Independent buying guide · Global catalogue · Updated 15 Dec 2026</span><span class="lang-ko">독립 구매 가이드 · 글로벌 카탈로그 · 2026년 12월 15일 갱신</span></p>
         <h1>
-          <span class="lang-en">1,000Wh power stations, settled in one page.</span>
-          <span class="lang-ko">1000Wh 파워뱅크, 이 한 페이지에서 끝냅니다.</span>
+          <span class="lang-en">The whole catalogue, narrowed to what's worth buying.</span>
+          <span class="lang-ko">전 세계 카탈로그를, 살 만한 것만 남겼습니다.</span>
         </h1>
         <p class="lede">
-          <span class="lang-en">Three stations most people actually shortlist, compared on the numbers that decide whether you keep it: capacity, real output, recharge time, weight, and cost per watt-hour. No sponsored winner.</span>
-          <span class="lang-ko">실제로 후보에 오르는 3종을, 살아남을지를 결정하는 숫자로만 비교했습니다. 용량·실출력·충전 시간·무게·Wh당 단가. 광고비를 낸 제품을 1등으로 올리지 않습니다.</span>
+          <span class="lang-en">Tech and gear, home and living, outdoor and sports, digital kits — curated from what people actually search for across US, Korean and global retailers. We compare on the numbers that decide whether you keep it, and we hold no stock: the retailer ships it, the retailer takes it back.</span>
+          <span class="lang-ko">테크·장비, 홈·리빙, 아웃도어·스포츠, 디지털 키트까지 — 미국·한국·글로벌 판매처에서 사람들이 실제로 찾는 상품을 골라 모았습니다. 살아남을지를 결정하는 숫자로 비교하고, 재고는 갖지 않습니다. 배송도 반품도 판매처가 맡습니다.</span>
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#compare"><span class="lang-en">Jump to the comparison</span><span class="lang-ko">비교표 바로 보기</span></a>
+          <a class="btn btn-primary" href="#categories"><span class="lang-en">Browse the catalogue</span><span class="lang-ko">카테고리 둘러보기</span></a>
           <a class="btn btn-ghost" href="#digital"><span class="lang-en">Instant-download kits</span><span class="lang-ko">디지털 상품 보기</span></a>
         </div>
         <ul class="chips">
-          <li class="chip"><span class="lang-en">No stock held</span><span class="lang-ko">재고 보유 0</span></li>
-          <li class="chip"><span class="lang-en">No returns handled by us</span><span class="lang-ko">반품 처리 0</span></li>
-          <li class="chip"><span class="lang-en">Specs verified against maker pages</span><span class="lang-ko">제조사 페이지로 스펙 확인</span></li>
-          <li class="chip"><span class="lang-en">KR / EN</span><span class="lang-ko">한국어 / English</span></li>
+          <li class="chip"><span class="lang-en">Zero stock held</span><span class="lang-ko">재고 보유 0</span></li>
+          <li class="chip"><span class="lang-en">Zero returns handled</span><span class="lang-ko">반품 처리 0</span></li>
+          <li class="chip"><span class="lang-en">Specs checked against maker pages</span><span class="lang-ko">제조사 페이지로 스펙 확인</span></li>
+          <li class="chip"><span class="lang-en">Every affiliate link disclosed</span><span class="lang-ko">모든 제휴 링크 고지</span></li>
         </ul>
       </div>
 
-      <aside class="hero-card" aria-label="Quick verdict">
-        <h3><span class="lang-en">Quick verdict</span><span class="lang-ko">한 줄 결론</span></h3>
-        <div class="hero-stat"><span><span class="lang-en">Best value</span><span class="lang-ko">가성비 1위</span></span><b>BLUETTI AC180 · $499</b></div>
-        <div class="hero-stat"><span><span class="lang-en">Best for long stays</span><span class="lang-ko">연박·장박 1위</span></span><b>DELTA 3 Plus · $719</b></div>
-        <div class="hero-stat"><span><span class="lang-en">Lightest</span><span class="lang-ko">가장 가벼움</span></span><b>SOLIX C1000 G2 · 11.3kg</b></div>
-        <div class="hero-stat"><span><span class="lang-en">Lowest $/Wh</span><span class="lang-ko">Wh당 최저가</span></span><b>$0.43</b></div>
+      <aside class="hero-card" aria-label="This week's shortlists">
+        <h3><span class="lang-en">This week's shortlists</span><span class="lang-ko">이번 주 쇼트리스트</span></h3>
+        <a class="hero-stat" href="#tech"><span><span class="lang-en">Tech &amp; gear</span><span class="lang-ko">테크·장비</span></span><b>3 slots</b></a>
+        <a class="hero-stat" href="#home"><span><span class="lang-en">Home &amp; living</span><span class="lang-ko">홈·리빙</span></span><b>3 slots</b></a>
+        <a class="hero-stat" href="#compare"><span><span class="lang-en">Outdoor &amp; sports</span><span class="lang-ko">아웃도어·스포츠</span></span><b>11 slots</b></a>
+        <a class="hero-stat" href="#digital"><span><span class="lang-en">Digital &amp; AI kits</span><span class="lang-ko">디지털·AI 키트</span></span><b>3 kits · from $15</b></a>
         <p class="hero-note">
-          <span class="lang-en">US list prices, 120V models, checked December 2026. Korean 220V pricing differs — see the note under the table.</span>
-          <span class="lang-ko">미국 정가·120V 모델 기준, 2026년 12월 확인. 국내 220V 정가는 다르므로 표 아래 안내를 보세요.</span>
+          <span class="lang-en">Every price sits next to the month we checked it, and US and Korean prices never share a table.</span>
+          <span class="lang-ko">모든 가격에는 확인한 달을 함께 적고, 미국 가격과 국내 가격은 한 표에 섞지 않습니다.</span>
         </p>
       </aside>
+    </div>
+  </section>
+
+  <!-- ================= CATEGORIES ================= -->
+  <section class="section" id="categories">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="lang-en">All categories</span><span class="lang-ko">전체 카테고리</span></p>
+        <h2><span class="lang-en">Four doors. Everything behind them has been checked.</span><span class="lang-ko">네 개의 문, 문 뒤의 것은 모두 확인했습니다.</span></h2>
+        <p>
+          <span class="lang-en">Every category is built the same way: the products people search for most, the three numbers that decide the purchase, and a plain "skip it if". The retailer holds the stock, ships the box and takes the return — the checking is the part we do.</span>
+          <span class="lang-ko">모든 카테고리가 같은 방식으로 만들어집니다. 사람들이 가장 많이 찾는 상품, 구매를 결정하는 세 가지 숫자, 그리고 솔직한 "이럴 땐 사지 마세요". 재고·배송·반품은 판매처가 맡고, 확인은 우리가 합니다.</span>
+        </p>
+      </div>
+
+      <div class="cat-grid">
+        <a class="cat" href="#tech">
+          <span class="cat-k">01 · Tech</span>
+          <h3><span class="lang-en">Tech &amp; Gear</span><span class="lang-ko">테크·장비</span></h3>
+          <p><span class="lang-en">Chargers, storage, audio — the buys that fail quietly.</span><span class="lang-ko">충전기·저장장치·오디오 — 조용히 실패하는 구매.</span></p>
+          <span class="cat-go">3 slots →</span>
+        </a>
+        <a class="cat" href="#home">
+          <span class="cat-k">02 · Home</span>
+          <h3><span class="lang-en">Home &amp; Living</span><span class="lang-ko">홈·리빙</span></h3>
+          <p><span class="lang-en">Cleaning, air, coffee — appliances you keep for years.</span><span class="lang-ko">청소·공기·커피 — 몇 년을 쓰는 가전.</span></p>
+          <span class="cat-go">3 slots →</span>
+        </a>
+        <a class="cat" href="#compare">
+          <span class="cat-k">03 · Outdoor</span>
+          <h3><span class="lang-en">Outdoor &amp; Sports</span><span class="lang-ko">아웃도어·스포츠</span></h3>
+          <p><span class="lang-en">Power, shelter, MTB, golf — compared on maker specs.</span><span class="lang-ko">파워·쉘터·MTB·골프 — 제조사 스펙으로 비교.</span></p>
+          <span class="cat-go">11 slots →</span>
+        </a>
+        <a class="cat" href="#digital">
+          <span class="cat-k">04 · Digital</span>
+          <h3><span class="lang-en">Digital &amp; AI Kits</span><span class="lang-ko">디지털·AI 키트</span></h3>
+          <p><span class="lang-en">Files we made: finance, AI prompts, outdoor planning.</span><span class="lang-ko">직접 만든 파일: 재무·AI 프롬프트·아웃도어 계획.</span></p>
+          <span class="cat-go">3 kits · from $15 →</span>
+        </a>
+      </div>
+      <p class="footnote">
+        <span class="lang-en">No apparel, footwear, bedding or anything sized to a body — those categories come back, and a return cancels the click that earned it.</span>
+        <span class="lang-ko">의류·신발·침구처럼 몸에 맞춰 고르는 것은 취급하지 않습니다. 그런 카테고리는 반품이 나오고, 반품 한 건이 클릭으로 번 수수료를 지웁니다.</span>
+      </p>
     </div>
   </section>
 
@@ -564,11 +626,111 @@
     </div>
   </section>
 
+  <!-- ================= TECH ================= -->
+  <section class="section" id="tech">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="lang-en">01 · Tech &amp; gear</span><span class="lang-ko">01 · 테크·장비</span></p>
+        <h2><span class="lang-en">Three tech buys that fail quietly</span><span class="lang-ko">조용히 실패하는 테크 구매 세 가지</span></h2>
+        <p>
+          <span class="lang-en">A charger that charges at half speed, an SSD that crawls after 20GB, headphones you cannot wear for two hours. None of them break — they disappoint, which is why the checks below matter more than the number on the box.</span>
+          <span class="lang-ko">절반 속도로 충전되는 충전기, 20GB를 넘기면 느려지는 SSD, 두 시간 못 쓰는 헤드폰. 고장이 아니라 실망이라서, 박스에 적힌 숫자보다 아래 확인 항목이 더 중요합니다.</span>
+        </p>
+      </div>
+
+      <div class="gear-grid" style="margin-top:24px">
+        <article class="gear">
+          <p class="eyebrow"><span class="lang-en">Slot 1 · Charging</span><span class="lang-ko">슬롯 1 · 충전</span></p>
+          <h3><span class="lang-en">One charger for laptop, phone and camera</span><span class="lang-ko">노트북·폰·카메라를 한 번에</span></h3>
+          <p><span class="lang-en">Target: 140W USB-C PD 3.1, three ports, foldable plug. Affiliate link pending.</span><span class="lang-ko">목표: 140W USB-C PD 3.1, 3포트, 접이식 플러그. 제휴 링크 연결 예정.</span></p>
+          <ul class="pc good" style="margin-top:2px">
+            <li><span class="lang-en">Negotiates your laptop's full wattage, not just the label</span><span class="lang-ko">표기가 아니라 실제로 노트북 최대 출력까지 협상하는지</span></li>
+            <li><span class="lang-en">Three ports at once without dropping to 45W total</span><span class="lang-ko">3포트 동시 사용 시 총 45W로 떨어지지 않는지</span></li>
+            <li><span class="lang-en">Plug style: one-piece vs. cable (the cable is what breaks)</span><span class="lang-ko">플러그 일체형 vs 케이블형 — 끊어지는 건 케이블</span></li>
+          </ul>
+          <a class="btn btn-quiet btn-sm" href="#" data-affiliate-slot="tech-usbc-charger-140w" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Price to be linked</span><span class="lang-ko">링크 연결 예정</span></a>
+        </article>
+        <article class="gear">
+          <p class="eyebrow"><span class="lang-en">Slot 2 · Audio</span><span class="lang-ko">슬롯 2 · 오디오</span></p>
+          <h3><span class="lang-en">Noise-cancelling headphones for long flights</span><span class="lang-ko">긴 비행을 견디는 노이즈캔슬링</span></h3>
+          <p><span class="lang-en">Target: replaceable earpads, 30h+ battery, multi-point pairing. Affiliate link pending.</span><span class="lang-ko">목표: 이어패드 교체 가능, 30시간 이상, 멀티포인트. 제휴 링크 연결 예정.</span></p>
+          <ul class="pc good" style="margin-top:2px">
+            <li><span class="lang-en">Clamping force — the spec that decides whether you keep wearing them</span><span class="lang-ko">머리 압박 — 계속 쓰게 되는지를 결정하는 스펙</span></li>
+            <li><span class="lang-en">Pads and battery replaceable, or the product has a two-year life</span><span class="lang-ko">패드·배터리 교체 가능 여부 (아니면 수명 2년)</span></li>
+            <li><span class="lang-en">Wired mode works with a flat battery</span><span class="lang-ko">배터리 없이도 유선으로 동작하는지</span></li>
+          </ul>
+          <a class="btn btn-quiet btn-sm" href="#" data-affiliate-slot="tech-anc-headphones" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Price to be linked</span><span class="lang-ko">링크 연결 예정</span></a>
+        </article>
+        <article class="gear">
+          <p class="eyebrow"><span class="lang-en">Slot 3 · Storage</span><span class="lang-ko">슬롯 3 · 저장장치</span></p>
+          <h3><span class="lang-en">Portable SSD for footage, not for archive</span><span class="lang-ko">촬영 원본용 휴대 SSD</span></h3>
+          <p><span class="lang-en">Target: 2TB, USB 3.2 Gen 2, five-year warranty. Affiliate link pending.</span><span class="lang-ko">목표: 2TB, USB 3.2 Gen 2, 5년 보증. 제휴 링크 연결 예정.</span></p>
+          <ul class="pc good" style="margin-top:2px">
+            <li><span class="lang-en">Sustained write speed after the cache empties — not the burst number</span><span class="lang-ko">캐시가 소진된 뒤의 지속 쓰기 속도 (순간 최고속 아님)</span></li>
+            <li><span class="lang-en">Heatsink or metal body; a hot drive throttles</span><span class="lang-ko">방열판 또는 메탈 바디 — 뜨거우면 속도가 떨어집니다</span></li>
+            <li><span class="lang-en">Cable included, and warranty service in your country</span><span class="lang-ko">케이블 포함 여부, 국내 A/S 창구</span></li>
+          </ul>
+          <a class="btn btn-quiet btn-sm" href="#" data-affiliate-slot="tech-portable-ssd-2tb" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Price to be linked</span><span class="lang-ko">링크 연결 예정</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOME ================= -->
+  <section class="section" id="home">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="lang-en">02 · Home &amp; living</span><span class="lang-ko">02 · 홈·리빙</span></p>
+        <h2><span class="lang-en">Appliances you keep for years: check the consumable first</span><span class="lang-ko">몇 년 쓰는 가전은 소모품부터 확인합니다</span></h2>
+        <p>
+          <span class="lang-en">The purchase price is the small number. Filters, bags, pods, batteries and service decide what the thing costs you over five years — and whether you can still buy parts in year four.</span>
+          <span class="lang-ko">구매가는 작은 숫자입니다. 필터·봉투·캡슐·배터리·수리비가 5년 뒤의 실제 비용을 정하고, 4년 차에도 부품을 살 수 있는지가 만족도를 정합니다.</span>
+        </p>
+      </div>
+
+      <div class="gear-grid" style="margin-top:24px">
+        <article class="gear">
+          <p class="eyebrow"><span class="lang-en">Slot 1 · Cleaning</span><span class="lang-ko">슬롯 1 · 청소</span></p>
+          <h3><span class="lang-en">Robot vacuum that fits your floor plan</span><span class="lang-ko">집 구조에 맞는 로봇청소기</span></h3>
+          <p><span class="lang-en">Target: lidar mapping, separate mop tank, parts sold locally. Affiliate link pending.</span><span class="lang-ko">목표: 라이다 매핑, 물탱크 분리, 국내 부품 판매. 제휴 링크 연결 예정.</span></p>
+          <ul class="pc good" style="margin-top:2px">
+            <li><span class="lang-en">Climbs your thresholds — measure the tallest one first</span><span class="lang-ko">문턱을 넘는지 — 가장 높은 문턱부터 실측</span></li>
+            <li><span class="lang-en">Consumable cost per year (brush, filter, mop pad)</span><span class="lang-ko">연간 소모품 비용 (브러시·필터·패드)</span></li>
+            <li><span class="lang-en">Where the A/S is, and whether parts ship there</span><span class="lang-ko">A/S 창구 위치와 부품 수급</span></li>
+          </ul>
+          <a class="btn btn-quiet btn-sm" href="#" data-affiliate-slot="home-robot-vacuum" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Price to be linked</span><span class="lang-ko">링크 연결 예정</span></a>
+        </article>
+        <article class="gear">
+          <p class="eyebrow"><span class="lang-en">Slot 2 · Air</span><span class="lang-ko">슬롯 2 · 공기</span></p>
+          <h3><span class="lang-en">Air purifier sized to the room, not the ad</span><span class="lang-ko">광고가 아니라 방 크기에 맞는 공기청정기</span></h3>
+          <p><span class="lang-en">Target: published CADR, filter cost under ₩100k/yr, night mode under 25dB. Affiliate link pending.</span><span class="lang-ko">목표: CADR 공개, 연 필터비 10만 원 이하, 취침 모드 25dB 이하. 제휴 링크 연결 예정.</span></p>
+          <ul class="pc good" style="margin-top:2px">
+            <li><span class="lang-en">CADR in ㎥/h beats "recommended area" in pyeong</span><span class="lang-ko">'평형' 표기보다 ㎥/h CADR</span></li>
+            <li><span class="lang-en">Filter price and availability two years out</span><span class="lang-ko">2년 뒤 필터 가격과 재고</span></li>
+            <li><span class="lang-en">Real noise at the setting you will actually sleep in</span><span class="lang-ko">실제로 잘 때 쓰는 단계의 소음</span></li>
+          </ul>
+          <a class="btn btn-quiet btn-sm" href="#" data-affiliate-slot="home-air-purifier" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Price to be linked</span><span class="lang-ko">링크 연결 예정</span></a>
+        </article>
+        <article class="gear">
+          <p class="eyebrow"><span class="lang-en">Slot 3 · Coffee</span><span class="lang-ko">슬롯 3 · 커피</span></p>
+          <h3><span class="lang-en">Espresso machine you still use in March</span><span class="lang-ko">3월에도 쓰게 되는 에스프레소 머신</span></h3>
+          <p><span class="lang-en">Target: 58mm basket, 20-minute warm-up, serviceable group head. Affiliate link pending.</span><span class="lang-ko">목표: 58mm 바스켓, 20분 예열, 분해 세척 가능한 그룹헤드. 제휴 링크 연결 예정.</span></p>
+          <ul class="pc good" style="margin-top:2px">
+            <li><span class="lang-en">Budget a grinder separately — it changes the cup more than the machine</span><span class="lang-ko">그라인더 예산 별도 — 머신보다 맛을 바꿉니다</span></li>
+            <li><span class="lang-en">Descaling routine you will actually do</span><span class="lang-ko">실제로 하게 되는 석회 제거 루틴</span></li>
+            <li><span class="lang-en">Gaskets and shower screens available as parts</span><span class="lang-ko">가스켓·샤워스크린 부품 판매 여부</span></li>
+          </ul>
+          <a class="btn btn-quiet btn-sm" href="#" data-affiliate-slot="home-espresso-machine" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Price to be linked</span><span class="lang-ko">링크 연결 예정</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= COMPARISON ================= -->
   <section class="section" id="compare">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow"><span class="lang-en">01 · Power stations</span><span class="lang-ko">01 · 파워뱅크</span></p>
+        <p class="eyebrow"><span class="lang-en">03 · Outdoor &amp; sports · Power stations</span><span class="lang-ko">03 · 아웃도어·스포츠 · 파워뱅크</span></p>
         <h2><span class="lang-en">The three 1kWh stations worth shortlisting</span><span class="lang-ko">후보에 올릴 만한 1kWh급 3종</span></h2>
         <p>
           <span class="lang-en">All three use LiFePO4 cells with 4,000-cycle ratings. The decision is not "which is best" — it is which trade-off you can live with: weight, money, or expandability.</span>
@@ -754,7 +916,7 @@
   <section class="section" id="camping">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow"><span class="lang-en">02 · Camping</span><span class="lang-ko">02 · 캠핑</span></p>
+        <p class="eyebrow"><span class="lang-en">04 · Camping</span><span class="lang-ko">04 · 캠핑</span></p>
         <h2><span class="lang-en">Shelters: the three numbers that decide it</span><span class="lang-ko">쉘터: 결론을 내는 숫자는 세 개입니다</span></h2>
         <p>
           <span class="lang-en">Shelters are the one category here where buyers genuinely return things — because the tent did not fit the site, the trunk, or the weather. So we publish the fit checks before the product.</span>
@@ -798,7 +960,7 @@
   <section class="section" id="mtb">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow"><span class="lang-en">03 · MTB</span><span class="lang-ko">03 · MTB</span></p>
+        <p class="eyebrow"><span class="lang-en">05 · MTB</span><span class="lang-ko">05 · MTB</span></p>
         <h2><span class="lang-en">Brakes and computers: compatibility beats specs</span><span class="lang-ko">브레이크·속도계: 스펙보다 호환성</span></h2>
         <p>
           <span class="lang-en">A 4-piston brake that does not fit your frame is not an upgrade, it is a return. These two checklists exist to keep it from happening.</span>
@@ -854,7 +1016,7 @@
   <section class="section" id="golf">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow"><span class="lang-en">04 · Golf</span><span class="lang-ko">04 · 골프</span></p>
+        <p class="eyebrow"><span class="lang-en">06 · Golf</span><span class="lang-ko">06 · 골프</span></p>
         <h2><span class="lang-en">Rangefinders: buy for the course you play</span><span class="lang-ko">거리측정기: 당신이 치는 코스에 맞춰 사세요</span></h2>
         <p>
           <span class="lang-en">The difference between a $199 and a $450 unit is mostly pin-locking speed in fog and how steady the image is in your hand. Both are measurable, neither is marketing.</span>
@@ -908,7 +1070,7 @@
   <section class="section" id="digital">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow"><span class="lang-en">05 · Track B · Digital kits</span><span class="lang-ko">05 · 트랙 B · 자체 디지털 상품</span></p>
+        <p class="eyebrow"><span class="lang-en">07 · Track B · Digital &amp; AI kits</span><span class="lang-ko">07 · 트랙 B · 디지털·AI 키트</span></p>
         <h2><span class="lang-en">Files we made. Nothing to ship, nothing to return.</span><span class="lang-ko">우리가 만든 파일. 배송 없음, 반품 없음.</span></h2>
         <p>
           <span class="lang-en">Three kits, built from real work rather than theory. Every one is downloadable in under a minute, and every one shows its contents and a free sample before you pay.</span>
@@ -1022,7 +1184,7 @@
   <section class="section" id="disclosure">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow"><span class="lang-en">06 · Disclosure</span><span class="lang-ko">06 · 제휴 고지</span></p>
+        <p class="eyebrow"><span class="lang-en">08 · Disclosure</span><span class="lang-ko">08 · 제휴 고지</span></p>
         <h2><span class="lang-en">What we earn, and from whom</span><span class="lang-ko">우리가 무엇으로, 누구에게서 버는지</span></h2>
       </div>
       <div class="disclosure">
@@ -1207,6 +1369,7 @@
       "@id": "https://janus1209-luke.github.io/gear-pick-store/#website",
       "url": "https://janus1209-luke.github.io/gear-pick-store/",
       "name": "GearPick",
+      "description": "Zero-stock curation across tech and gear, home and living, outdoor and sports, plus instant-download digital kits. Compared on manufacturer specs; no inventory held, no returns handled.",
       "inLanguage": ["en", "ko"]
     },
     {
@@ -1603,7 +1766,8 @@
     var k = KITS[key];
     if (!k) return;
     var lang = root.getAttribute("data-lang");
-    document.getElementById("consentProduct").textContent = k.name[lang] + " · " + k.price[lang];
+    document.getElementById("consentProduct").textContent = k.name[lang] + " · " + k.price[lang] +
+      (CHECKOUT[key] ? (lang === "ko" ? " · Gumroad에서 결제" : " · checkout on Gumroad") : "");
   }
 
   function openConsent(key) {
@@ -1621,8 +1785,20 @@
     checkoutBtn.setAttribute("aria-disabled", consentCheck.checked ? "false" : "true");
   });
 
+  /* Checkout targets — the only place a checkout URL is written.
+     A kit with no entry here keeps the "not connected" notice. */
+  var CHECKOUT = {
+    finance: "https://janusphere2.gumroad.com/l/finance-fcst-kit"
+  };
+
   checkoutBtn.addEventListener("click", function () {
     if (!consentCheck.checked) return;
+    var url = CHECKOUT[consentKey];
+    if (url) {
+      window.open(url, "_blank", "noopener");
+      consentDialog.close();
+      return;
+    }
     toast(root.getAttribute("data-lang") === "ko"
       ? "결제 페이지가 아직 연결되지 않았습니다. Gumroad·크몽 상품 등록 후 이 버튼에 링크를 넣으면 됩니다."
       : "The checkout page is not connected yet. Link this button to the Gumroad or Kmong product once it is published.");
