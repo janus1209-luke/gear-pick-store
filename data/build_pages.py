@@ -116,6 +116,9 @@ def load_catalog():
     new2_path = ROOT / "data/new-items-2.json"
     if new2_path.exists():
         new = new + json.loads(new2_path.read_text(encoding="utf-8"))
+    new3_path = ROOT / "data/new-items-3.json"
+    if new3_path.exists():
+        new = new + json.loads(new3_path.read_text(encoding="utf-8"))
     lows = legacy_market_lows()
     items = []
     for c in old:
