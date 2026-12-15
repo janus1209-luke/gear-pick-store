@@ -11,6 +11,7 @@ Outputs:
 """
 import html
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -132,7 +133,7 @@ def load_catalog():
             "verdict": c["verdict_ko"],
             "good": c["good_ko"],
             "bad": c["bad_ko"],
-            "skip": c["skip_ko"],
+            "skip": re.sub(r"^(이런 분은 패스|이럴 땐 패스)\s*", "", c["skip_ko"]).strip(),
             "specs": [],
             "whyNow": "",
             "checked": CHECKED,
@@ -253,6 +254,8 @@ def gap_html(item):
         pct = round(-diff / low * 100)
         if diff == 0:
             return '<span class="gap parity">다나와 최저가와 동일</span>'
+        if pct == 0:
+            return f'<span class="gap">{abs(diff):,}원 낮음</span>'
         return f'<span class="gap">다나와 최저가 대비 {pct}% 낮음</span>'
     return f'<span class="gap parity">다나와 최저가보다 {diff:,}원 높음</span>'
 
