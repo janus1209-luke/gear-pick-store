@@ -1,8 +1,9 @@
 # GearPick — Zero-Stock Storefront
 
-A single-file static storefront: a zero-stock global curation catalogue. Five categories — tech & gear,
-home & living, outdoor & sports, digital & AI kits — all built the same way: the products people search
-for, the numbers that decide the purchase, and a plain "skip it if". No inventory, no shipping, no returns.
+A single-file static storefront: a zero-stock global curation catalogue. Five doors — tech & gear,
+home & living, beauty & health, outdoor & sports, digital & AI kits — all built the same way: the
+sixteen products people search for, the numbers that decide the purchase, the price with the date we
+checked it, and a plain "skip it if". No inventory, no shipping, no returns.
 
 **Live:** https://janus1209-luke.github.io/gear-pick-store/
 **Stack:** one `index.html` — no build step, no framework, no external CDN, no analytics.
@@ -39,17 +40,18 @@ Consequences that shape every page here:
 
 | Section | Anchor | Notes |
 |---|---|---|
-| Hero + category shortlists | — | KR/EN, dark/light, sticky header |
-| Operating principle | `#principle` | Track A / Track B, what we refuse to list |
-| Category doors | `#categories` | Tech & gear / Home & living / Outdoor & sports / Digital & AI kits |
-| Tech & gear | `#tech` | Charger, ANC headphones, portable SSD — 3 slots, checks per slot |
-| Home & living | `#home` | Robot vacuum, air purifier, espresso — 3 slots, consumable cost first |
-| Power station comparison | `#compare` | BLUETTI AC180 / EcoFlow DELTA 3 Plus / Anker SOLIX C1000 Gen 2 (Outdoor & sports 03) |
-| Camping shelters | `#camping` | Fit checklist + 3 affiliate slots (04) |
-| MTB brakes & computers | `#mtb` | Compatibility checklists + 2 slots (05) |
-| Golf rangefinders | `#golf` | 3 tier slots (06) |
-| Digital kits | `#digital` | 3 kits + bundle, preview modal, consent-gated checkout (07) |
-| Affiliate disclosure | `#disclosure` | Amazon Associates / Coupang Partners / AliExpress statements (08) |
+| Hero + category shortlists | — | KR/EN, dark/light, sticky header, 16 picks |
+| Operating principle | `#principle` | Track A / Track B, the three revenue engines, what we refuse to list |
+| Category doors | `#categories` | Tech / Home / Beauty & health / Outdoor & sports / Digital |
+| Tech & gear | `#tech` | ANKER A1903, SONY WH-1000XM6, Samsung T9 2TB — 3 picks (01) |
+| Home & living | `#home` | Qrevo L Pro, LG AS186HWWA, Philips HD9880, De'Longhi EC685, Dyson PH2 — 5 picks (02) |
+| Beauty & health | `#beauty` | Dyson Airwrap i.d., Medicube Booster Pro, InBody H40NWi — 3 picks (03) |
+| Power station comparison | `#compare` | BLUETTI AC180 / EcoFlow DELTA 3 Plus / Anker SOLIX C1000 Gen 2 (US 120V), plus the Korean 220V DELTA 3 Plus and a purchase checklist (04) |
+| Camping | `#camping` | Fit checklist + Snow Peak Landlock, Helinox Chair One, 2 slots under review |
+| MTB | `#mtb` | Garmin Edge 540 + brake fit checklist + 1 slot under review |
+| Golf | `#golf` | Bushnell Tour V6 Non-Slope + tier guide + 2 slots under review |
+| Digital kits | `#digital` | 3 kits + bundle, preview modal, free-sample links, consent-gated checkout (05) |
+| Affiliate disclosure | `#disclosure` | Amazon Associates / Coupang Partners / AliExpress statements (06) |
 | FAQ | `#faq` | Mirrored in FAQPage JSON-LD |
 
 ### Affiliate slots
@@ -65,23 +67,30 @@ To go live, replace `href="#"` with the tracked URL and keep the slot name uncha
 
 | Slot | Product type |
 |---|---|
-| `tech-usbc-charger-140w` | 140W USB-C PD charger |
-| `tech-anc-headphones` | Noise-cancelling headphones |
-| `tech-portable-ssd-2tb` | 2TB portable SSD |
-| `home-robot-vacuum` | Robot vacuum |
-| `home-air-purifier` | Air purifier |
-| `home-espresso-machine` | Espresso machine |
-| `power-bluetti-ac180` | BLUETTI AC180 |
-| `power-ecoflow-delta3plus` | EcoFlow DELTA 3 Plus |
+| `tech-usbc-charger-140w` | ANKER 150W Prime A1903 |
+| `tech-anc-headphones` | SONY WH-1000XM6 |
+| `tech-portable-ssd-2tb` | Samsung Portable SSD T9 2TB |
+| `home-robot-vacuum` | Roborock Qrevo L Pro |
+| `home-air-purifier` | LG PuriCare 360 AS186HWWA |
+| `home-airfryer` | Philips 7000 XXL HD9880/90 |
+| `home-espresso-machine` | De'Longhi Dedica EC685 |
+| `home-humidifier` | Dyson Purifier Humidify+Cool PH2 |
+| `beauty-airwrap` | Dyson Airwrap i.d. HS08 |
+| `beauty-medicube` | Medicube AGE-R Booster Pro |
+| `health-inbody` | InBody Dial H40NWi |
+| `power-bluetti-ac180` | BLUETTI AC180 (link held — no stock) |
+| `power-ecoflow-delta3plus` | EcoFlow DELTA 3 Plus (US 120V) |
+| `power-ecoflow-delta3plus-kr` | EcoFlow DELTA 3 Plus (Korean 220V) |
 | `power-anker-solix-c1000-g2` | Anker SOLIX C1000 Gen 2 |
-| `camp-shelter-ultralight-2p` | 2P backpacking shelter |
-| `camp-shelter-carcamp-34p` | 3–4P car-camp tent |
-| `camp-tarp-allseason` | All-season tarp |
-| `mtb-brakes-4piston` | Hydraulic disc brakes |
-| `mtb-computer-gps` | GPS bike computer |
-| `golf-rangefinder-entry` | Entry rangefinder |
-| `golf-rangefinder-mid` | Mid rangefinder |
-| `golf-rangefinder-premium` | Premium rangefinder |
+| `camp-shelter-ultralight-2p` | 2P backpacking shelter (under review) |
+| `camp-shelter-carcamp-34p` | Snow Peak Landlock TP-671IV |
+| `camp-chair-helinox` | Helinox Chair One |
+| `camp-tarp-allseason` | All-season tarp (under review) |
+| `mtb-brakes-4piston` | Hydraulic disc brakes (under review) |
+| `mtb-computer-gps` | Garmin Edge 540 |
+| `golf-rangefinder-entry` | Entry rangefinder (under review) |
+| `golf-rangefinder-mid` | Bushnell Tour V6 Non-Slope |
+| `golf-rangefinder-premium` | Premium rangefinder (under review) |
 
 Digital products use `data-buy="finance|ai|outdoor|bundle"` and `data-preview="…"` instead, so
 checkout links are wired in one place: the `CHECKOUT` map beside the `#checkoutBtn` handler.
@@ -143,6 +152,16 @@ the `@id`/`url` fields in the JSON-LD block at the bottom of `index.html`.
 
 ## Data accuracy
 
-Specs were compiled from manufacturer pages (BLUETTI, EcoFlow, Anker) in December 2026.
-Prices are US list prices for 120V models and move with promotions. Korean 220V units are sold at
-different prices through different channels — never compare a US price with a KR price.
+Korean prices are the lowest listing we found on Danawa or Enuri on the date shown on each card,
+together with the seller count behind that price; the 1kWh power-station table uses US list prices
+for 120V models so three models can be compared on one basis, and the Korean 220V unit is priced
+separately underneath it. Never compare a US price with a KR price, and never show a price without
+the date it was checked. Specs come from manufacturer pages; anything a maker does not publish is
+written as "not specified by maker" rather than guessed.
+
+## Free samples
+
+`samples/` holds the free sample PDFs served by the preview and consent dialogs, and by the
+`SAMPLES` map in `index.html`: `Finance_FCST_Sample.pdf` (3 pages — model structure, base-case first
+three months, one-page plan example), `AI_Prompt_Kit_Sample.pdf`, `Outdoor_Planner_Sample.pdf`.
+Paid product files are **never** committed — `products/` is in `.gitignore`.

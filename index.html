@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>GearPick — Zero-stock global curation: tech, home, outdoor &amp; digital kits</title>
-<meta name="description" content="GearPick curates what people actually search for across US, Korean and global retailers — tech and gear, home and living, outdoor and sports, plus instant-download digital kits. Comparisons built on manufacturer specs, with a plain skip-it-if for every pick. No stock held, no returns handled. Includes the 1,000Wh power station comparison, camping shelters, MTB parts and golf rangefinders.">
+<title>GearPick — 16 picks checked this month: tech, home, beauty·health, outdoor &amp; digital kits</title>
+<meta name="description" content="GearPick curates what people actually search for across Korean and global retailers — tech and gear, home and living, beauty and health, outdoor and sports, plus instant-download digital kits. Sixteen picks, each with the price we checked (1–15 December 2026), the seller count behind it, and a plain skip-it-if. No stock held, no returns handled. Includes the 1,000Wh power station comparison, camping shelters, MTB computers and golf rangefinders.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="GearPick">
 <!-- Live URL: GitHub Pages (main / root). If a custom domain is added later, update canonical + hreflang + og:url here. -->
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GearPick">
 <meta property="og:title" content="GearPick — the whole catalogue, narrowed to what's worth buying">
-<meta property="og:description" content="Tech and gear, home and living, outdoor and sports, digital kits — curated from what people actually search for. No stock held, no returns handled, every affiliate link disclosed.">
+<meta property="og:description" content="Tech and gear, home and living, beauty and health, outdoor and sports, digital kits — sixteen picks with the price and the date we checked it. No stock held, no returns handled, every affiliate link disclosed.">
 <meta property="og:url" content="https://janus1209-luke.github.io/gear-pick-store/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
@@ -119,10 +119,10 @@
   .brand-mark{width:26px; height:26px; flex:0 0 26px}
   .brand small{display:block; font-family:var(--mono); font-size:9.5px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft); line-height:1}
   .brand b{font-size:17px; line-height:1.1}
-  .nav{display:none; gap:2px; margin-left:auto}
+  .nav{display:none; gap:0; margin-left:auto}
   .nav a{
-    color:var(--ink-soft); text-decoration:none; font-size:13.5px; font-weight:600;
-    padding:8px 10px; border-radius:8px; white-space:nowrap;
+    color:var(--ink-soft); text-decoration:none; font-size:12.5px; font-weight:600;
+    padding:8px 8px; border-radius:8px; white-space:nowrap;
   }
   .nav a:hover{color:var(--ink); background:var(--surface-2)}
   .tools{display:flex; align-items:center; gap:8px; margin-left:auto}
@@ -314,9 +314,9 @@
   .bundle p{margin:4px 0 0; font-size:13px; color:var(--ink-soft)}
 
   /* ---------- category doors ---------- */
-  .cat-grid{display:grid; gap:16px; margin-top:24px}
-  @media (min-width:700px){ .cat-grid{grid-template-columns:1fr 1fr} }
-  @media (min-width:1080px){ .cat-grid{grid-template-columns:repeat(4,1fr)} }
+  .cat-grid{display:grid; gap:14px; margin-top:24px}
+  @media (min-width:700px){ .cat-grid{grid-template-columns:repeat(3,1fr)} }
+  @media (min-width:1080px){ .cat-grid{grid-template-columns:repeat(5,1fr)} }
   .cat{
     display:flex; flex-direction:column; gap:9px; text-decoration:none; color:inherit;
     background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
@@ -426,6 +426,47 @@
   }
   .toast[data-show="true"]{opacity:1; transform:translate(-50%,0)}
 
+  /* ---------- catalogue jump bar (mobile) ---------- */
+  .jump{position:sticky; top:64px; z-index:30; background:var(--bg); border-bottom:1px solid var(--line)}
+  .jump-in{display:flex; gap:8px; overflow-x:auto; padding:9px 20px; scrollbar-width:none}
+  .jump-in::-webkit-scrollbar{display:none}
+  .jump a{flex:0 0 auto; font-size:12px; font-weight:650; color:var(--ink-soft); text-decoration:none; border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:5px 10px; white-space:nowrap}
+  .jump a:hover{color:var(--ink); border-color:var(--line-strong)}
+  @media (min-width:960px){ .jump{display:none} }
+  section[id],main span[id]{scroll-margin-top:82px}
+
+  /* ---------- revenue mix ---------- */
+  .mix{margin-top:18px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); padding:20px 22px}
+  .mix h3{font-size:16px; margin:2px 0 14px}
+  .mix-grid{display:grid; gap:16px}
+  @media (min-width:820px){ .mix-grid{grid-template-columns:repeat(3,1fr)} }
+  .mix-item{border-top:3px solid var(--accent); padding-top:10px}
+  .mix-item:nth-child(2){border-top-color:var(--gold)}
+  .mix-item:nth-child(3){border-top-color:var(--line-strong)}
+  .mix-k{display:block; font-family:var(--mono); font-size:9.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft)}
+  .mix-item b{display:block; font-family:var(--mono); font-size:13.5px; margin:5px 0 6px; color:var(--ink)}
+  .mix-item p{margin:0; font-size:12.5px; color:var(--ink-soft)}
+  .mix-note{margin:14px 0 0; font-size:11.5px; color:var(--ink-soft)}
+
+  /* ---------- price provenance ---------- */
+  .card-src{margin:0; font-size:11px; color:var(--ink-soft); border-top:1px dashed var(--line); padding-top:9px}
+  .card-src a{color:var(--ink-soft)}
+  .card-src a:hover{color:var(--accent)}
+
+  /* ---------- pending slots ---------- */
+  .slots{margin-top:22px; border:1px dashed var(--line-strong); border-radius:var(--radius-sm); padding:14px 16px; background:var(--surface)}
+  .slots-h{margin:0 0 10px; font-family:var(--mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft)}
+  .slots ul{list-style:none; margin:0; padding:0; display:grid; gap:9px}
+  @media (min-width:700px){ .slots ul{grid-template-columns:1fr 1fr} }
+  .slots li{display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:12.5px; color:var(--ink-soft); border-bottom:1px solid var(--line); padding-bottom:8px}
+  .slots li:last-child{border-bottom:0; padding-bottom:0}
+  .btn-xs{padding:5px 9px; font-size:11px}
+
+  /* ---------- kit sample link / scroll hint ---------- */
+  .sample-link{display:inline-flex; align-items:center; gap:5px; font-family:inherit; font-size:11.5px; font-weight:700; color:var(--accent); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:2px; align-self:flex-start}
+  .scroll-hint{display:none; margin:8px 0 0; font-size:11.5px; color:var(--ink-soft)}
+  @media (max-width:760px){ .scroll-hint{display:block} }
+
   .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
 </style>
 </head>
@@ -447,12 +488,13 @@
     </a>
 
     <nav class="nav" aria-label="Primary">
-      <a href="#categories"><span class="lang-en">All categories</span><span class="lang-ko">전체</span></a>
-      <a href="#tech"><span class="lang-en">Tech &amp; gear</span><span class="lang-ko">테크·장비</span></a>
-      <a href="#home"><span class="lang-en">Home &amp; living</span><span class="lang-ko">홈·리빙</span></a>
-      <a href="#compare"><span class="lang-en">Outdoor &amp; sports</span><span class="lang-ko">아웃도어·스포츠</span></a>
-      <a href="#digital"><span class="lang-en">Digital &amp; AI kits</span><span class="lang-ko">디지털·AI</span></a>
-      <a href="#disclosure"><span class="lang-en">Disclosure</span><span class="lang-ko">제휴 고지</span></a>
+      <a href="#categories"><span class="lang-en">All</span><span class="lang-ko">전체</span></a>
+      <a href="#tech"><span class="lang-en">Tech</span><span class="lang-ko">테크</span></a>
+      <a href="#home"><span class="lang-en">Home</span><span class="lang-ko">홈</span></a>
+      <a href="#beauty"><span class="lang-en">Beauty</span><span class="lang-ko">뷰티</span></a>
+      <a href="#compare"><span class="lang-en">Outdoor</span><span class="lang-ko">아웃도어</span></a>
+      <a href="#digital"><span class="lang-en">Digital kits</span><span class="lang-ko">디지털</span></a>
+      <a href="#disclosure"><span class="lang-en">Disclosure</span><span class="lang-ko">고지</span></a>
     </nav>
 
     <div class="tools">
@@ -477,6 +519,7 @@
       <li><a href="#categories"><span class="lang-en">All categories</span><span class="lang-ko">전체</span></a></li>
       <li><a href="#tech"><span class="lang-en">Tech &amp; gear</span><span class="lang-ko">테크·장비</span></a></li>
       <li><a href="#home"><span class="lang-en">Home &amp; living</span><span class="lang-ko">홈·리빙</span></a></li>
+      <li><a href="#beauty"><span class="lang-en">Beauty &amp; health</span><span class="lang-ko">뷰티·헬스</span></a></li>
       <li><a href="#compare"><span class="lang-en">Outdoor &amp; sports</span><span class="lang-ko">아웃도어·스포츠</span></a></li>
       <li><a href="#digital"><span class="lang-en">Digital &amp; AI kits</span><span class="lang-ko">디지털·AI</span></a></li>
       <li><a href="#disclosure"><span class="lang-en">Disclosure</span><span class="lang-ko">제휴 고지</span></a></li>
@@ -491,14 +534,14 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="kicker"><span class="lang-en">Independent buying guide · Global catalogue · Updated 15 Dec 2026</span><span class="lang-ko">독립 구매 가이드 · 글로벌 카탈로그 · 2026년 12월 15일 갱신</span></p>
+        <p class="kicker"><span class="lang-en">Independent buying guide · 16 picks, prices checked 1–15 Dec 2026</span><span class="lang-ko">독립 구매 가이드 · 16종 가격 확인 완료 · 2026년 12월 15일 갱신</span></p>
         <h1>
           <span class="lang-en">The whole catalogue, narrowed to what's worth buying.</span>
           <span class="lang-ko">전 세계 카탈로그를, 살 만한 것만 남겼습니다.</span>
         </h1>
         <p class="lede">
-          <span class="lang-en">Tech and gear, home and living, outdoor and sports, digital kits — curated from what people actually search for across US, Korean and global retailers. We compare on the numbers that decide whether you keep it, and we hold no stock: the retailer ships it, the retailer takes it back.</span>
-          <span class="lang-ko">테크·장비, 홈·리빙, 아웃도어·스포츠, 디지털 키트까지 — 미국·한국·글로벌 판매처에서 사람들이 실제로 찾는 상품을 골라 모았습니다. 살아남을지를 결정하는 숫자로 비교하고, 재고는 갖지 않습니다. 배송도 반품도 판매처가 맡습니다.</span>
+          <span class="lang-en">Sixteen products across tech, home, beauty·health and outdoor — each with the price we checked on the date shown, the number of sellers behind that price, and a plain "skip it if". We hold no stock: the retailer ships it, the retailer takes it back.</span>
+          <span class="lang-ko">테크·홈·뷰티·아웃도어에서 16종. 모든 가격에 확인일을, 모든 추천에 '이럴 땐 사지 마세요'를 붙였습니다. 재고는 갖지 않습니다. 배송도 반품도 판매처가 맡습니다.</span>
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#categories"><span class="lang-en">Browse the catalogue</span><span class="lang-ko">카테고리 둘러보기</span></a>
@@ -507,34 +550,47 @@
         <ul class="chips">
           <li class="chip"><span class="lang-en">Zero stock held</span><span class="lang-ko">재고 보유 0</span></li>
           <li class="chip"><span class="lang-en">Zero returns handled</span><span class="lang-ko">반품 처리 0</span></li>
-          <li class="chip"><span class="lang-en">Specs checked against maker pages</span><span class="lang-ko">제조사 페이지로 스펙 확인</span></li>
+          <li class="chip"><span class="lang-en">Price + seller count on every card</span><span class="lang-ko">모든 카드에 가격·판매처 수</span></li>
           <li class="chip"><span class="lang-en">Every affiliate link disclosed</span><span class="lang-ko">모든 제휴 링크 고지</span></li>
         </ul>
       </div>
 
       <aside class="hero-card" aria-label="This week's shortlists">
         <h3><span class="lang-en">This week's shortlists</span><span class="lang-ko">이번 주 쇼트리스트</span></h3>
-        <a class="hero-stat" href="#tech"><span><span class="lang-en">Tech &amp; gear</span><span class="lang-ko">테크·장비</span></span><b>3 slots</b></a>
-        <a class="hero-stat" href="#home"><span><span class="lang-en">Home &amp; living</span><span class="lang-ko">홈·리빙</span></span><b>3 slots</b></a>
-        <a class="hero-stat" href="#compare"><span><span class="lang-en">Outdoor &amp; sports</span><span class="lang-ko">아웃도어·스포츠</span></span><b>11 slots</b></a>
-        <a class="hero-stat" href="#digital"><span><span class="lang-en">Digital &amp; AI kits</span><span class="lang-ko">디지털·AI 키트</span></span><b>3 kits · from $15</b></a>
+        <a class="hero-stat" href="#tech"><span><span class="lang-en">Tech &amp; gear</span><span class="lang-ko">테크·장비</span></span><b><span class="lang-en">3 picks</span><span class="lang-ko">3종</span></b></a>
+        <a class="hero-stat" href="#home"><span><span class="lang-en">Home &amp; living</span><span class="lang-ko">홈·리빙</span></span><b><span class="lang-en">5 picks</span><span class="lang-ko">5종</span></b></a>
+        <a class="hero-stat" href="#beauty"><span><span class="lang-en">Beauty &amp; health</span><span class="lang-ko">뷰티·헬스</span></span><b><span class="lang-en">3 picks</span><span class="lang-ko">3종</span></b></a>
+        <a class="hero-stat" href="#compare"><span><span class="lang-en">Outdoor &amp; sports</span><span class="lang-ko">아웃도어·스포츠</span></span><b><span class="lang-en">5 picks + 3-way compare</span><span class="lang-ko">5종 + 3종 비교</span></b></a>
+        <a class="hero-stat" href="#digital"><span><span class="lang-en">Digital &amp; AI kits</span><span class="lang-ko">디지털·AI 키트</span></span><b><span class="lang-en">3 kits · from $15</span><span class="lang-ko">3종 · $15부터</span></b></a>
         <p class="hero-note">
-          <span class="lang-en">Every price sits next to the month we checked it, and US and Korean prices never share a table.</span>
-          <span class="lang-ko">모든 가격에는 확인한 달을 함께 적고, 미국 가격과 국내 가격은 한 표에 섞지 않습니다.</span>
+          <span class="lang-en">Prices were re-checked between 1 and 15 December 2026. US 120V and Korean 220V prices never share a table.</span>
+          <span class="lang-ko">가격은 2026년 12월 1~15일에 다시 확인했습니다. 미국 120V 가격과 국내 220V 가격은 한 표에 섞지 않습니다.</span>
         </p>
       </aside>
     </div>
   </section>
+
+  <!-- ================= JUMP BAR (mobile) ================= -->
+  <nav class="jump" aria-label="Catalogue sections">
+    <div class="jump-in">
+      <a href="#tech">01 <span class="lang-en">Tech</span><span class="lang-ko">테크</span></a>
+      <a href="#home">02 <span class="lang-en">Home</span><span class="lang-ko">홈·리빙</span></a>
+      <a href="#beauty">03 <span class="lang-en">Beauty</span><span class="lang-ko">뷰티·헬스</span></a>
+      <a href="#compare">04 <span class="lang-en">Outdoor</span><span class="lang-ko">아웃도어</span></a>
+      <a href="#digital">05 <span class="lang-en">Digital</span><span class="lang-ko">디지털</span></a>
+      <a href="#disclosure"><span class="lang-en">Disclosure</span><span class="lang-ko">제휴 고지</span></a>
+    </div>
+  </nav>
 
   <!-- ================= CATEGORIES ================= -->
   <section class="section" id="categories">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow"><span class="lang-en">All categories</span><span class="lang-ko">전체 카테고리</span></p>
-        <h2><span class="lang-en">Four doors. Everything behind them has been checked.</span><span class="lang-ko">네 개의 문, 문 뒤의 것은 모두 확인했습니다.</span></h2>
+        <h2><span class="lang-en">Five doors. Everything behind them has been checked.</span><span class="lang-ko">다섯 개의 문, 문 뒤의 것은 모두 확인했습니다.</span></h2>
         <p>
-          <span class="lang-en">Every category is built the same way: the products people search for most, the three numbers that decide the purchase, and a plain "skip it if". The retailer holds the stock, ships the box and takes the return — the checking is the part we do.</span>
-          <span class="lang-ko">모든 카테고리가 같은 방식으로 만들어집니다. 사람들이 가장 많이 찾는 상품, 구매를 결정하는 세 가지 숫자, 그리고 솔직한 "이럴 땐 사지 마세요". 재고·배송·반품은 판매처가 맡고, 확인은 우리가 합니다.</span>
+          <span class="lang-en">Every category is built the same way: the products people search for most, the three numbers that decide the purchase, the price with the date we checked it, and a plain "skip it if". The retailer holds the stock, ships the box and takes the return — the checking is the part we do.</span>
+          <span class="lang-ko">모든 카테고리가 같은 방식으로 만들어집니다. 사람들이 가장 많이 찾는 상품, 구매를 결정하는 세 가지 숫자, 확인일이 붙은 가격, 그리고 솔직한 "이럴 땐 사지 마세요". 재고·배송·반품은 판매처가 맡고, 확인은 우리가 합니다.</span>
         </p>
       </div>
 
@@ -543,25 +599,31 @@
           <span class="cat-k">01 · Tech</span>
           <h3><span class="lang-en">Tech &amp; Gear</span><span class="lang-ko">테크·장비</span></h3>
           <p><span class="lang-en">Chargers, storage, audio — the buys that fail quietly.</span><span class="lang-ko">충전기·저장장치·오디오 — 조용히 실패하는 구매.</span></p>
-          <span class="cat-go">3 slots →</span>
+          <span class="cat-go"><span class="lang-en">3 picks →</span><span class="lang-ko">3종 →</span></span>
         </a>
         <a class="cat" href="#home">
           <span class="cat-k">02 · Home</span>
           <h3><span class="lang-en">Home &amp; Living</span><span class="lang-ko">홈·리빙</span></h3>
-          <p><span class="lang-en">Cleaning, air, coffee — appliances you keep for years.</span><span class="lang-ko">청소·공기·커피 — 몇 년을 쓰는 가전.</span></p>
-          <span class="cat-go">3 slots →</span>
+          <p><span class="lang-en">Cleaning, air, coffee, winter — appliances you keep for years.</span><span class="lang-ko">청소·공기·커피·겨울 — 몇 년을 쓰는 가전.</span></p>
+          <span class="cat-go"><span class="lang-en">5 picks →</span><span class="lang-ko">5종 →</span></span>
+        </a>
+        <a class="cat" href="#beauty">
+          <span class="cat-k">03 · Beauty</span>
+          <h3><span class="lang-en">Beauty &amp; Health</span><span class="lang-ko">뷰티·헬스</span></h3>
+          <p><span class="lang-en">Hair, skin, body composition — the 3% category, checked hardest.</span><span class="lang-ko">헤어·피부·체성분 — 가장 공들여 고른 3% 구간.</span></p>
+          <span class="cat-go"><span class="lang-en">3 picks →</span><span class="lang-ko">3종 →</span></span>
         </a>
         <a class="cat" href="#compare">
-          <span class="cat-k">03 · Outdoor</span>
+          <span class="cat-k">04 · Outdoor</span>
           <h3><span class="lang-en">Outdoor &amp; Sports</span><span class="lang-ko">아웃도어·스포츠</span></h3>
-          <p><span class="lang-en">Power, shelter, MTB, golf — compared on maker specs.</span><span class="lang-ko">파워·쉘터·MTB·골프 — 제조사 스펙으로 비교.</span></p>
-          <span class="cat-go">11 slots →</span>
+          <p><span class="lang-en">Power, shelter, MTB, golf — plus the 1kWh station comparison.</span><span class="lang-ko">파워·쉘터·MTB·골프 — 1kWh 파워뱅크 비교 포함.</span></p>
+          <span class="cat-go"><span class="lang-en">5 picks + 3-way compare →</span><span class="lang-ko">5종 + 3종 비교 →</span></span>
         </a>
         <a class="cat" href="#digital">
-          <span class="cat-k">04 · Digital</span>
+          <span class="cat-k">05 · Digital</span>
           <h3><span class="lang-en">Digital &amp; AI Kits</span><span class="lang-ko">디지털·AI 키트</span></h3>
           <p><span class="lang-en">Files we made: finance, AI prompts, outdoor planning.</span><span class="lang-ko">직접 만든 파일: 재무·AI 프롬프트·아웃도어 계획.</span></p>
-          <span class="cat-go">3 kits · from $15 →</span>
+          <span class="cat-go"><span class="lang-en">3 kits · from $15 →</span><span class="lang-ko">3종 · $15부터 →</span></span>
         </a>
       </div>
       <p class="footnote">
@@ -618,6 +680,32 @@
         </article>
       </div>
 
+      <div class="mix">
+        <p class="eyebrow"><span class="lang-en">How the shop actually earns</span><span class="lang-ko">이 가게가 실제로 버는 구조</span></p>
+        <h3><span class="lang-en">Three engines, and none of them needs a warehouse</span><span class="lang-ko">세 개의 엔진, 어느 것도 창고를 필요로 하지 않습니다</span></h3>
+        <div class="mix-grid">
+          <div class="mix-item">
+            <span class="mix-k"><span class="lang-en">Digital · highest margin</span><span class="lang-ko">디지털 · 고마진</span></span>
+            <b>$15 – $29</b>
+            <p><span class="lang-en">Three kits we make once. No stock, no unit cost, no returns — the same file sells again tomorrow.</span><span class="lang-ko">직접 만든 키트 3종. 재고·원가·반품이 0이라 같은 파일이 내일도 다시 팔립니다.</span></p>
+          </div>
+          <div class="mix-item">
+            <span class="mix-k"><span class="lang-en">3% category · beauty, sports, home</span><span class="lang-ko">3% 구간 · 뷰티·스포츠·홈</span></span>
+            <b>₩200,000 → ₩6,000</b>
+            <p><span class="lang-en">A click here earns roughly three times a tech click. This is why the beauty and outdoor picks get the longest checking — and the longest "skip it if".</span><span class="lang-ko">여기서 나는 클릭 한 번은 테크의 약 3배입니다. 그래서 뷰티·아웃도어 픽에 확인 항목도, '사지 마세요'도 가장 길게 붙습니다.</span></p>
+          </div>
+          <div class="mix-item">
+            <span class="mix-k"><span class="lang-en">1% category · tech &amp; appliances</span><span class="lang-ko">1% 구간 · 테크·가전</span></span>
+            <b>₩467,440 → ₩4,674</b>
+            <p><span class="lang-en">The commission is small, but this is where the search traffic is. Tech brings the reader in; the page then shows them the 3% picks honestly, not by hiding the tech ones.</span><span class="lang-ko">수수료는 작지만 검색 수요가 여기에 있습니다. 테크가 사람을 데려오고, 페이지는 숨기지 않고 3% 상품을 함께 보여줍니다.</span></p>
+          </div>
+        </div>
+        <p class="mix-note">
+          <span class="lang-en">Per-sale figures are the confirmed Coupang Partners category rate multiplied by the price checked on the card. Actual payout is after cancellations and returns, and the retailer decides which category a borderline product falls into — a kitchen appliance can be 1% or 3%. The card prices are what the buyer pays; nothing is added.</span>
+          <span class="lang-ko">건당 수익은 확인된 쿠팡 파트너스 카테고리 요율 × 카드에 적힌 확인 가격입니다. 실제 정산은 취소·반품 차감 후이고, 경계 상품(주방가전·미용기기 등)의 카테고리는 판매처가 정합니다. 카드의 가격은 구매자가 내는 금액이며, 우리가 붙이는 금액은 없습니다.</span>
+        </p>
+      </div>
+
       <div class="callout">
         <span><b><span class="lang-en">What we refuse to list.</span><span class="lang-ko">팔지 않기로 한 것.</span></b>
         <span class="lang-en"> Apparel, footwear, sleeping bags, used goods, pre-orders and anything sized to a body. Those are the categories that come back — and a return cancels the commission that paid for the click.</span>
@@ -630,98 +718,310 @@
   <section class="section" id="tech">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow"><span class="lang-en">01 · Tech &amp; gear</span><span class="lang-ko">01 · 테크·장비</span></p>
+        <p class="eyebrow"><span class="lang-en">01 · Tech &amp; gear · 1% category (traffic)</span><span class="lang-ko">01 · 테크·장비 · 유입형 (1% 구간)</span></p>
         <h2><span class="lang-en">Three tech buys that fail quietly</span><span class="lang-ko">조용히 실패하는 테크 구매 세 가지</span></h2>
         <p>
-          <span class="lang-en">A charger that charges at half speed, an SSD that crawls after 20GB, headphones you cannot wear for two hours. None of them break — they disappoint, which is why the checks below matter more than the number on the box.</span>
-          <span class="lang-ko">절반 속도로 충전되는 충전기, 20GB를 넘기면 느려지는 SSD, 두 시간 못 쓰는 헤드폰. 고장이 아니라 실망이라서, 박스에 적힌 숫자보다 아래 확인 항목이 더 중요합니다.</span>
+          <span class="lang-en">A charger that charges at half speed, an SSD that crawls after 20GB, headphones you cannot wear for two hours. None of them break — they disappoint, which is why the checks below matter more than the number on the box. Prices checked on Danawa between 1 and 15 December 2026, with the seller count that price came from.</span>
+          <span class="lang-ko">절반 속도로 충전되는 충전기, 20GB를 넘기면 느려지는 SSD, 두 시간 못 쓰는 헤드폰. 고장이 아니라 실망이라서, 박스에 적힌 숫자보다 확인 항목이 더 중요합니다. 가격은 2026년 12월 1~15일 다나와 기준이고, 그 가격이 나온 판매처 수를 함께 적었습니다.</span>
         </p>
       </div>
 
-      <div class="gear-grid" style="margin-top:24px">
-        <article class="gear">
-          <p class="eyebrow"><span class="lang-en">Slot 1 · Charging</span><span class="lang-ko">슬롯 1 · 충전</span></p>
-          <h3><span class="lang-en">One charger for laptop, phone and camera</span><span class="lang-ko">노트북·폰·카메라를 한 번에</span></h3>
-          <p><span class="lang-en">Target: 140W USB-C PD 3.1, three ports, foldable plug. Affiliate link pending.</span><span class="lang-ko">목표: 140W USB-C PD 3.1, 3포트, 접이식 플러그. 제휴 링크 연결 예정.</span></p>
-          <ul class="pc good" style="margin-top:2px">
-            <li><span class="lang-en">Negotiates your laptop's full wattage, not just the label</span><span class="lang-ko">표기가 아니라 실제로 노트북 최대 출력까지 협상하는지</span></li>
-            <li><span class="lang-en">Three ports at once without dropping to 45W total</span><span class="lang-ko">3포트 동시 사용 시 총 45W로 떨어지지 않는지</span></li>
-            <li><span class="lang-en">Plug style: one-piece vs. cable (the cable is what breaks)</span><span class="lang-ko">플러그 일체형 vs 케이블형 — 끊어지는 건 케이블</span></li>
+      <div class="cards three">
+        <article class="card">
+          <div class="card-top">
+            <span class="badge"><span class="lang-en">Entry pick</span><span class="lang-ko">진입 픽</span></span>
+            <span class="price">₩93,900<small><span class="lang-en">checked 1 Dec 2026</span><span class="lang-ko">2026-12-01 확인</span></small></span>
+          </div>
+          <h3>ANKER 150W Prime A1903</h3>
+          <p class="verdict"><span class="lang-en">Laptop, phone and tablet from one socket — 140W PD 3.1, four ports, under ₩100k.</span><span class="lang-ko">노트북·폰·패드를 콘센트 하나로 — 140W PD 3.1, 4포트, 9만원대.</span></p>
+          <ul class="pc good">
+            <li><span class="lang-en">140W on a single port: it negotiates the laptop's full draw, not just the label</span><span class="lang-ko">단일 포트 140W — 표기가 아니라 노트북이 요구하는 최대 출력까지 협상합니다</span></li>
+            <li><span class="lang-en">Four ports at once, so the camera and the phone stop taking turns</span><span class="lang-ko">4포트 동시 사용 — 카메라와 폰이 순서를 기다리지 않습니다</span></li>
+            <li><span class="lang-en">Fits in one hand, and no travel adapter needed at 220V</span><span class="lang-ko">한 손에 들어가고, 220V에서 변환 플러그가 필요 없습니다</span></li>
           </ul>
-          <a class="btn btn-quiet btn-sm" href="#" data-affiliate-slot="tech-usbc-charger-140w" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Price to be linked</span><span class="lang-ko">링크 연결 예정</span></a>
+          <ul class="pc bad">
+            <li><span class="lang-en">Only five sellers — expect the price to move in both directions</span><span class="lang-ko">판매처가 5곳뿐이라 가격이 오르내립니다</span></li>
+          </ul>
+          <div class="skip-box"><b><span class="lang-en">Skip it if</span><span class="lang-ko">이런 분은 패스</span></b> <span class="lang-en">you already own a 100W charger — what you gain here is ports, not watts.</span><span class="lang-ko">이미 100W 충전기가 있다면. 여기서 얻는 건 와트가 아니라 포트입니다.</span></div>
+          <p class="card-src"><span class="lang-en">Price source — </span><span class="lang-ko">가격 출처 — </span><a href="https://prod.danawa.com/info/?cate=12354872&amp;pcode=104223950" rel="nofollow noopener" target="_blank">다나와 · 5<span class="lang-en"> sellers</span><span class="lang-ko">개 판매처</span></a></p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="#" data-affiliate-slot="tech-usbc-charger-140w" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Retailer price — link pending</span><span class="lang-ko">판매처 최저가 (링크 준비 중)</span></a>
+            <span class="slot-note"><span class="lang-en">Affiliate link · price unchanged for you</span><span class="lang-ko">제휴 링크 · 구매자 가격은 동일</span></span>
+          </div>
         </article>
-        <article class="gear">
-          <p class="eyebrow"><span class="lang-en">Slot 2 · Audio</span><span class="lang-ko">슬롯 2 · 오디오</span></p>
-          <h3><span class="lang-en">Noise-cancelling headphones for long flights</span><span class="lang-ko">긴 비행을 견디는 노이즈캔슬링</span></h3>
-          <p><span class="lang-en">Target: replaceable earpads, 30h+ battery, multi-point pairing. Affiliate link pending.</span><span class="lang-ko">목표: 이어패드 교체 가능, 30시간 이상, 멀티포인트. 제휴 링크 연결 예정.</span></p>
-          <ul class="pc good" style="margin-top:2px">
-            <li><span class="lang-en">Clamping force — the spec that decides whether you keep wearing them</span><span class="lang-ko">머리 압박 — 계속 쓰게 되는지를 결정하는 스펙</span></li>
-            <li><span class="lang-en">Pads and battery replaceable, or the product has a two-year life</span><span class="lang-ko">패드·배터리 교체 가능 여부 (아니면 수명 2년)</span></li>
-            <li><span class="lang-en">Wired mode works with a flat battery</span><span class="lang-ko">배터리 없이도 유선으로 동작하는지</span></li>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="badge"><span class="lang-en">Audio pick</span><span class="lang-ko">오디오 1픽</span></span>
+            <span class="price">₩467,440<small><span class="lang-en">list ₩619,000 · checked 10 Dec</span><span class="lang-ko">정가 619,000원 · 12-10 확인</span></small></span>
+          </div>
+          <h3>SONY WH-1000XM6</h3>
+          <p class="verdict"><span class="lang-en">Silence the commute and the flight. Sixth-generation QN3 chip, 24% under list, from 148 sellers.</span><span class="lang-ko">출퇴근과 비행기 소음만 없애도 하루가 달라집니다. 6세대 QN3 칩, 정가 61.9만원 → 46만원대.</span></p>
+          <ul class="pc good">
+            <li><span class="lang-en">₩619,000 list → ₩467,440, across 148 sellers — colour and stock to choose from</span><span class="lang-ko">정가 619,000원 → 467,440원, 판매처 148곳이라 색상·재고 선택이 두텁습니다</span></li>
+            <li><span class="lang-en">4.9 on Danawa across 45 reviews — the rating has not split</span><span class="lang-ko">다나와 평점 4.9(리뷰 45건) — 평가가 갈리지 않은 모델</span></li>
+            <li><span class="lang-en">Korean official stock with a Korean service desk</span><span class="lang-ko">국내 정품, A/S 창구도 국내</span></li>
           </ul>
-          <a class="btn btn-quiet btn-sm" href="#" data-affiliate-slot="tech-anc-headphones" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Price to be linked</span><span class="lang-ko">링크 연결 예정</span></a>
+          <ul class="pc bad">
+            <li><span class="lang-en">Two-hour comfort is still the open question for glasses wearers</span><span class="lang-ko">안경 쓴 사람에게 2시간 착용감은 여전히 변수입니다</span></li>
+          </ul>
+          <div class="skip-box"><b><span class="lang-en">Skip it if</span><span class="lang-ko">이런 분은 패스</span></b> <span class="lang-en">you are happy with earbuds, or your ceiling is ₩300k. Headphones repay you only if you wear them daily.</span><span class="lang-ko">이어폰으로 충분하거나 예산이 30만원이라면. 헤드폰은 매일 쓰는 사람에게만 값을 합니다.</span></div>
+          <p class="card-src"><span class="lang-en">Price source — </span><span class="lang-ko">가격 출처 — </span><a href="https://prod.danawa.com/info/?pcode=92622830" rel="nofollow noopener" target="_blank">다나와 · 148<span class="lang-en"> sellers</span><span class="lang-ko">개 판매처</span></a></p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="#" data-affiliate-slot="tech-anc-headphones" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Retailer price — link pending</span><span class="lang-ko">판매처 최저가 (링크 준비 중)</span></a>
+            <span class="slot-note"><span class="lang-en">Affiliate link · price unchanged for you</span><span class="lang-ko">제휴 링크 · 구매자 가격은 동일</span></span>
+          </div>
         </article>
-        <article class="gear">
-          <p class="eyebrow"><span class="lang-en">Slot 3 · Storage</span><span class="lang-ko">슬롯 3 · 저장장치</span></p>
-          <h3><span class="lang-en">Portable SSD for footage, not for archive</span><span class="lang-ko">촬영 원본용 휴대 SSD</span></h3>
-          <p><span class="lang-en">Target: 2TB, USB 3.2 Gen 2, five-year warranty. Affiliate link pending.</span><span class="lang-ko">목표: 2TB, USB 3.2 Gen 2, 5년 보증. 제휴 링크 연결 예정.</span></p>
-          <ul class="pc good" style="margin-top:2px">
-            <li><span class="lang-en">Sustained write speed after the cache empties — not the burst number</span><span class="lang-ko">캐시가 소진된 뒤의 지속 쓰기 속도 (순간 최고속 아님)</span></li>
-            <li><span class="lang-en">Heatsink or metal body; a hot drive throttles</span><span class="lang-ko">방열판 또는 메탈 바디 — 뜨거우면 속도가 떨어집니다</span></li>
-            <li><span class="lang-en">Cable included, and warranty service in your country</span><span class="lang-ko">케이블 포함 여부, 국내 A/S 창구</span></li>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="badge"><span class="lang-en">Storage pick</span><span class="lang-ko">저장장치 1픽</span></span>
+            <span class="price">₩630,990<small><span class="lang-en">list ₩699,000 · checked 15 Dec</span><span class="lang-ko">정가 699,000원 · 12-15 확인</span></small></span>
+          </div>
+          <h3>SAMSUNG Portable SSD T9 2TB</h3>
+          <p class="verdict"><span class="lang-en">For people whose 4K originals pile up — 2,000MB/s, a 3m drop rating and a five-year warranty.</span><span class="lang-ko">4K 원본이 쌓이는 사람에게 — 2,000MB/s, 3m 낙하, 5년 보증.</span></p>
+          <ul class="pc good">
+            <li><span class="lang-en">The 2TB outsells the 1TB and the 4TB on both reviews and sellers — the volume people actually buy</span><span class="lang-ko">2TB가 1TB·4TB보다 리뷰·판매처 모두 많습니다 — 실제 주력 용량</span></li>
+            <li><span class="lang-en">Five-year warranty and a 3m drop rating: the two numbers that matter when the drive travels</span><span class="lang-ko">5년 보증과 3m 낙하 — 들고 다닐 때 중요한 두 숫자</span></li>
+            <li><span class="lang-en">USB 3.2 Gen 2 at 2,000MB/s, ₩630,990 against a ₩699,000 list</span><span class="lang-ko">USB 3.2 Gen 2 2,000MB/s, 정가 69.9만원 → 63만원대</span></li>
           </ul>
-          <a class="btn btn-quiet btn-sm" href="#" data-affiliate-slot="tech-portable-ssd-2tb" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Price to be linked</span><span class="lang-ko">링크 연결 예정</span></a>
+          <ul class="pc bad">
+            <li><span class="lang-en">156 sellers keep the price honest — which also means it rarely falls further</span><span class="lang-ko">판매처가 156곳이라 가격이 안정적입니다 — 그만큼 더 떨어지기도 어렵습니다</span></li>
+          </ul>
+          <div class="skip-box"><b><span class="lang-en">Skip it if</span><span class="lang-ko">이런 분은 패스</span></b> <span class="lang-en">1TB is enough, or you work entirely in the cloud.</span><span class="lang-ko">1TB면 충분하거나, 클라우드만 쓴다면.</span></div>
+          <p class="card-src"><span class="lang-en">Price source — </span><span class="lang-ko">가격 출처 — </span><a href="https://prod.danawa.com/info/?pcode=28621343" rel="nofollow noopener" target="_blank">다나와 · 156<span class="lang-en"> sellers</span><span class="lang-ko">개 판매처</span></a></p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="#" data-affiliate-slot="tech-portable-ssd-2tb" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Retailer price — link pending</span><span class="lang-ko">판매처 최저가 (링크 준비 중)</span></a>
+            <span class="slot-note"><span class="lang-en">Affiliate link · price unchanged for you</span><span class="lang-ko">제휴 링크 · 구매자 가격은 동일</span></span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- ================= HOME ================= -->
+  <section class="section" id="home">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="lang-en">02 · Home &amp; living · 1–3% category</span><span class="lang-ko">02 · 홈·리빙 · 1~3% 구간</span></p>
+        <h2><span class="lang-en">Appliances you keep for years: check the consumable first</span><span class="lang-ko">몇 년 쓰는 가전은 소모품부터 확인합니다</span></h2>
+        <p>
+          <span class="lang-en">The purchase price is the small number. Filters, descaler, bags and service decide what the thing costs you over five years — and whether you can still buy parts in year four. Five picks, prices checked 12–15 December 2026.</span>
+          <span class="lang-ko">구매가는 작은 숫자입니다. 필터·석회제거제·봉투·수리비가 5년 뒤의 실제 비용을 정하고, 4년 차에도 부품을 살 수 있는지가 만족도를 정합니다. 5종, 가격은 2026년 12월 12~15일 확인.</span>
+        </p>
+      </div>
+
+      <h3 style="margin-top:26px"><span class="lang-en">Every day — cleaning, air, cooking</span><span class="lang-ko">매일 쓰는 세 가지 — 청소·공기·조리</span></h3>
+
+      <div class="cards three" style="margin-top:14px">
+        <article class="card">
+          <div class="card-top">
+            <span class="badge"><span class="lang-en">Cleaning pick</span><span class="lang-ko">청소 1픽</span></span>
+            <span class="price">₩498,990<small><span class="lang-en">card price ₩464,060 · checked 14 Dec</span><span class="lang-ko">카드할인 464,060원 · 12-14 확인</span></small></span>
+          </div>
+          <h3>Roborock Qrevo L Pro</h3>
+          <p class="verdict"><span class="lang-en">Hot-water mop washing and warm-air drying in the ₩500k bracket — and the dust bin runs 65 days before you touch it.</span><span class="lang-ko">50만원대에 걸레 온수세척·온풍건조 — 먼지통은 65일간 비울 필요 없습니다.</span></p>
+          <ul class="pc good">
+            <li><span class="lang-en">1,429 reviews at 4.8 — the best-selling model in the Qrevo line, not the newest</span><span class="lang-ko">리뷰 1,429건(4.8) — 최신형이 아니라 Qrevo 라인에서 가장 많이 팔린 모델</span></li>
+            <li><span class="lang-en">The same line charges ₩960k–1.34M for siblings; here the hot-water wash is the entry ticket</span><span class="lang-ko">같은 라인의 상위 모델은 96만~134만원 — 이 모델이 온수세척의 최저 진입점입니다</span></li>
+            <li><span class="lang-en">₩464,060 on Auction with a Samsung card — ₩35k for changing how you pay</span><span class="lang-ko">옥션·삼성카드로 464,060원 — 결제 수단만 바꿔도 3.5만원</span></li>
+          </ul>
+          <ul class="pc bad">
+            <li><span class="lang-en">Mop lift is 10mm — carpet-heavy homes should check their thresholds first</span><span class="lang-ko">물걸레 리프팅이 10mm — 카펫이 많으면 문턱부터 확인하세요</span></li>
+          </ul>
+          <div class="skip-box"><b><span class="lang-en">Skip it if</span><span class="lang-ko">이런 분은 패스</span></b> <span class="lang-en">your home is all carpet, or you need the robot to climb a step it cannot.</span><span class="lang-ko">집 전체가 카펫이거나, 로봇이 넘어야 할 문턱이 10mm를 넘는다면.</span></div>
+          <p class="card-src"><span class="lang-en">Price source — </span><span class="lang-ko">가격 출처 — </span><a href="https://prod.danawa.com/info/?cate=10348806&amp;pcode=124034050" rel="nofollow noopener" target="_blank">다나와 · 66<span class="lang-en"> sellers</span><span class="lang-ko">개 판매처</span></a></p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="#" data-affiliate-slot="home-robot-vacuum" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Retailer price — link pending</span><span class="lang-ko">판매처 최저가 (링크 준비 중)</span></a>
+            <span class="slot-note"><span class="lang-en">Affiliate link · price unchanged for you</span><span class="lang-ko">제휴 링크 · 구매자 가격은 동일</span></span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="badge"><span class="lang-en">Air pick</span><span class="lang-ko">공기 1픽</span></span>
+            <span class="price">₩335,046<small><span class="lang-en">list ₩659,000 · checked 13 Dec</span><span class="lang-ko">정가 659,000원 · 12-13 확인</span></small></span>
+          </div>
+          <h3>LG 퓨리케어 360 AS186HWWA</h3>
+          <p class="verdict"><span class="lang-en">19 pyeong, 360° cleaning, half of the ₩659,000 list — and one filter to replace, not three.</span><span class="lang-ko">19평 360도 청정, 정가 65.9만원 → 33만원대. 필터 하나만 갈면 됩니다.</span></p>
+          <ul class="pc good">
+            <li><span class="lang-en">₩335,046 against a ₩659,000 list; the official store sits at ₩368,000</span><span class="lang-ko">정가 65.9만원 → 33.5만원 (공식몰 36.8만원) — 반값 구간</span></li>
+            <li><span class="lang-en">Single replaceable filter — the five-year cost is easy to calculate and hard to forget</span><span class="lang-ko">필터 1개 교체형 — 5년 유지비 계산이 쉽고, 잊기도 어렵습니다</span></li>
+            <li><span class="lang-en">58 certified sellers plus 368 general listings, and 140 reviews at 5.0 on the official store</span><span class="lang-ko">인증 판매처 58곳 + 일반구매 368곳, 공식몰 리뷰 140건(5.0)</span></li>
+          </ul>
+          <ul class="pc bad">
+            <li><span class="lang-en">62㎡ is the ceiling — an open-plan living room over 30 pyeong needs the larger body</span><span class="lang-ko">62㎡가 상한 — 30평 이상 거실은 대형 모델이 맞습니다</span></li>
+          </ul>
+          <div class="skip-box"><b><span class="lang-en">Skip it if</span><span class="lang-ko">이런 분은 패스</span></b> <span class="lang-en">you have heavy pet hair or a 30-pyeong open plan. Wrong room size is the most common return here.</span><span class="lang-ko">반려동물 털이 많거나 30평 이상 거실이라면. 이 카테고리 반품 1위가 '방 크기 불일치'입니다.</span></div>
+          <p class="card-src"><span class="lang-en">Price source — </span><span class="lang-ko">가격 출처 — </span><a href="https://prod.danawa.com/info/?cate=10352481&amp;pcode=123436539" rel="nofollow noopener" target="_blank">다나와 · 58<span class="lang-en"> sellers</span><span class="lang-ko">개 판매처</span></a></p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="#" data-affiliate-slot="home-air-purifier" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Retailer price — link pending</span><span class="lang-ko">판매처 최저가 (링크 준비 중)</span></a>
+            <span class="slot-note"><span class="lang-en">Affiliate link · price unchanged for you</span><span class="lang-ko">제휴 링크 · 구매자 가격은 동일</span></span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="badge"><span class="lang-en">December kitchen pick</span><span class="lang-ko">12월 조리 1픽</span></span>
+            <span class="price">₩374,420<small><span class="lang-en">checked 12 Dec 2026</span><span class="lang-ko">2026-12-12 확인</span></small></span>
+          </div>
+          <h3>Philips 7000 XXL HD9880/90 · 8.3L</h3>
+          <p class="verdict"><span class="lang-en">A whole chicken for four in one pass — built for the December guest table, not the solo dinner.</span><span class="lang-ko">8.3L XXL — 4인 가족 치킨 한 마리가 한 번에, 12월 손님상 대비.</span></p>
+          <ul class="pc good">
+            <li><span class="lang-en">8.3L is the size that actually fits four people; most air fryers stop at 4–6L</span><span class="lang-ko">8.3L — 4인 이상이 한 번에 굽는 용량 (대부분 4~6L에서 멈춥니다)</span></li>
+            <li><span class="lang-en">Wi-Fi cooking: the recipe goes from the app to the basket without guessing</span><span class="lang-ko">와이파이 조리 — 레시피를 앱에서 바스켓으로, 감으로 맞추지 않습니다</span></li>
+            <li><span class="lang-en">Current model: the older HD9860 is what you find in most 2020 reviews</span><span class="lang-ko">현재 판매 주력 — 2020년 리뷰에 나오는 HD9860은 구형입니다</span></li>
+          </ul>
+          <ul class="pc bad">
+            <li><span class="lang-en">It takes counter space a 4L unit does not — measure before ordering</span><span class="lang-ko">4L 제품이 차지하지 않는 조리대 공간을 씁니다 — 주문 전 실측</span></li>
+          </ul>
+          <div class="skip-box"><b><span class="lang-en">Skip it if</span><span class="lang-ko">이런 분은 패스</span></b> <span class="lang-en">you cook for one or two (4.1L is enough and heats faster).</span><span class="lang-ko">1~2인 가구라면 (4.1L로 충분하고 예열도 빠릅니다).</span></div>
+          <p class="card-src"><span class="lang-en">Price source — </span><span class="lang-ko">가격 출처 — </span><a href="https://prod.danawa.com/info/?pcode=19990190" rel="nofollow noopener" target="_blank">다나와</a></p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="#" data-affiliate-slot="home-airfryer" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Retailer price — link pending</span><span class="lang-ko">판매처 최저가 (링크 준비 중)</span></a>
+            <span class="slot-note"><span class="lang-en">Affiliate link · price unchanged for you</span><span class="lang-ko">제휴 링크 · 구매자 가격은 동일</span></span>
+          </div>
+        </article>
+      </div>
+
+      <h3 style="margin-top:34px"><span class="lang-en">Morning and winter — the two hours that decide the day</span><span class="lang-ko">아침과 겨울 — 하루를 정하는 두 시간</span></h3>
+
+      <div class="cards two" style="margin-top:14px">
+        <article class="card">
+          <div class="card-top">
+            <span class="badge"><span class="lang-en">Morning pick</span><span class="lang-ko">아침 1픽</span></span>
+            <span class="price">₩229,730<small><span class="lang-en">Coupang · Danawa low ₩211,850 · checked 15 Dec</span><span class="lang-ko">쿠팡가 · 다나와 최저 211,850원 · 12-15 확인</span></small></span>
+          </div>
+          <h3>De'Longhi Dedica EC685</h3>
+          <p class="verdict"><span class="lang-en">A ₩200k semi-automatic at 15 bar — the cheapest honest route to a café latte at home.</span><span class="lang-ko">20만원대 반자동, 15bar — 카페 라떼를 집에서 만드는 최소 비용.</span></p>
+          <ul class="pc good">
+            <li><span class="lang-en">4.9 on Danawa across 92 reviews, 65–72 sellers — a model that survived the hobby's fashion cycles</span><span class="lang-ko">다나와 평점 4.9(리뷰 92건), 판매처 65~72곳 — 유행을 두 번 넘긴 모델</span></li>
+            <li><span class="lang-en">Top-3 semi-automatic in Danawa's H1 2026 coffee machine ranking</span><span class="lang-ko">다나와 '2026 상반기 결산 커피머신 순위' 반자동 TOP3</span></li>
+            <li><span class="lang-en">15 bar at ₩211k–229k leaves budget for the grinder that changes the cup more than the machine</span><span class="lang-ko">15bar를 21~23만원에 — 머신보다 맛을 바꾸는 그라인더 예산이 남습니다</span></li>
+          </ul>
+          <ul class="pc bad">
+            <li><span class="lang-en">Channel gap: ₩229,730 on Coupang vs ₩211,850 at the Danawa low — 8% apart</span><span class="lang-ko">채널 차이: 쿠팡 229,730원 vs 다나와 최저 211,850원 — 8% 벌어집니다</span></li>
+          </ul>
+          <div class="skip-box"><b><span class="lang-en">Skip it if</span><span class="lang-ko">이런 분은 패스</span></b> <span class="lang-en">you want fully automatic, including milk frothing. Semi-automatic means you are the pump.</span><span class="lang-ko">전자동이나 자동 우유거품을 원한다면. 반자동은 사람이 펌프 노릇을 하는 기계입니다.</span></div>
+          <p class="card-src"><span class="lang-en">Price source — </span><span class="lang-ko">가격 출처 — </span><a href="https://www.appliance-compare.co.kr/coffee-machine/delonghi-dedica-ec685" rel="nofollow noopener" target="_blank"><span class="lang-en">price comparison · 15 Dec</span><span class="lang-ko">가격 비교 · 12-15</span></a></p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="#" data-affiliate-slot="home-espresso-machine" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Retailer price — link pending</span><span class="lang-ko">판매처 최저가 (링크 준비 중)</span></a>
+            <span class="slot-note"><span class="lang-en">Affiliate link · price unchanged for you</span><span class="lang-ko">제휴 링크 · 구매자 가격은 동일</span></span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="badge"><span class="lang-en">Winter pick</span><span class="lang-ko">겨울 1픽</span></span>
+            <span class="price">₩852,900<small><span class="lang-en">checked 15 Dec 2026</span><span class="lang-ko">2026-12-15 확인</span></small></span>
+          </div>
+          <h3>Dyson Purifier Humidify+Cool PH2</h3>
+          <p class="verdict"><span class="lang-en">Winter dryness and fine dust in one body — humidify, purify, circulate, with UV self-cleaning.</span><span class="lang-ko">겨울 건조와 미세먼지를 한 대로 — 가습+청정+선풍, UV 자동세척.</span></p>
+          <ul class="pc good">
+            <li><span class="lang-en">172 sellers against 19 for the higher PH04 — real demand sits on this model, not the flagship</span><span class="lang-ko">판매처 172곳 (상위 PH04는 19곳) — 실수요가 플래그십이 아니라 이 모델에 있습니다</span></li>
+            <li><span class="lang-en">Three jobs in one body: humidifier, purifier, fan</span><span class="lang-ko">가습·청정·선풍 3역할을 한 몸체에</span></li>
+            <li><span class="lang-en">The only pick here that lands in both the December humidity and the fine-dust season</span><span class="lang-ko">12월 가습 수요와 초미세먼지 시즌이 겹치는 유일한 상품</span></li>
+          </ul>
+          <ul class="pc bad">
+            <li><span class="lang-en">₩852,900 is the highest price in this category — 1% commission makes it a trust pick, not a profit pick</span><span class="lang-ko">85만원대는 이 카테고리 최고가 — 1% 구간이라 수익보다 신뢰용 픽입니다</span></li>
+          </ul>
+          <div class="skip-box"><b><span class="lang-en">Skip it if</span><span class="lang-ko">이런 분은 패스</span></b> <span class="lang-en">you insist on an evaporative humidifier, or your budget is ₩300k. This is the one pick whose price has no good answer.</span><span class="lang-ko">무조건 기화식만 고집하거나 예산이 30만원이라면. 이 픽은 가격에 대한 변명이 없는 유일한 상품입니다.</span></div>
+          <p class="card-src"><span class="lang-en">Price source — </span><span class="lang-ko">가격 출처 — </span><a href="https://prod.danawa.com/vssearch/?productCodes=68789528" rel="nofollow noopener" target="_blank">다나와 · 172<span class="lang-en"> sellers</span><span class="lang-ko">개 판매처</span></a></p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="#" data-affiliate-slot="home-humidifier" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Retailer price — link pending</span><span class="lang-ko">판매처 최저가 (링크 준비 중)</span></a>
+            <span class="slot-note"><span class="lang-en">Affiliate link · price unchanged for you</span><span class="lang-ko">제휴 링크 · 구매자 가격은 동일</span></span>
+          </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ================= HOME ================= -->
-  <section class="section" id="home">
+  <!-- ================= BEAUTY & HEALTH ================= -->
+  <section class="section" id="beauty">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow"><span class="lang-en">02 · Home &amp; living</span><span class="lang-ko">02 · 홈·리빙</span></p>
-        <h2><span class="lang-en">Appliances you keep for years: check the consumable first</span><span class="lang-ko">몇 년 쓰는 가전은 소모품부터 확인합니다</span></h2>
+        <p class="eyebrow"><span class="lang-en">03 · Beauty &amp; health · 3% category</span><span class="lang-ko">03 · 뷰티·헬스 · 수익형 (3% 구간)</span></p>
+        <h2><span class="lang-en">The category that comes back most — so we write the "don't buy" line first</span><span class="lang-ko">반품이 가장 많은 카테고리라, '사지 마세요'를 먼저 적었습니다</span></h2>
         <p>
-          <span class="lang-en">The purchase price is the small number. Filters, bags, pods, batteries and service decide what the thing costs you over five years — and whether you can still buy parts in year four.</span>
-          <span class="lang-ko">구매가는 작은 숫자입니다. 필터·봉투·캡슐·배터리·수리비가 5년 뒤의 실제 비용을 정하고, 4년 차에도 부품을 살 수 있는지가 만족도를 정합니다.</span>
+          <span class="lang-en">Beauty devices are bought on hope and returned on results. Three picks, each with the number of reviews that support it, the price gap between the official store and the market, and the person who should not buy it. Prices checked 14 December 2026.</span>
+          <span class="lang-ko">뷰티 기기는 기대에 사고 결과에 반품합니다. 그래서 세 픽 모두에 ① 리뷰 수 ② 공식몰과 시장가의 차이 ③ 사면 안 되는 사람을 함께 적었습니다. 가격은 2026년 12월 14일 확인.</span>
         </p>
       </div>
 
-      <div class="gear-grid" style="margin-top:24px">
-        <article class="gear">
-          <p class="eyebrow"><span class="lang-en">Slot 1 · Cleaning</span><span class="lang-ko">슬롯 1 · 청소</span></p>
-          <h3><span class="lang-en">Robot vacuum that fits your floor plan</span><span class="lang-ko">집 구조에 맞는 로봇청소기</span></h3>
-          <p><span class="lang-en">Target: lidar mapping, separate mop tank, parts sold locally. Affiliate link pending.</span><span class="lang-ko">목표: 라이다 매핑, 물탱크 분리, 국내 부품 판매. 제휴 링크 연결 예정.</span></p>
-          <ul class="pc good" style="margin-top:2px">
-            <li><span class="lang-en">Climbs your thresholds — measure the tallest one first</span><span class="lang-ko">문턱을 넘는지 — 가장 높은 문턱부터 실측</span></li>
-            <li><span class="lang-en">Consumable cost per year (brush, filter, mop pad)</span><span class="lang-ko">연간 소모품 비용 (브러시·필터·패드)</span></li>
-            <li><span class="lang-en">Where the A/S is, and whether parts ship there</span><span class="lang-ko">A/S 창구 위치와 부품 수급</span></li>
+      <div class="cards three">
+        <article class="card">
+          <div class="card-top">
+            <span class="badge"><span class="lang-en">Hair pick · biggest gap</span><span class="lang-ko">헤어 1픽 · 가격차 최대</span></span>
+            <span class="price">₩476,940<small><span class="lang-en">list ₩699,000 · official ₩549,000 · checked 14 Dec</span><span class="lang-ko">정가 699,000원 · 공식몰 549,000원 · 12-14 확인</span></small></span>
+          </div>
+          <h3>Dyson Airwrap i.d. HS08</h3>
+          <p class="verdict"><span class="lang-en">List ₩699,000, sold at ₩476,940 — ten minutes every morning, differently. The 32% gap is the whole content of this card.</span><span class="lang-ko">정가 69.9만원짜리가 47만원대 — 매일 아침 10분이 달라집니다. 이 카드의 내용은 그 32% 차이입니다.</span></p>
+          <ul class="pc good">
+            <li><span class="lang-en">₩699,000 list → ₩476,940, and 13% under the official ₩549,000</span><span class="lang-ko">정가 69.9만원 → 47.7만원, 공식몰 54.9만원보다 13% 저렴</span></li>
+            <li><span class="lang-en">151 sellers on blue/copper, 173 on pink — stock depth, not a one-seller price</span><span class="lang-ko">블루/코퍼 151곳, 핑크 173곳 — 한 곳에서만 나오는 가격이 아닙니다</span></li>
+            <li><span class="lang-en">Drying and curling in one tool — the one beauty device that shortens the morning</span><span class="lang-ko">드라이와 컬링을 한 기기로 — 아침을 실제로 줄여 주는 유일한 뷰티 가전</span></li>
           </ul>
-          <a class="btn btn-quiet btn-sm" href="#" data-affiliate-slot="home-robot-vacuum" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Price to be linked</span><span class="lang-ko">링크 연결 예정</span></a>
-        </article>
-        <article class="gear">
-          <p class="eyebrow"><span class="lang-en">Slot 2 · Air</span><span class="lang-ko">슬롯 2 · 공기</span></p>
-          <h3><span class="lang-en">Air purifier sized to the room, not the ad</span><span class="lang-ko">광고가 아니라 방 크기에 맞는 공기청정기</span></h3>
-          <p><span class="lang-en">Target: published CADR, filter cost under ₩100k/yr, night mode under 25dB. Affiliate link pending.</span><span class="lang-ko">목표: CADR 공개, 연 필터비 10만 원 이하, 취침 모드 25dB 이하. 제휴 링크 연결 예정.</span></p>
-          <ul class="pc good" style="margin-top:2px">
-            <li><span class="lang-en">CADR in ㎥/h beats "recommended area" in pyeong</span><span class="lang-ko">'평형' 표기보다 ㎥/h CADR</span></li>
-            <li><span class="lang-en">Filter price and availability two years out</span><span class="lang-ko">2년 뒤 필터 가격과 재고</span></li>
-            <li><span class="lang-en">Real noise at the setting you will actually sleep in</span><span class="lang-ko">실제로 잘 때 쓰는 단계의 소음</span></li>
+          <ul class="pc bad">
+            <li><span class="lang-en">Each colour carries its own price — check the colour before comparing quotes</span><span class="lang-ko">색상마다 최저가가 다릅니다 — 색을 정하고 가격을 비교하세요</span></li>
           </ul>
-          <a class="btn btn-quiet btn-sm" href="#" data-affiliate-slot="home-air-purifier" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Price to be linked</span><span class="lang-ko">링크 연결 예정</span></a>
+          <div class="skip-box"><b><span class="lang-en">Skip it if</span><span class="lang-ko">이런 분은 패스</span></b> <span class="lang-en">you have given up on heat styling, or your budget is ₩300k. A styler does not fix a curl pattern it cannot hold.</span><span class="lang-ko">곱슬이 심어 열 스타일링을 포기했거나 예산이 30만원이라면. 스타일러는 잡아 주지 못하는 모발을 고치지 않습니다.</span></div>
+          <p class="card-src"><span class="lang-en">Price source — </span><span class="lang-ko">가격 출처 — </span><a href="https://prod.danawa.com/info/?cate=10248567&amp;pcode=92187071" rel="nofollow noopener" target="_blank">다나와 · 151<span class="lang-en"> sellers</span><span class="lang-ko">개 판매처</span></a></p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="#" data-affiliate-slot="beauty-airwrap" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Retailer price — link pending</span><span class="lang-ko">판매처 최저가 (링크 준비 중)</span></a>
+            <span class="slot-note"><span class="lang-en">Affiliate link · price unchanged for you</span><span class="lang-ko">제휴 링크 · 구매자 가격은 동일</span></span>
+          </div>
         </article>
-        <article class="gear">
-          <p class="eyebrow"><span class="lang-en">Slot 3 · Coffee</span><span class="lang-ko">슬롯 3 · 커피</span></p>
-          <h3><span class="lang-en">Espresso machine you still use in March</span><span class="lang-ko">3월에도 쓰게 되는 에스프레소 머신</span></h3>
-          <p><span class="lang-en">Target: 58mm basket, 20-minute warm-up, serviceable group head. Affiliate link pending.</span><span class="lang-ko">목표: 58mm 바스켓, 20분 예열, 분해 세척 가능한 그룹헤드. 제휴 링크 연결 예정.</span></p>
-          <ul class="pc good" style="margin-top:2px">
-            <li><span class="lang-en">Budget a grinder separately — it changes the cup more than the machine</span><span class="lang-ko">그라인더 예산 별도 — 머신보다 맛을 바꿉니다</span></li>
-            <li><span class="lang-en">Descaling routine you will actually do</span><span class="lang-ko">실제로 하게 되는 석회 제거 루틴</span></li>
-            <li><span class="lang-en">Gaskets and shower screens available as parts</span><span class="lang-ko">가스켓·샤워스크린 부품 판매 여부</span></li>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="badge"><span class="lang-en">Skin pick · most reviews</span><span class="lang-ko">피부 1픽 · 리뷰 최다</span></span>
+            <span class="price">₩173,340<small><span class="lang-en">black ₩189,700 · checked 14 Dec</span><span class="lang-ko">블랙 189,700원 · 12-14 확인</span></small></span>
+          </div>
+          <h3>Medicube AGE-R Booster Pro</h3>
+          <p class="verdict"><span class="lang-en">Home care under ₩200k with 1,217 reviews behind it — the deepest proof in this category.</span><span class="lang-ko">20만원 이하 홈케어 — 6in1 탄력·모공, 리뷰 1,200건.</span></p>
+          <ul class="pc good">
+            <li><span class="lang-en">1,217 reviews at 4.6 — more proof than any other beauty pick here</span><span class="lang-ko">리뷰 1,217건(4.6) — 이 카테고리에서 가장 두꺼운 근거</span></li>
+            <li><span class="lang-en">The newer X2 has 113 reviews at a higher price — this is the model whose price has already settled</span><span class="lang-ko">신형 X2는 리뷰 113건에 가격이 더 높습니다 — 가격이 내려온 주력은 이쪽</span></li>
+            <li><span class="lang-en">₩173,340 today against a ₩359,000-class official price</span><span class="lang-ko">현재 173,340원 — 공식몰 정가 35만원대와 비교되는 구간</span></li>
           </ul>
-          <a class="btn btn-quiet btn-sm" href="#" data-affiliate-slot="home-espresso-machine" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Price to be linked</span><span class="lang-ko">링크 연결 예정</span></a>
+          <ul class="pc bad">
+            <li><span class="lang-en">251 sellers on pink, 321 on black — the colour decides the price you see</span><span class="lang-ko">핑크 251곳, 블랙 321곳 — 색상이 보이는 가격을 정합니다</span></li>
+          </ul>
+          <div class="skip-box"><b><span class="lang-en">Skip it if</span><span class="lang-ko">이런 분은 패스</span></b> <span class="lang-en">you have sensitive skin and are wary of microcurrent, or you know you will not use it weekly. Consistency is the product here.</span><span class="lang-ko">민감성 피부로 미세전류가 걱정되거나, 매주 못 쓸 것을 아는 사람. 이 제품의 성능은 꾸준함입니다.</span></div>
+          <p class="card-src"><span class="lang-en">Price source — </span><span class="lang-ko">가격 출처 — </span><a href="https://prod.danawa.com/info/?cate=18256856&amp;pcode=108419543" rel="nofollow noopener" target="_blank">다나와 · 251<span class="lang-en"> sellers</span><span class="lang-ko">개 판매처</span></a></p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="#" data-affiliate-slot="beauty-medicube" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Retailer price — link pending</span><span class="lang-ko">판매처 최저가 (링크 준비 중)</span></a>
+            <span class="slot-note"><span class="lang-en">Affiliate link · price unchanged for you</span><span class="lang-ko">제휴 링크 · 구매자 가격은 동일</span></span>
+          </div>
         </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="badge"><span class="lang-en">Body pick · brand does the work</span><span class="lang-ko">체성분 1픽 · 브랜드가 설득</span></span>
+            <span class="price">₩448,090<small><span class="lang-en">Computyzone ₩409,000 · checked 14 Dec</span><span class="lang-ko">컴퓨존 409,000원 · 12-14 확인</span></small></span>
+          </div>
+          <h3>InBody Dial H40NWi</h3>
+          <p class="verdict"><span class="lang-en">The InBody you stood on at the gym, at home — fat, muscle and visceral fat in one standing.</span><span class="lang-ko">헬스장 그 인바디, 집에서 매일 — 체지방·근육량·내장지방 한 번에.</span></p>
+          <ul class="pc good">
+            <li><span class="lang-en">The brand does the convincing — 4.9 across 29 reviews, no explaining needed to family</span><span class="lang-ko">브랜드가 설명을 대신합니다 — 평점 4.9(29건), 가족에게 설명할 필요가 없습니다</span></li>
+            <li><span class="lang-en">Three-step line: H20N ₩219,000 / H30NWi ₩379,500 / this one — pick by budget, not by guess</span><span class="lang-ko">3단 라인업: H20N 219,000원 / H30NWi 379,500원 / 이 모델 — 예산으로 고르면 됩니다</span></li>
+            <li><span class="lang-en">₩409,000 at Computyzone (10% off) — ₩39,000 for changing checkout</span><span class="lang-ko">컴퓨존 409,000원(10% 할인) — 결제 채널만 바꿔 3.9만원</span></li>
+          </ul>
+          <ul class="pc bad">
+            <li><span class="lang-en">Only 13 sellers — stock and price both move; a 1-month wait is normal</span><span class="lang-ko">판매처 13곳뿐 — 재고와 가격이 함께 움직이고, 1월 대기는 흔합니다</span></li>
+          </ul>
+          <div class="skip-box"><b><span class="lang-en">Skip it if</span><span class="lang-ko">이런 분은 패스</span></b> <span class="lang-en">you only need weight (the H20N does that), or your budget is ₩300k. Muscle data without a training plan is just a number.</span><span class="lang-ko">체중만 보면 되거나(H20N으로 충분) 예산이 30만원이라면. 운동 계획 없는 근육량은 숫자일 뿐입니다.</span></div>
+          <p class="card-src"><span class="lang-en">Price source — </span><span class="lang-ko">가격 출처 — </span><a href="https://prod.danawa.com/info/?cate=17327064&amp;pcode=58837166" rel="nofollow noopener" target="_blank">다나와 · 13<span class="lang-en"> sellers</span><span class="lang-ko">개 판매처</span></a></p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="#" data-affiliate-slot="health-inbody" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Retailer price — link pending</span><span class="lang-ko">판매처 최저가 (링크 준비 중)</span></a>
+            <span class="slot-note"><span class="lang-en">Affiliate link · price unchanged for you</span><span class="lang-ko">제휴 링크 · 구매자 가격은 동일</span></span>
+          </div>
+        </article>
+      </div>
+
+      <div class="callout">
+        <span><b><span class="lang-en">Why this category is checked hardest.</span><span class="lang-ko">이 카테고리를 가장 오래 들여다보는 이유.</span></b>
+        <span class="lang-en"> Beauty and health pay the highest commission here (3%), and they also produce the most returns — a device that does not suit your skin or hair comes straight back, and a return can cancel the commission that paid for the click. Our answer is not to drop the category but to publish the review count, the price gap and the "don't buy" line before the buy button.</span>
+        <span class="lang-ko"> 뷰티·헬스는 이 페이지에서 수수료가 가장 높은(3%) 카테고리이면서 반품도 가장 많은 곳입니다. 피부·모발에 맞지 않는 기기는 바로 돌아오고, 반품 한 건은 그 클릭으로 번 수수료를 지웁니다. 그래서 카테고리를 버리는 대신, 리뷰 수·가격차·'사지 마세요'를 구매 버튼보다 위에 적습니다.</span></span>
       </div>
     </div>
   </section>
@@ -730,7 +1030,7 @@
   <section class="section" id="compare">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow"><span class="lang-en">03 · Outdoor &amp; sports · Power stations</span><span class="lang-ko">03 · 아웃도어·스포츠 · 파워뱅크</span></p>
+        <p class="eyebrow"><span class="lang-en">04 · Outdoor &amp; sports · Power stations</span><span class="lang-ko">04 · 아웃도어·스포츠 · 파워뱅크</span></p>
         <h2><span class="lang-en">The three 1kWh stations worth shortlisting</span><span class="lang-ko">후보에 올릴 만한 1kWh급 3종</span></h2>
         <p>
           <span class="lang-en">All three use LiFePO4 cells with 4,000-cycle ratings. The decision is not "which is best" — it is which trade-off you can live with: weight, money, or expandability.</span>
@@ -823,14 +1123,14 @@
         </table>
       </div>
       <p class="footnote">
-        <span class="lang-en"><b>Buying from Korea?</b> These are 120V US models. Korean units are 220V with different pricing and warranty routes — check the Coupang or Naver listing before you compare, and never plug a 120V unit into a Korean outlet without a proper transformer.</span>
-        <span class="lang-ko"><b>국내에서 사신다면</b> 위 표는 120V 미국 모델입니다. 국내 판매분은 220V에 가격·AS 경로가 다릅니다. 쿠팡·네이버 판매 페이지를 먼저 확인하고, 120V 제품을 변압기 없이 국내 콘센트에 꽂지 마세요.</span>
+        <span class="lang-en"><b>Buying from Korea?</b> These are 120V US models with US list prices, used only so the three can be compared on one basis. Korean units are 220V, sold at different prices with a domestic warranty route — the Korean 1kWh pick is priced separately below, and the two are never mixed in one table. Never plug a 120V unit into a Korean outlet without a proper transformer.</span>
+        <span class="lang-ko"><b>국내에서 사신다면</b> 위 표는 120V 미국 모델의 미국 정가입니다. 세 제품을 같은 기준으로 비교하려고 쓴 값이고, 국내 220V 제품은 가격도 AS 경로도 다릅니다. 국내 1kWh 픽은 바로 아래에 따로 가격을 적었고, 두 시장의 가격을 한 표에 섞지 않습니다. 120V 제품을 변압기 없이 국내 콘센트에 꽂지 마세요.</span>
       </p>
 
       <div class="cards three">
         <article class="card">
           <div class="card-top">
-            <span class="badge"><span class="lang-en">Value pick</span><span class="lang-ko">가성비 픽</span></span>
+            <span class="badge"><span class="lang-en">Value pick · out of stock</span><span class="lang-ko">가성비 픽 · 재고 없음</span></span>
             <span class="price">$499<small>$0.43 / Wh</small></span>
           </div>
           <h3>BLUETTI AC180</h3>
@@ -842,12 +1142,13 @@
           </ul>
           <ul class="pc bad">
             <li><span class="lang-en">16 kg — the heaviest of the three</span><span class="lang-ko">16kg, 세 제품 중 가장 무거움</span></li>
-            <li><span class="lang-en">No capacity expansion, 500W solar ceiling</span><span class="lang-ko">용량 확장 불가, 태양광 500W 한계</span></li>
+            <li><span class="lang-en">Amazon US listing was out of stock when we checked on 14 Dec — the price is the last known $499</span><span class="lang-ko">12월 14일 확인 시 Amazon US 리스팅 재고 없음 — $499는 마지막 확인 가격</span></li>
           </ul>
           <div class="skip-box"><b><span class="lang-en">Skip it if</span><span class="lang-ko">이런 분은 패스</span></b> <span class="lang-en">you camp alone and carry everything by hand, or you plan to add batteries later.</span><span class="lang-ko">혼자 다니며 손으로 다 들어야 하거나, 나중에 배터리를 추가할 계획이라면.</span></div>
+          <p class="card-src"><span class="lang-en">Price — US list, checked 14 Dec 2026 · link held until stock returns</span><span class="lang-ko">가격 — 미국 정가, 2026-12-14 확인 · 재고 복귀까지 링크 보류</span></p>
           <div class="card-actions">
-            <a class="btn btn-primary" href="#" data-affiliate-slot="power-bluetti-ac180" rel="sponsored nofollow noopener" target="_blank">
-              <span class="lang-en">Check price at the retailer</span><span class="lang-ko">판매처 최저가 확인</span>
+            <a class="btn btn-quiet btn-sm" href="#" data-affiliate-slot="power-bluetti-ac180" rel="sponsored nofollow noopener" target="_blank">
+              <span class="lang-en">Link held — no stock</span><span class="lang-ko">링크 보류 — 재고 없음</span>
             </a>
             <span class="slot-note"><span class="lang-en">Affiliate link · price unchanged for you</span><span class="lang-ko">제휴 링크 · 구매자 가격은 동일</span></span>
           </div>
@@ -870,9 +1171,10 @@
             <li><span class="lang-en">Expansion batteries cost more than the station itself</span><span class="lang-ko">확장 배터리 가격이 본체에 맞먹음</span></li>
           </ul>
           <div class="skip-box"><b><span class="lang-en">Skip it if</span><span class="lang-ko">이런 분은 패스</span></b> <span class="lang-en">you only camp in summer for one night. You are paying for a ceiling you will never reach.</span><span class="lang-ko">여름 1박 캠핑만 한다면, 닿지도 않을 상한에 돈을 내는 셈입니다.</span></div>
+          <p class="card-src"><span class="lang-en">Price — US list, checked by the maker page · Korean 220V unit priced below</span><span class="lang-ko">가격 — 미국 정가, 제조사 페이지 기준 · 국내 220V는 아래에 별도</span></p>
           <div class="card-actions">
-            <a class="btn btn-primary" href="#" data-affiliate-slot="power-ecoflow-delta3plus" rel="sponsored nofollow noopener" target="_blank">
-              <span class="lang-en">Check price at the retailer</span><span class="lang-ko">판매처 최저가 확인</span>
+            <a class="btn btn-primary btn-sm" href="#" data-affiliate-slot="power-ecoflow-delta3plus" rel="sponsored nofollow noopener" target="_blank">
+              <span class="lang-en">Retailer price — link pending</span><span class="lang-ko">판매처 최저가 (링크 준비 중)</span>
             </a>
             <span class="slot-note"><span class="lang-en">Affiliate link · price unchanged for you</span><span class="lang-ko">제휴 링크 · 구매자 가격은 동일</span></span>
           </div>
@@ -895,12 +1197,56 @@
             <li><span class="lang-en">49-minute claim needs the battery above 20°C</span><span class="lang-ko">49분 완충은 배터리 20°C 이상 조건</span></li>
           </ul>
           <div class="skip-box"><b><span class="lang-en">Skip it if</span><span class="lang-ko">이런 분은 패스</span></b> <span class="lang-en">you want to add capacity later, or you camp in sub-zero weather and need fast charging there.</span><span class="lang-ko">나중에 용량을 늘릴 생각이거나, 영하 캠핑에서 급속충전이 필요하다면.</span></div>
+          <p class="card-src"><span class="lang-en">Price — US list, checked by the maker page</span><span class="lang-ko">가격 — 미국 정가, 제조사 페이지 기준</span></p>
           <div class="card-actions">
-            <a class="btn btn-primary" href="#" data-affiliate-slot="power-anker-solix-c1000-g2" rel="sponsored nofollow noopener" target="_blank">
-              <span class="lang-en">Check price at the retailer</span><span class="lang-ko">판매처 최저가 확인</span>
+            <a class="btn btn-primary btn-sm" href="#" data-affiliate-slot="power-anker-solix-c1000-g2" rel="sponsored nofollow noopener" target="_blank">
+              <span class="lang-en">Retailer price — link pending</span><span class="lang-ko">판매처 최저가 (링크 준비 중)</span>
             </a>
             <span class="slot-note"><span class="lang-en">Affiliate link · price unchanged for you</span><span class="lang-ko">제휴 링크 · 구매자 가격은 동일</span></span>
           </div>
+        </article>
+      </div>
+
+      <h3 style="margin-top:38px"><span class="lang-en">Buying in Korea — the 220V unit, priced separately</span><span class="lang-ko">국내에서 산다면 — 220V 판매분</span></h3>
+
+      <div class="cards two" style="margin-top:14px">
+        <article class="card">
+          <div class="card-top">
+            <span class="badge"><span class="lang-en">Korean 220V · price is high now</span><span class="lang-ko">국내 220V · 지금은 비싼 구간</span></span>
+            <span class="price">₩1,290,000<small><span class="lang-en">range ₩1,240,000–1,340,000 · checked 15 Dec</span><span class="lang-ko">124만~134만원 · 12-15 확인</span></small></span>
+          </div>
+          <h3>EcoFlow DELTA 3 Plus · 한국형 220V</h3>
+          <p class="verdict"><span class="lang-en">Ready 56 minutes after the power cuts: 1,024Wh, LFP with 4,000 cycles, five-year warranty. Just not at this price — read the downside line first.</span><span class="lang-ko">정전 56분 대비 — 1024Wh, LFP 4,000사이클, 5년 보증. 단, 지금 이 가격은 아닙니다. 아래 한 줄을 먼저 보세요.</span></p>
+          <ul class="pc good">
+            <li><span class="lang-en">Korean 220V official unit — no transformer, and a different product from the US 120V model above</span><span class="lang-ko">국내 공식 220V — 변압기 없이 그대로, 위 표의 미국 120V 모델과 다른 제품입니다</span></li>
+            <li><span class="lang-en">56-minute recharge, 4,000 LFP cycles, five-year warranty</span><span class="lang-ko">56분 완충, LFP 4,000사이클, 5년 보증</span></li>
+            <li><span class="lang-en">₩1,240,000 with the 37degrees coupon — ₩100k between the cheapest and dearest channel</span><span class="lang-ko">37degrees 쿠폰가 1,240,000원 — 채널별로 10만원 차이</span></li>
+          </ul>
+          <ul class="pc bad">
+            <li><span class="lang-en">Price tripled since September: ₩755,600 on Danawa in September, ₩1.24–1.34M in December, pushed by year-end camping and blackout demand</span><span class="lang-ko">9월 다나와 최저 755,600원 → 12월 124만~134만원. 연말 캠핑·정전 대비 수요로 가격이 올랐습니다</span></li>
+            <li><span class="lang-en">Only four channels checked — no manufacturer store price to anchor against in Korea</span><span class="lang-ko">확인한 유통처가 4곳뿐 — 기준이 될 국내 공식몰 가격을 확인하지 못했습니다</span></li>
+          </ul>
+          <div class="skip-box"><b><span class="lang-en">Skip it this month if</span><span class="lang-ko">이번 달은 패스</span></b> <span class="lang-en">you are not in a hurry. September's price was 40% lower; January, after the seasonal spike, is the better bet. Buy now only if a blackout is a real risk this winter.</span><span class="lang-ko">급하지 않다면. 9월 가격이 40% 낮았습니다. 시즌이 지난 1월이 더 나은 선택입니다. 이번 겨울 정전이 실제 위험이라면 지금 사세요.</span></div>
+          <p class="card-src"><span class="lang-en">Price — 37degrees ₩1,240,000 / Gmarket·11st ₩1,340,000 / Ohouse ₩1,329,000, checked 15 Dec 2026</span><span class="lang-ko">가격 — 37degrees 1,240,000 / G마켓·11번가 1,340,000 / 오늘의집 1,329,000 (2026-12-15 조회)</span></p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="#" data-affiliate-slot="power-ecoflow-delta3plus-kr" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Retailer price — link pending</span><span class="lang-ko">판매처 최저가 (링크 준비 중)</span></a>
+            <span class="slot-note"><span class="lang-en">Affiliate link · price unchanged for you</span><span class="lang-ko">제휴 링크 · 구매자 가격은 동일</span></span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="badge"><span class="lang-en">Checklist · before you pay</span><span class="lang-ko">체크리스트 · 결제 전</span></span>
+            <span class="price">5 <small><span class="lang-en">things to confirm</span><span class="lang-ko">확인 항목</span></small></span>
+          </div>
+          <h3><span class="lang-en">Five checks that decide a Korean power-station purchase</span><span class="lang-ko">국내 파워뱅크 구매를 결정하는 다섯 가지</span></h3>
+          <ul class="checklist" style="margin-top:0">
+            <li><span class="lang-en">Is it the 220V Korean unit? A 120V US model needs a transformer, and the warranty does not travel.</span><span class="lang-ko">220V 한국형인지? 120V 미국 모델은 변압기가 필요하고 AS도 따라오지 않습니다</span></li>
+            <li><span class="lang-en">Battery shipping rules: large lithium units often cannot be shipped by air — check before you import.</span><span class="lang-ko">배터리 운송 규정: 대용량 리튬은 항공 배송이 막히는 경우가 있습니다 — 해외구매 전 확인</span></li>
+            <li><span class="lang-en">Who services it in Korea, and where the parts come from.</span><span class="lang-ko">국내 AS 창구가 어디이고 부품이 어디서 오는지</span></li>
+            <li><span class="lang-en">Expansion battery price — often equal to the station itself.</span><span class="lang-ko">확장 배터리 가격 — 본체에 맞먹는 경우가 흔합니다</span></li>
+            <li><span class="lang-en">Do you need 10ms UPS switching, or just a camping outlet?</span><span class="lang-ko">10ms 자동절체(UPS)가 필요한지, 캠핑용 콘센트면 되는지</span></li>
+          </ul>
         </article>
       </div>
 
@@ -916,11 +1262,11 @@
   <section class="section" id="camping">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow"><span class="lang-en">04 · Camping</span><span class="lang-ko">04 · 캠핑</span></p>
-        <h2><span class="lang-en">Shelters: the three numbers that decide it</span><span class="lang-ko">쉘터: 결론을 내는 숫자는 세 개입니다</span></h2>
+        <p class="eyebrow"><span class="lang-en">04 · Outdoor &amp; sports · Camping · 3% category</span><span class="lang-ko">04 · 아웃도어·스포츠 · 캠핑 · 3% 구간</span></p>
+        <h2><span class="lang-en">Shelters and chairs: the three numbers that decide it</span><span class="lang-ko">쉘터와 체어: 결론을 내는 숫자는 세 개입니다</span></h2>
         <p>
-          <span class="lang-en">Shelters are the one category here where buyers genuinely return things — because the tent did not fit the site, the trunk, or the weather. So we publish the fit checks before the product.</span>
-          <span class="lang-ko">이 페이지에서 실제로 반품이 나오는 유일한 카테고리입니다. 텐트가 사이트에, 트렁크에, 혹은 날씨에 안 맞아서요. 그래서 제품보다 '맞는지 확인할 것'을 먼저 적습니다.</span>
+          <span class="lang-en">Tents are the one category here where buyers genuinely return things — because the tent did not fit the site, the trunk, or the weather. So the fit checks come before the products, and every card carries the seller count and the price against list.</span>
+          <span class="lang-ko">이 페이지에서 실제로 반품이 나오는 유일한 카테고리입니다. 텐트가 사이트에, 트렁크에, 혹은 날씨에 안 맞아서요. 그래서 제품보다 '맞는지 확인할 것'을 먼저 적고, 모든 카드에 판매처 수와 정가 대비 가격을 붙였습니다.</span>
         </p>
       </div>
 
@@ -933,25 +1279,61 @@
         <li><span class="lang-en">Whether the footprint is included (often sold separately)</span><span class="lang-ko">그라운드시트 포함 여부 (별매가 흔함)</span></li>
       </ul>
 
-      <div class="gear-grid" style="margin-top:24px">
-        <article class="gear">
-          <p class="eyebrow"><span class="lang-en">Slot 1 · Ultralight 2P</span><span class="lang-ko">슬롯 1 · 초경량 2인</span></p>
-          <h3><span class="lang-en">Backpacking shelter for 1–2</span><span class="lang-ko">1~2인 백패킹 쉘터</span></h3>
-          <p><span class="lang-en">Target: under 2.2kg packed, aluminum poles, double wall. Affiliate link pending.</span><span class="lang-ko">목표: 수납 2.2kg 이하, 알루미늄 폴, 더블월. 제휴 링크 연결 예정.</span></p>
-          <a class="btn btn-quiet btn-sm" href="#" data-affiliate-slot="camp-shelter-ultralight-2p" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Price to be linked</span><span class="lang-ko">링크 연결 예정</span></a>
+      <div class="cards two" style="margin-top:24px">
+        <article class="card">
+          <div class="card-top">
+            <span class="badge"><span class="lang-en">6-person living shell · price caution</span><span class="lang-ko">6인 리빙쉘 · 가격 주의</span></span>
+            <span class="price">₩1,896,570<small><span class="lang-en">list ₩1,392,000 · one Korean seller · checked 14 Dec</span><span class="lang-ko">정가 1,392,000원 · 국내배송 1곳 · 12-14 확인</span></small></span>
+          </div>
+          <h3>Snow Peak Landlock TP-671IV</h3>
+          <p class="verdict"><span class="lang-en">A 625cm living-room shell — the four-person all-season car-camp benchmark. Our problem is not the tent, it is the Korean price.</span><span class="lang-ko">625cm 거실형 리빙쉘 — 4인 가족 사계절 차박의 기준. 문제는 텐트가 아니라 국내 가격입니다.</span></p>
+          <ul class="pc good">
+            <li><span class="lang-en">625 × 405 × 205cm — a car-camp living room you stand up in</span><span class="lang-ko">625 × 405 × 205cm — 성인이 서서 다니는 차박 거실</span></li>
+            <li><span class="lang-en">A line running since 2010: poles and parts stay obtainable, which is what a tent's tenth year depends on</span><span class="lang-ko">2010년부터 이어온 라인 — 텐트의 10년 차를 결정하는 폴·부품 수급이 안정적</span></li>
+            <li><span class="lang-en">Domestic and overseas listings both exist: 1 seller in Korea, 14 buying abroad</span><span class="lang-ko">국내배송 1곳, 해외구매 14곳 — 두 경로를 비교할 수 있습니다</span></li>
+          </ul>
+          <ul class="pc bad">
+            <li><span class="lang-en">₩1,896,570 against a ₩1,392,000 list — 36% above the maker's price, because there is one domestic seller</span><span class="lang-ko">1,896,570원 vs 정가 1,392,000원 — 국내 판매처가 1곳뿐이라 정가보다 36% 비쌉니다</span></li>
+            <li><span class="lang-en">Heavy and slow to pitch — a two-person weekend tent it is not</span><span class="lang-ko">무겁고 설치가 느립니다 — 2인 주말 텐트가 아닙니다</span></li>
+          </ul>
+          <div class="skip-box"><b><span class="lang-en">Buy it only if</span><span class="lang-ko">이럴 때만 사세요</span></b> <span class="lang-en">you need the 6-person shell this season and you have compared the 14 overseas listings. Otherwise take the chair below now and decide on the tent in spring, when domestic stock returns.</span><span class="lang-ko">이번 시즌에 6인 리빙쉘이 꼭 필요하고, 해외구매 14곳과 가격을 비교해 봤다면. 아니라면 아래 체어부터 갖추고, 국내 재고가 돌아오는 봄에 텐트를 정하세요.</span></div>
+          <p class="card-src"><span class="lang-en">Price source — </span><span class="lang-ko">가격 출처 — </span><a href="https://prod.danawa.com/info/?pcode=71068124" rel="nofollow noopener" target="_blank">다나와 · <span class="lang-en">1 domestic seller</span><span class="lang-ko">국내배송 1곳</span></a></p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="#" data-affiliate-slot="camp-shelter-carcamp-34p" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Retailer price — link pending</span><span class="lang-ko">판매처 최저가 (링크 준비 중)</span></a>
+            <span class="slot-note"><span class="lang-en">Affiliate link · price unchanged for you</span><span class="lang-ko">제휴 링크 · 구매자 가격은 동일</span></span>
+          </div>
         </article>
-        <article class="gear">
-          <p class="eyebrow"><span class="lang-en">Slot 2 · Car-camp 3–4P</span><span class="lang-ko">슬롯 2 · 차박 3~4인</span></p>
-          <h3><span class="lang-en">Standing-height car-camp tent</span><span class="lang-ko">기립 가능한 차박 텐트</span></h3>
-          <p><span class="lang-en">Target: 180cm+ interior height, blackout coating, porch for a table. Affiliate link pending.</span><span class="lang-ko">목표: 내부 높이 180cm 이상, 암막 코팅, 테이블 놓을 전실. 링크 연결 예정.</span></p>
-          <a class="btn btn-quiet btn-sm" href="#" data-affiliate-slot="camp-shelter-carcamp-34p" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Price to be linked</span><span class="lang-ko">링크 연결 예정</span></a>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="badge"><span class="lang-en">Camp entry pick</span><span class="lang-ko">캠핑 진입 1픽</span></span>
+            <span class="price">₩111,290<small><span class="lang-en">black ₩79,970 · checked 11 Dec</span><span class="lang-ko">블랙 79,970원 · 12-11 확인</span></small></span>
+          </div>
+          <h3>Helinox Chair One</h3>
+          <p class="verdict"><span class="lang-en">890g carrying 145kg — the chair that makes the rest of the kit worth bringing.</span><span class="lang-ko">890g에 145kg — 나머지 장비를 챙길 이유를 만드는 체어.</span></p>
+          <ul class="pc good">
+            <li><span class="lang-en">890–960g with a 145kg load rating — the standard other camp chairs are measured against</span><span class="lang-ko">890~960g, 내하중 145kg — 다른 캠핑 체어가 비교되는 기준</span></li>
+            <li><span class="lang-en">27 domestic sellers, black at ₩79,970 from 10 of them; the newer "re" is ₩135,850</span><span class="lang-ko">국내배송 27곳, 그중 블랙은 79,970원(10곳). 신형 re는 135,850원(35곳)</span></li>
+            <li><span class="lang-en">Buy it with the table: the bundle is cheaper than the two separately and packs into one bag</span><span class="lang-ko">테이블과 세트로 사면 따로 사는 것보다 싸고, 가방 하나에 들어갑니다</span></li>
+          </ul>
+          <ul class="pc bad">
+            <li><span class="lang-en">Low back — a chair for eating and packing, not for an hour of lying back</span><span class="lang-ko">등받이가 낮습니다 — 식사·정리용이고, 한 시간 눕는 용도가 아닙니다</span></li>
+          </ul>
+          <div class="skip-box"><b><span class="lang-en">Skip it if</span><span class="lang-ko">이런 분은 패스</span></b> <span class="lang-en">you want a high-back relaxer, or you never carry your own gear. At that point weight stops being the selling point.</span><span class="lang-ko">높은 등받이 릴렉스 체어를 원하거나, 장비를 직접 들지 않는다면. 그때는 무게가 장점이 아니게 됩니다.</span></div>
+          <p class="card-src"><span class="lang-en">Price source — </span><span class="lang-ko">가격 출처 — </span><a href="https://prod.danawa.com/info/?pcode=21549044" rel="nofollow noopener" target="_blank">다나와 · 27<span class="lang-en"> domestic sellers</span><span class="lang-ko">곳 국내배송</span></a></p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="#" data-affiliate-slot="camp-chair-helinox" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Retailer price — link pending</span><span class="lang-ko">판매처 최저가 (링크 준비 중)</span></a>
+            <span class="slot-note"><span class="lang-en">Affiliate link · price unchanged for you</span><span class="lang-ko">제휴 링크 · 구매자 가격은 동일</span></span>
+          </div>
         </article>
-        <article class="gear">
-          <p class="eyebrow"><span class="lang-en">Slot 3 · Tarp / wing</span><span class="lang-ko">슬롯 3 · 타프</span></p>
-          <h3><span class="lang-en">All-season tarp for shade and rain</span><span class="lang-ko">사계절 타프</span></h3>
-          <p><span class="lang-en">Target: 4×4m or larger, PU 2,000mm+, poles included. Affiliate link pending.</span><span class="lang-ko">목표: 4×4m 이상, 내수압 2,000mm 이상, 폴 포함. 링크 연결 예정.</span></p>
-          <a class="btn btn-quiet btn-sm" href="#" data-affiliate-slot="camp-tarp-allseason" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Price to be linked</span><span class="lang-ko">링크 연결 예정</span></a>
-        </article>
+      </div>
+
+      <div class="slots">
+        <p class="slots-h"><span class="lang-en">Slots we are still checking — a model is only listed once its price and seller count hold up</span><span class="lang-ko">아직 확인 중인 슬롯 — 가격과 판매처 수가 확인된 모델만 올립니다</span></p>
+        <ul>
+          <li><span><span class="lang-en">Ultralight 2P shelter</span><span class="lang-ko">초경량 2인 쉘터</span></span><a class="btn btn-quiet btn-xs" href="#" data-affiliate-slot="camp-shelter-ultralight-2p" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Link pending</span><span class="lang-ko">링크 준비 중</span></a></li>
+          <li><span><span class="lang-en">All-season tarp</span><span class="lang-ko">사계절 타프</span></span><a class="btn btn-quiet btn-xs" href="#" data-affiliate-slot="camp-tarp-allseason" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Link pending</span><span class="lang-ko">링크 준비 중</span></a></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -960,21 +1342,44 @@
   <section class="section" id="mtb">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow"><span class="lang-en">05 · MTB</span><span class="lang-ko">05 · MTB</span></p>
-        <h2><span class="lang-en">Brakes and computers: compatibility beats specs</span><span class="lang-ko">브레이크·속도계: 스펙보다 호환성</span></h2>
+        <p class="eyebrow"><span class="lang-en">04 · Outdoor &amp; sports · MTB · 3% category</span><span class="lang-ko">04 · 아웃도어·스포츠 · MTB · 3% 구간</span></p>
+        <h2><span class="lang-en">A computer you can read, brakes that fit</span><span class="lang-ko">읽히는 속도계, 맞는 브레이크</span></h2>
         <p>
-          <span class="lang-en">A 4-piston brake that does not fit your frame is not an upgrade, it is a return. These two checklists exist to keep it from happening.</span>
-          <span class="lang-ko">프레임에 안 맞는 4피스톤 브레이크는 업그레이드가 아니라 반품입니다. 그 일을 막으려고 확인 목록을 먼저 둡니다.</span>
+          <span class="lang-en">A 4-piston brake that does not fit your frame is not an upgrade, it is a return. The checklist on the right exists to keep it from happening — and the computer on the left is the one part that never needs to fit anything.</span>
+          <span class="lang-ko">프레임에 안 맞는 4피스톤 브레이크는 업그레이드가 아니라 반품입니다. 오른쪽 확인 목록이 그 일을 막고, 왼쪽 속도계는 무엇에도 맞출 필요가 없는 부품입니다.</span>
         </p>
       </div>
 
       <div class="cards two">
         <article class="card">
           <div class="card-top">
-            <span class="badge"><span class="lang-en">Brakes</span><span class="lang-ko">브레이크</span></span>
-            <span class="price">$180–320<small><span class="lang-en">set, typical</span><span class="lang-ko">세트 기준 통상가</span></small></span>
+            <span class="badge"><span class="lang-en">MTB pick · stable price</span><span class="lang-ko">MTB 1픽 · 가격 안정</span></span>
+            <span class="price">₩519,000<small><span class="lang-en">checked 15 Dec 2026 · 24 sellers</span><span class="lang-ko">2026-12-15 확인 · 24곳</span></small></span>
           </div>
-          <h3><span class="lang-en">Trail/XC hydraulic disc brakes</span><span class="lang-ko">트레일·XC 유압 디스크 브레이크</span></h3>
+          <h3>Garmin Edge 540</h3>
+          <p class="verdict"><span class="lang-en">42-hour battery and IPX7 — navigation, heart rate and power on one screen that survives the rain.</span><span class="lang-ko">42시간 배터리·IPX7 — 내비와 심박을 한 화면에, 비를 맞아도.</span></p>
+          <ul class="pc good">
+            <li><span class="lang-en">42 hours — a 200km ride without charging, and still battery left for the week</span><span class="lang-ko">42시간 — 200km 라이딩도 충전 없이, 주중 라이딩까지 남습니다</span></li>
+            <li><span class="lang-en">IPX7 — rain and mud are the normal condition, not the exception</span><span class="lang-ko">IPX7 — 비와 진흙은 예외가 아니라 기본 조건입니다</span></li>
+            <li><span class="lang-en">The same ₩519,000 at Danawa and Enuri, 24 sellers, 4.7 stars — no timing game</span><span class="lang-ko">다나와·에누리 모두 519,000원, 판매처 24곳, 별점 4.7 — 타이밍 싸움이 없습니다</span></li>
+          </ul>
+          <ul class="pc bad">
+            <li><span class="lang-en">The 1040 class buys a bigger screen and more battery — if you race with a power meter, look there</span><span class="lang-ko">1040급은 화면이 크고 배터리가 더 깁니다 — 파워미터로 레이스를 뛴다면 그쪽</span></li>
+          </ul>
+          <div class="skip-box"><b><span class="lang-en">Skip it if</span><span class="lang-ko">이런 분은 패스</span></b> <span class="lang-en">a phone app is enough for your rides. A bike computer is for people who ride long enough that the phone battery matters.</span><span class="lang-ko">폰 앱으로 충분하다면. 속도계는 폰 배터리가 문제가 되는 거리를 타는 사람의 물건입니다.</span></div>
+          <p class="card-src"><span class="lang-en">Price source — </span><span class="lang-ko">가격 출처 — </span><a href="https://price.enuri.com/catalog/102574407" rel="nofollow noopener" target="_blank">에누리 · 24<span class="lang-en"> sellers</span><span class="lang-ko">곳</span></a></p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="#" data-affiliate-slot="mtb-computer-gps" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Retailer price — link pending</span><span class="lang-ko">판매처 최저가 (링크 준비 중)</span></a>
+            <span class="slot-note"><span class="lang-en">Affiliate link · price unchanged for you</span><span class="lang-ko">제휴 링크 · 구매자 가격은 동일</span></span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="badge"><span class="lang-en">Checklist · before you upgrade</span><span class="lang-ko">체크리스트 · 업그레이드 전</span></span>
+            <span class="price">6 <small><span class="lang-en">fit checks</span><span class="lang-ko">호환 확인</span></small></span>
+          </div>
+          <h3><span class="lang-en">Hydraulic disc brakes: what makes one fit your bike</span><span class="lang-ko">유압 디스크 브레이크, 무엇이 '내 자전거에 맞는지'를 정하나</span></h3>
           <ul class="checklist" style="margin-top:0">
             <li><span class="lang-en">Rotor mount: 6-bolt vs Center Lock</span><span class="lang-ko">로터 규격: 6볼트 vs 센터락</span></li>
             <li><span class="lang-en">Hose length vs your frame routing</span><span class="lang-ko">호스 길이 vs 프레임 내장 경로</span></li>
@@ -983,31 +1388,14 @@
             <li><span class="lang-en">Post-mount standard (IS vs PM)</span><span class="lang-ko">마운트 규격(IS vs PM)</span></li>
             <li><span class="lang-en">Lever reach adjustment for your hand size</span><span class="lang-ko">레버 리치 조절 가능 여부</span></li>
           </ul>
-          <div class="card-actions">
-            <a class="btn btn-primary" href="#" data-affiliate-slot="mtb-brakes-4piston" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Check the pick</span><span class="lang-ko">추천 모델 보기</span></a>
-            <span class="slot-note"><span class="lang-en">Affiliate slot — model to be confirmed</span><span class="lang-ko">제휴 슬롯 — 모델 확정 예정</span></span>
-          </div>
         </article>
+      </div>
 
-        <article class="card">
-          <div class="card-top">
-            <span class="badge"><span class="lang-en">Computer</span><span class="lang-ko">속도계</span></span>
-            <span class="price">$200–450<small><span class="lang-en">GPS unit</span><span class="lang-ko">GPS 모델 기준</span></small></span>
-          </div>
-          <h3><span class="lang-en">GPS bike computer with trail maps</span><span class="lang-ko">트레일 지도 지원 GPS 속도계</span></h3>
-          <ul class="checklist" style="margin-top:0">
-            <li><span class="lang-en">Battery life vs your longest ride</span><span class="lang-ko">배터리 시간 vs 최장 라이딩</span></li>
-            <li><span class="lang-en">Offline maps for the trails you ride</span><span class="lang-ko">주행 코스의 오프라인 지도 지원</span></li>
-            <li><span class="lang-en">Sensor pairing: HR, power, cadence, e-bike</span><span class="lang-ko">심박·파워·케이던스·e-bike 연동</span></li>
-            <li><span class="lang-en">Mount type included in the box</span><span class="lang-ko">기본 포함 마운트 종류</span></li>
-            <li><span class="lang-en">GPX import/export — not locked to one app</span><span class="lang-ko">GPX 입출력 — 특정 앱에 종속되지 않는지</span></li>
-            <li><span class="lang-en">Readability in direct sun</span><span class="lang-ko">직사광선 아래 가독성</span></li>
-          </ul>
-          <div class="card-actions">
-            <a class="btn btn-primary" href="#" data-affiliate-slot="mtb-computer-gps" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Check the pick</span><span class="lang-ko">추천 모델 보기</span></a>
-            <span class="slot-note"><span class="lang-en">Affiliate slot — model to be confirmed</span><span class="lang-ko">제휴 슬롯 — 모델 확정 예정</span></span>
-          </div>
-        </article>
+      <div class="slots">
+        <p class="slots-h"><span class="lang-en">Slots we are still checking — a model is only listed once its price and seller count hold up</span><span class="lang-ko">아직 확인 중인 슬롯 — 가격과 판매처 수가 확인된 모델만 올립니다</span></p>
+        <ul>
+          <li><span><span class="lang-en">4-piston trail brakes (Shimano SLX M7120 is the candidate, one seller only)</span><span class="lang-ko">4피스톤 트레일 브레이크 (시마노 SLX M7120 후보, 판매처 1곳)</span></span><a class="btn btn-quiet btn-xs" href="#" data-affiliate-slot="mtb-brakes-4piston" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Link pending</span><span class="lang-ko">링크 준비 중</span></a></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -1016,49 +1404,60 @@
   <section class="section" id="golf">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow"><span class="lang-en">06 · Golf</span><span class="lang-ko">06 · 골프</span></p>
+        <p class="eyebrow"><span class="lang-en">04 · Outdoor &amp; sports · Golf · 3% category</span><span class="lang-ko">04 · 아웃도어·스포츠 · 골프 · 3% 구간</span></p>
         <h2><span class="lang-en">Rangefinders: buy for the course you play</span><span class="lang-ko">거리측정기: 당신이 치는 코스에 맞춰 사세요</span></h2>
         <p>
-          <span class="lang-en">The difference between a $199 and a $450 unit is mostly pin-locking speed in fog and how steady the image is in your hand. Both are measurable, neither is marketing.</span>
-          <span class="lang-ko">20만 원대와 60만 원대의 차이는 안개 속 핀 인식 속도, 그리고 손에 들었을 때 흔들림입니다. 둘 다 측정 가능한 차이이고, 마케팅이 아닙니다.</span>
+          <span class="lang-en">The difference between an entry unit and a flagship is mostly pin-locking speed in fog and how steady the image stays in your hand. One pick below, with 129 official sellers behind it — the rest of the tiers are still being checked.</span>
+          <span class="lang-ko">20만원대와 60만원대의 차이는 대개 안개 속 핀 인식 속도, 그리고 손에 들었을 때 흔들림입니다. 아래 픽 하나는 정품 판매처 129곳이 받쳐 주고, 나머지 구간은 아직 확인 중입니다.</span>
         </p>
       </div>
 
-      <div class="cards three">
+      <div class="cards two">
         <article class="card">
           <div class="card-top">
-            <span class="badge"><span class="lang-en">Entry</span><span class="lang-ko">입문</span></span>
-            <span class="price">$199–249</span>
+            <span class="badge"><span class="lang-en">Golf pick · tournament legal</span><span class="lang-ko">골프 1픽 · 대회 적합</span></span>
+            <span class="price">₩414,690<small><span class="lang-en">129 official sellers · checked 15 Dec</span><span class="lang-ko">정품 129곳 · 12-15 확인</span></small></span>
           </div>
-          <h3><span class="lang-en">Slope on, no stabilization</span><span class="lang-ko">경사 보정, 손떨림 보정 없음</span></h3>
-          <p class="verdict"><span class="lang-en">Fine for flat parkland courses and clear weather. The honest limit: pin lock struggles in mist and against bare trees.</span><span class="lang-ko">평지형 코스와 맑은 날엔 충분합니다. 솔직한 한계는 안개·잎 없는 나무 배경에서 핀 인식이 흔들린다는 점.</span></p>
+          <h3>Bushnell Tour V6 Non-Slope</h3>
+          <p class="verdict"><span class="lang-en">Tournament-legal non-slope: 1m accuracy and pin vibration, at ₩414,690 with the supply to back it.</span><span class="lang-ko">대회 적합 논슬로프 — 1m 오차, 핀 진동 알림, 41만원대.</span></p>
+          <ul class="pc good">
+            <li><span class="lang-en">129 official sellers against 14 for the step-up V6 SHIFT — the supply is what a ₩400k purchase needs</span><span class="lang-ko">정품 129곳 (상위 V6 SHIFT는 14곳) — 40만원대 구매에 필요한 건 유통입니다</span></li>
+            <li><span class="lang-en">Non-slope is legal in competition — nothing to switch off on a scoring round</span><span class="lang-ko">논슬로프는 규정상 대회 사용 가능 — 스코어 라운드에서 끌 필요가 없습니다</span></li>
+            <li><span class="lang-en">1m accuracy and pin vibration are rare at this price; above it you buy glass, not function</span><span class="lang-ko">1m 오차·핀 진동은 이 가격대에서 드뭅니다. 위로 올라가면 사는 건 기능이 아니라 렌즈입니다</span></li>
+          </ul>
+          <ul class="pc bad">
+            <li><span class="lang-en">No slope compensation — a hillier course will cost you a club or two on the approach</span><span class="lang-ko">경사 보정 없음 — 언덕이 많은 코스에서는 어프로치에서 클럽 하나를 잃습니다</span></li>
+          </ul>
+          <div class="skip-box"><b><span class="lang-en">Skip it if</span><span class="lang-ko">이런 분은 패스</span></b> <span class="lang-en">your home course needs slope, or you already use a GPS watch that gives front/middle/back.</span><span class="lang-ko">주로 치는 코스에 경사 보정이 필요하거나, 앞·중앙·뒤를 알려 주는 GPS 시계를 이미 쓴다면.</span></div>
+          <p class="card-src"><span class="lang-en">Price source — </span><span class="lang-ko">가격 출처 — </span><a href="https://prod.danawa.com/info/?pcode=19879613" rel="nofollow noopener" target="_blank">다나와 · <span class="lang-en">129 official sellers</span><span class="lang-ko">정품 129곳</span></a></p>
           <div class="card-actions">
-            <a class="btn btn-quiet" href="#" data-affiliate-slot="golf-rangefinder-entry" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">See the pick</span><span class="lang-ko">추천 모델 보기</span></a>
+            <a class="btn btn-primary btn-sm" href="#" data-affiliate-slot="golf-rangefinder-mid" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Retailer price — link pending</span><span class="lang-ko">판매처 최저가 (링크 준비 중)</span></a>
+            <span class="slot-note"><span class="lang-en">Affiliate link · price unchanged for you</span><span class="lang-ko">제휴 링크 · 구매자 가격은 동일</span></span>
           </div>
         </article>
+
         <article class="card">
           <div class="card-top">
-            <span class="badge"><span class="lang-en">Best overall</span><span class="lang-ko">종합 1픽</span></span>
-            <span class="price">$299–349</span>
+            <span class="badge"><span class="lang-en">How to choose a tier</span><span class="lang-ko">구간 고르는 법</span></span>
+            <span class="price">3 <small><span class="lang-en">tiers, by use</span><span class="lang-ko">용도별 구간</span></small></span>
           </div>
-          <h3><span class="lang-en">Slope + stabilization</span><span class="lang-ko">경사 보정 + 손떨림 보정</span></h3>
-          <p class="verdict"><span class="lang-en">The tier most 90-breakers should buy. Stabilization is the feature you feel on the first shot, not the tenth round.</span><span class="lang-ko">90타를 깨려는 대부분에게 맞는 구간. 손떨림 보정은 10라운드 뒤가 아니라 첫 샷에서 바로 느껴집니다.</span></p>
-          <div class="card-actions">
-            <a class="btn btn-primary" href="#" data-affiliate-slot="golf-rangefinder-mid" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">See the pick</span><span class="lang-ko">추천 모델 보기</span></a>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-top">
-            <span class="badge"><span class="lang-en">Premium</span><span class="lang-ko">프리미엄</span></span>
-            <span class="price">$399–450</span>
-          </div>
-          <h3><span class="lang-en">Flagship glass, fastest lock</span><span class="lang-ko">플래그십 광학, 최속 인식</span></h3>
-          <p class="verdict"><span class="lang-en">Worth it if you play dawn rounds, links courses, or in rain. Otherwise you are paying for margin you will not notice.</span><span class="lang-ko">새벽 라운드, 링크스 코스, 우천 라운드를 뛴다면 값어치가 있습니다. 아니라면 체감하지 못할 여유분에 돈을 내는 셈.</span></p>
-          <div class="card-actions">
-            <a class="btn btn-quiet" href="#" data-affiliate-slot="golf-rangefinder-premium" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">See the pick</span><span class="lang-ko">추천 모델 보기</span></a>
-          </div>
+          <h3><span class="lang-en">Entry, mid or flagship — decided by your course, not your handicap</span><span class="lang-ko">입문·중급·플래그십 — 핸디캡이 아니라 코스가 정합니다</span></h3>
+          <ul class="pc good">
+            <li><span class="lang-en"><b>Entry</b> — flat parkland, clear weather, slope on. The limit is pin lock in mist and against bare trees.</span><span class="lang-ko"><b>입문</b> — 평지형 코스, 맑은 날, 경사 보정 포함. 안개·잎 없는 나무 배경에서 핀 인식이 흔들립니다</span></li>
+            <li><span class="lang-en"><b>Mid</b> — the tier most 90-breakers should buy; stabilization is felt on the first shot, not the tenth round.</span><span class="lang-ko"><b>중급</b> — 90타를 깨려는 대부분에게 맞는 구간. 손떨림 보정은 10라운드 뒤가 아니라 첫 샷에서 느껴집니다</span></li>
+            <li><span class="lang-en"><b>Flagship</b> — worth it for dawn rounds, links courses and rain. Otherwise you pay for margin you will not notice.</span><span class="lang-ko"><b>플래그십</b> — 새벽·링크스·우천 라운드를 뛴다면 값어치가 있습니다. 아니라면 체감 못 할 여유분에 돈을 냅니다</span></li>
+          </ul>
         </article>
       </div>
+
+      <div class="slots">
+        <p class="slots-h"><span class="lang-en">Slots we are still checking — a model is only listed once its price and seller count hold up</span><span class="lang-ko">아직 확인 중인 슬롯 — 가격과 판매처 수가 확인된 모델만 올립니다</span></p>
+        <ul>
+          <li><span><span class="lang-en">Entry rangefinder (slope, no stabilization)</span><span class="lang-ko">입문 거리측정기 (경사 보정, 손떨림 보정 없음)</span></span><a class="btn btn-quiet btn-xs" href="#" data-affiliate-slot="golf-rangefinder-entry" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Link pending</span><span class="lang-ko">링크 준비 중</span></a></li>
+          <li><span><span class="lang-en">Flagship glass (fastest pin lock)</span><span class="lang-ko">플래그십 렌즈 (최속 핀 인식)</span></span><a class="btn btn-quiet btn-xs" href="#" data-affiliate-slot="golf-rangefinder-premium" rel="sponsored nofollow noopener" target="_blank"><span class="lang-en">Link pending</span><span class="lang-ko">링크 준비 중</span></a></li>
+        </ul>
+      </div>
+
       <p class="footnote">
         <span class="lang-en">Slope compensation is not legal in competition play under most rules of golf — check before you use it in a tournament, and switch it off for scoring rounds.</span>
         <span class="lang-ko">경사 보정 기능은 대회 규칙상 사용이 제한됩니다. 공식 라운드 전 확인하고, 스코어 기록 라운드에서는 꺼 두세요.</span>
@@ -1070,7 +1469,7 @@
   <section class="section" id="digital">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow"><span class="lang-en">07 · Track B · Digital &amp; AI kits</span><span class="lang-ko">07 · 트랙 B · 디지털·AI 키트</span></p>
+        <p class="eyebrow"><span class="lang-en">05 · Digital &amp; AI kits · highest margin, zero stock</span><span class="lang-ko">05 · 디지털·AI 키트 · 고마진 (재고 0)</span></p>
         <h2><span class="lang-en">Files we made. Nothing to ship, nothing to return.</span><span class="lang-ko">우리가 만든 파일. 배송 없음, 반품 없음.</span></h2>
         <p>
           <span class="lang-en">Three kits, built from real work rather than theory. Every one is downloadable in under a minute, and every one shows its contents and a free sample before you pay.</span>
@@ -1085,14 +1484,15 @@
             <span class="price">$29<small>₩39,000</small></span>
           </div>
           <h3><span class="lang-en">Business Plan &amp; Revenue Forecast Kit</span><span class="lang-ko">사업계획·매출 FCST 실무 키트</span></h3>
-          <p class="verdict"><span class="lang-en">A driver-based 12-month forecast with three scenarios, a one-page plan and a monthly close checklist — in Excel and Notion.</span><span class="lang-ko">드라이버 기반 12개월 매출 추정(3시나리오), 1페이지 사업계획, 월 마감 체크리스트를 엑셀·노션으로.</span></p>
+          <p class="verdict"><span class="lang-en">A driver-based 12-month forecast with three scenarios, a one-page plan and a Notion KPI database guide — an Excel workbook plus the PDF that explains it.</span><span class="lang-ko">드라이버 기반 12개월 매출 추정(3시나리오) + 1페이지 사업계획 + 노션 KPI DB 구조 가이드 — 엑셀과 PDF로.</span></p>
           <ul>
-            <li><span class="lang-en">Excel model: revenue drivers, COGS, opex, cash flow, 3 scenarios</span><span class="lang-ko">엑셀 모델: 매출 드라이버·원가·판관비·현금흐름, 3시나리오</span></li>
-            <li><span class="lang-en">Notion dashboard: monthly KPI, variance view</span><span class="lang-ko">노션 대시보드: 월별 KPI·차이 분석</span></li>
-            <li><span class="lang-en">One-page plan template + investor-ready summary block</span><span class="lang-ko">1페이지 사업계획 템플릿 + 요약 블록</span></li>
-            <li><span class="lang-en">Fixture data included so formulas are never blank</span><span class="lang-ko">수식이 비지 않도록 예시 데이터 포함</span></li>
+            <li><span class="lang-en">Excel model, 7 sheets: units × price × growth × seasonality → revenue, COGS, opex and cash flow across 12 months</span><span class="lang-ko">엑셀 모델 7시트: 채널별 판매량·단가·성장률·계절성 → 매출·원가·판관비·현금흐름 12개월</span></li>
+            <li><span class="lang-en">One scenario switch: conservative / base / upside recalculate profit, cash and KPI together</span><span class="lang-ko">시나리오 스위치 1칸: 보수·기본·상향이 12개월 손익·현금·KPI를 동시에 다시 계산</span></li>
+            <li><span class="lang-en">5-page PDF guide: one-page plan template, the 12-item month-end close checklist, and how to build the Notion KPI database in 7 minutes</span><span class="lang-ko">PDF 가이드 5쪽: 1페이지 사업계획 템플릿, 월 마감 체크리스트 12항목, 노션 KPI DB를 7분에 만드는 법</span></li>
+            <li><span class="lang-en">Fixture data throughout — no formula is ever blank when you open it</span><span class="lang-ko">예시 데이터가 채워져 있어 열자마자 빈 수식이 없습니다</span></li>
           </ul>
-          <div class="meta"><span>XLSX</span><span>NOTION</span><span>PDF</span><span class="lang-en"><span>KR + EN</span></span><span class="lang-ko"><span>한/영</span></span></div>
+          <div class="meta"><span>XLSX</span><span>PDF</span><span class="lang-en"><span>NOTION GUIDE</span></span><span class="lang-ko"><span>노션 가이드</span></span><span class="lang-en"><span>KR + EN</span></span><span class="lang-ko"><span>한/영</span></span></div>
+          <button class="sample-link" type="button" data-sample="finance"><span class="lang-en">Free sample · 3 pages (PDF)</span><span class="lang-ko">무료 샘플 3쪽 (PDF)</span></button>
           <div class="kit-actions">
             <button class="btn btn-quiet btn-sm" type="button" data-preview="finance" aria-haspopup="dialog"><span class="lang-en">Preview contents</span><span class="lang-ko">구성 미리보기</span></button>
             <button class="btn btn-primary btn-sm" type="button" data-buy="finance"><span class="lang-en">Buy</span><span class="lang-ko">구매</span></button>
@@ -1113,6 +1513,7 @@
             <li><span class="lang-en">Before/after examples for 6 of them</span><span class="lang-ko">6개는 Before/After 예시 포함</span></li>
           </ul>
           <div class="meta"><span>PDF</span><span>MARKDOWN</span><span class="lang-en"><span>KR + EN</span></span><span class="lang-ko"><span>한/영</span></span></div>
+          <button class="sample-link" type="button" data-sample="ai"><span class="lang-en">Free sample · 5 prompts (PDF)</span><span class="lang-ko">무료 샘플 · 프롬프트 5개 (PDF)</span></button>
           <div class="kit-actions">
             <button class="btn btn-quiet btn-sm" type="button" data-preview="ai" aria-haspopup="dialog"><span class="lang-en">Preview contents</span><span class="lang-ko">구성 미리보기</span></button>
             <button class="btn btn-primary btn-sm" type="button" data-buy="ai"><span class="lang-en">Buy</span><span class="lang-ko">구매</span></button>
@@ -1133,6 +1534,7 @@
             <li><span class="lang-en">Season budget tracker for all three</span><span class="lang-ko">세 활동 통합 시즌 예산표</span></li>
           </ul>
           <div class="meta"><span>XLSX</span><span>PDF</span><span class="lang-en"><span>KR + EN</span></span><span class="lang-ko"><span>한/영</span></span></div>
+          <button class="sample-link" type="button" data-sample="outdoor"><span class="lang-en">Free sample · packing checklist (PDF)</span><span class="lang-ko">무료 샘플 · 패킹 체크리스트 (PDF)</span></button>
           <div class="kit-actions">
             <button class="btn btn-quiet btn-sm" type="button" data-preview="outdoor" aria-haspopup="dialog"><span class="lang-en">Preview contents</span><span class="lang-ko">구성 미리보기</span></button>
             <button class="btn btn-primary btn-sm" type="button" data-buy="outdoor"><span class="lang-en">Buy</span><span class="lang-ko">구매</span></button>
@@ -1184,7 +1586,7 @@
   <section class="section" id="disclosure">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow"><span class="lang-en">08 · Disclosure</span><span class="lang-ko">08 · 제휴 고지</span></p>
+        <p class="eyebrow"><span class="lang-en">06 · Disclosure</span><span class="lang-ko">06 · 제휴 고지</span></p>
         <h2><span class="lang-en">What we earn, and from whom</span><span class="lang-ko">우리가 무엇으로, 누구에게서 버는지</span></h2>
       </div>
       <div class="disclosure">
@@ -1250,7 +1652,7 @@
         <details>
           <summary><span class="lang-en">Are the prices on this page Korean prices?</span><span class="lang-ko">이 페이지 가격은 국내 가격인가요?</span></summary>
           <div class="a">
-            <p><span class="lang-en">No — they are US list prices for 120V models, used so the three can be compared on one basis. Korean 220V units are sold through Coupang, Naver and brand stores at different prices, sometimes 1.5× or more. Compare within one market.</span><span class="lang-ko">아닙니다. 120V 미국 정가이며, 세 제품을 같은 기준으로 비교하려고 쓴 값입니다. 국내 220V 제품은 쿠팡·네이버·브랜드몰에서 다른 가격에 팔리고, 1.5배 이상 차이 나기도 합니다. 같은 시장 안에서 비교하세요.</span></p>
+            <p><span class="lang-en">Almost all of them are: the card price is the lowest Korean listing we found on Danawa or Enuri on the date shown, with the seller count behind it. The only exception is the 1kWh power-station table, which uses US 120V list prices so three models can be compared on one basis — the Korean 220V unit is priced separately underneath it. The two markets are never mixed in one table.</span><span class="lang-ko">대부분 그렇습니다. 카드의 가격은 확인일에 다나와·에누리에서 찾은 국내 최저가이고, 그 뒤에 판매처 수를 적었습니다. 예외는 1kWh 파워뱅크 비교표 하나입니다. 세 모델을 같은 기준으로 놓기 위해 미국 120V 정가를 썼고, 국내 220V 제품은 그 아래에 따로 가격을 적었습니다. 두 시장 가격은 한 표에 섞지 않습니다.</span></p>
           </div>
         </details>
       </div>
@@ -1278,6 +1680,7 @@
           <li><a href="#categories"><span class="lang-en">All categories</span><span class="lang-ko">전체 카테고리</span></a></li>
           <li><a href="#tech"><span class="lang-en">Tech &amp; gear</span><span class="lang-ko">테크·장비</span></a></li>
           <li><a href="#home"><span class="lang-en">Home &amp; living</span><span class="lang-ko">홈·리빙</span></a></li>
+          <li><a href="#beauty"><span class="lang-en">Beauty &amp; health</span><span class="lang-ko">뷰티·헬스</span></a></li>
           <li><a href="#compare"><span class="lang-en">Power station comparison</span><span class="lang-ko">파워뱅크 비교</span></a></li>
           <li><a href="#camping"><span class="lang-en">Camping shelters</span><span class="lang-ko">캠핑 쉘터</span></a></li>
           <li><a href="#mtb"><span class="lang-en">MTB brakes &amp; computers</span><span class="lang-ko">MTB 브레이크·속도계</span></a></li>
@@ -1372,7 +1775,7 @@
       "@id": "https://janus1209-luke.github.io/gear-pick-store/#website",
       "url": "https://janus1209-luke.github.io/gear-pick-store/",
       "name": "GearPick",
-      "description": "Zero-stock curation across tech and gear, home and living, outdoor and sports, plus instant-download digital kits. Compared on manufacturer specs; no inventory held, no returns handled.",
+      "description": "Zero-stock curation across tech and gear, home and living, beauty and health, outdoor and sports, plus instant-download digital kits. Sixteen picks with the price checked and the seller count behind it; no inventory held, no returns handled.",
       "inLanguage": ["en", "ko"]
     },
     {
@@ -1414,6 +1817,31 @@
             "offers": {"@type": "Offer", "price": "699.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}
           }
         }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "name": "GearPick — 16 picks, prices checked December 2026 (KRW)",
+      "description": "Sixteen products across tech, home, beauty·health and outdoor, each with the Korean lowest price we checked and the seller count behind it.",
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "numberOfItems": 16,
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "item": {"@type": "Product", "name": "SONY WH-1000XM6", "brand": {"@type": "Brand", "name": "SONY"}, "offers": {"@type": "Offer", "price": "467440", "priceCurrency": "KRW"}}},
+        {"@type": "ListItem", "position": 2, "item": {"@type": "Product", "name": "Samsung Portable SSD T9 2TB", "brand": {"@type": "Brand", "name": "Samsung"}, "offers": {"@type": "Offer", "price": "630990", "priceCurrency": "KRW"}}},
+        {"@type": "ListItem", "position": 3, "item": {"@type": "Product", "name": "Anker 150W Prime Charging Station A1903", "brand": {"@type": "Brand", "name": "Anker"}, "offers": {"@type": "Offer", "price": "93900", "priceCurrency": "KRW"}}},
+        {"@type": "ListItem", "position": 4, "item": {"@type": "Product", "name": "Roborock Qrevo L Pro", "brand": {"@type": "Brand", "name": "Roborock"}, "offers": {"@type": "Offer", "price": "498990", "priceCurrency": "KRW"}}},
+        {"@type": "ListItem", "position": 5, "item": {"@type": "Product", "name": "LG PuriCare 360 Air Purifier AS186HWWA", "brand": {"@type": "Brand", "name": "LG"}, "offers": {"@type": "Offer", "price": "335046", "priceCurrency": "KRW"}}},
+        {"@type": "ListItem", "position": 6, "item": {"@type": "Product", "name": "Philips 7000 Series Combi XXL Airfryer HD9880/90", "brand": {"@type": "Brand", "name": "Philips"}, "offers": {"@type": "Offer", "price": "374420", "priceCurrency": "KRW"}}},
+        {"@type": "ListItem", "position": 7, "item": {"@type": "Product", "name": "De'Longhi Dedica EC685", "brand": {"@type": "Brand", "name": "De'Longhi"}, "offers": {"@type": "Offer", "price": "229730", "priceCurrency": "KRW"}}},
+        {"@type": "ListItem", "position": 8, "item": {"@type": "Product", "name": "Dyson Purifier Humidify+Cool PH2", "brand": {"@type": "Brand", "name": "Dyson"}, "offers": {"@type": "Offer", "price": "852900", "priceCurrency": "KRW"}}},
+        {"@type": "ListItem", "position": 9, "item": {"@type": "Product", "name": "Dyson Airwrap i.d. HS08", "brand": {"@type": "Brand", "name": "Dyson"}, "offers": {"@type": "Offer", "price": "476940", "priceCurrency": "KRW"}}},
+        {"@type": "ListItem", "position": 10, "item": {"@type": "Product", "name": "Medicube AGE-R Booster Pro", "brand": {"@type": "Brand", "name": "Medicube"}, "offers": {"@type": "Offer", "price": "173340", "priceCurrency": "KRW"}}},
+        {"@type": "ListItem", "position": 11, "item": {"@type": "Product", "name": "InBody Dial H40NWi", "brand": {"@type": "Brand", "name": "InBody"}, "offers": {"@type": "Offer", "price": "448090", "priceCurrency": "KRW"}}},
+        {"@type": "ListItem", "position": 12, "item": {"@type": "Product", "name": "Bushnell Tour V6 Non-Slope", "brand": {"@type": "Brand", "name": "Bushnell"}, "offers": {"@type": "Offer", "price": "414690", "priceCurrency": "KRW"}}},
+        {"@type": "ListItem", "position": 13, "item": {"@type": "Product", "name": "EcoFlow DELTA 3 Plus (Korean 220V)", "brand": {"@type": "Brand", "name": "EcoFlow"}, "offers": {"@type": "Offer", "price": "1290000", "priceCurrency": "KRW"}}},
+        {"@type": "ListItem", "position": 14, "item": {"@type": "Product", "name": "Snow Peak Landlock TP-671IV", "brand": {"@type": "Brand", "name": "Snow Peak"}, "offers": {"@type": "Offer", "price": "1896570", "priceCurrency": "KRW"}}},
+        {"@type": "ListItem", "position": 15, "item": {"@type": "Product", "name": "Helinox Chair One", "brand": {"@type": "Brand", "name": "Helinox"}, "offers": {"@type": "Offer", "price": "111290", "priceCurrency": "KRW"}}},
+        {"@type": "ListItem", "position": 16, "item": {"@type": "Product", "name": "Garmin Edge 540", "brand": {"@type": "Brand", "name": "Garmin"}, "offers": {"@type": "Offer", "price": "519000", "priceCurrency": "KRW"}}}
       ]
     },
     {
@@ -1583,15 +2011,15 @@
       name: { en: "Business Plan & Revenue Forecast Kit", ko: "사업계획·매출 FCST 실무 키트" },
       price: { en: "$29 · ₩39,000", ko: "₩39,000 · $29" },
       sub: {
-        en: "Excel + Notion · Korean & English · lifetime updates",
-        ko: "엑셀 + 노션 · 한/영 · 평생 업데이트"
+        en: "Excel + PDF (incl. Notion KPI database guide) · Korean & English · lifetime updates",
+        ko: "엑셀 + PDF (노션 KPI DB 구조 가이드 포함) · 한/영 · 평생 업데이트"
       },
       contents: {
         en: [
           "12-month driver-based revenue forecast (unit price × volume × channel)",
           "Three scenarios on one switch: conservative / base / upside",
           "COGS, opex and simple cash-flow statement linked to the forecast",
-          "Monthly KPI dashboard in Notion with variance vs. plan",
+          "Notion KPI database structure, explained in the PDF guide (7-minute build)",
           "One-page business plan template (problem, offer, market, model, ask)",
           "Month-end close checklist for a one-person finance function"
         ],
@@ -1599,14 +2027,14 @@
           "12개월 드라이버 기반 매출 추정(단가 × 수량 × 채널)",
           "시나리오 3종을 스위치 하나로 전환: 보수 / 기본 / 상향",
           "원가·판관비·간이 현금흐름표가 추정과 연결",
-          "노션 월별 KPI 대시보드, 계획 대비 차이 분석 포함",
+          "노션 KPI DB 구조는 PDF 가이드에서 설명 (7분 세팅)",
           "1페이지 사업계획 템플릿(문제·제공가치·시장·수익모델·요청)",
-          "1인 재무 조직용 월 마감 체크리스트"
+          "1인 재무 조직용 월 마감 체크리스트 12항목"
         ]
       },
       sample: {
-        en: "Free sample: the full 'Revenue drivers' tab with fixture data, plus the contents page. Open it in Excel, Sheets or Numbers.",
-        ko: "무료 샘플: 예시 데이터가 채워진 '매출 드라이버' 시트 전체와 목차 페이지. 엑셀·구글시트·Numbers에서 열립니다."
+        en: "Free sample: a 3-page PDF — the driver structure of the model, the base-case M1–M3 numbers the workbook actually computes, and a filled one-page plan example.",
+        ko: "무료 샘플: 3쪽 PDF — 매출 드라이버 구조, 워크북이 실제로 계산한 기본 시나리오 M1–M3 숫자, 1페이지 사업계획 작성 예시."
       },
       who: {
         en: "For founders, side-business owners and finance staff who need a forecast that survives a question from a bank or an investor.",
@@ -1756,6 +2184,7 @@
   /* Free sample files served from this site (samples/).
      A kit with no entry here keeps the "not connected" notice. */
   var SAMPLES = {
+    finance: "samples/Finance_FCST_Sample.pdf",
     ai: "samples/AI_Prompt_Kit_Sample.pdf",
     outdoor: "samples/Outdoor_Planner_Sample.pdf"
   };
@@ -1773,6 +2202,11 @@
 
   document.getElementById("sampleBtn").addEventListener("click", function () {
     openSample(previewKey);
+  });
+  document.querySelectorAll("[data-sample]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      openSample(b.getAttribute("data-sample"));
+    });
   });
   document.getElementById("sampleLink").addEventListener("click", function (ev) {
     ev.preventDefault();
