@@ -81,7 +81,7 @@ KITS = [
      "price": "$49", "krw": "약 65,500원 · 18,700원 절약", "url": "https://janusphere2.gumroad.com/l/all-in-one-bundle",
      "desc": "세 상품을 한 번에. 결제하면 세 파일이 모두 라이브러리에 들어옵니다.",
      "desc_en": "All three kits in one purchase. After checkout the three files land in your Gumroad library — $49 instead of $63.",
-     "badge": "묶음 할인", "badge_en": "Bundle price", "file": "3종 전체"},
+     "badge": "묶음 할인", "badge_en": "Bundle price", "file": "3종 전체", "file_en": "All 3 files"},
 ]
 
 DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
@@ -372,14 +372,16 @@ def page(cat_key, items):
 
 def digital_page():
     cat = CATS["digital"]
-    nav = "".join(f'<a href="../{k}/" {"aria-current=page" if k == "digital" else ""}>{v["name"]}</a>'
-                  for k, v in CATS.items())
+    nav = "".join(
+        f'<a href="../{k}/" {"aria-current=page" if k == "digital" else ""}>'
+        f'<span class="ko">{v["name"]}</span><span class="en">{html.escape(v["en"])}</span></a>'
+        for k, v in CATS.items())
     cards = []
     for k in KITS:
         cards.append(f"""      <article class="card" data-sub="키트" data-price="0" data-rank="0" data-name="{html.escape((k['name'] + k['en']).lower())}">
         <div class="card-top"><span class="badge"><span class="ko">{html.escape(k['badge'])}</span><span class="en">{html.escape(k['badge_en'])}</span></span></div>
         <h2><span class="ko">{html.escape(k['name'])}</span><span class="en">{html.escape(k['en'])}</span></h2>
-        <p class="model"><span class="ko">{html.escape(k['en'])} · {html.escape(k['file'])}</span><span class="en">{html.escape(k['file'])} · instant download</span></p>
+        <p class="model"><span class="ko">{html.escape(k['en'])} · {html.escape(k['file'])}</span><span class="en">{html.escape(k.get('file_en') or k['file'])} · instant download</span></p>
         <p class="verdict ko">{html.escape(k['desc'])}</p>
         <p class="verdict en">{html.escape(k['desc_en'])}</p>
         <div class="price"><span class="now">{html.escape(k['price'])}</span><span class="low"><span class="ko">{html.escape(k['krw'])}</span><span class="en">USD · card or PayPal</span></span><span class="gap"><span class="ko">즉시 다운로드</span><span class="en">Instant</span></span></div>
