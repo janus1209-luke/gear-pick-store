@@ -302,6 +302,21 @@ def card_html(item, rank):
       </article>"""
 
 
+# --- Google Analytics 4 (one snippet per page; no ad features, no PII) --------
+GA = """<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XSVJ68ZNSJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XSVJ68ZNSJ');
+</script>
+"""
+GA_NOTE_KO = "<p>방문 통계를 위해 Google 애널리틱스를 사용합니다.</p>"
+GA_NOTE_KOR = ('<p><span class="ko">방문 통계를 위해 Google 애널리틱스를 사용합니다.</span>'
+               '<span class="en">We use Google Analytics for visitor statistics.</span></p>')
+
+
 def page(cat_key, items):
     cat = CATS[cat_key]
     nav = "".join(
@@ -316,6 +331,7 @@ def page(cat_key, items):
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
+{GA}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>{html.escape(title)}</title>
@@ -361,6 +377,7 @@ def page(cat_key, items):
 <footer><div class="wrap">
   <p>GearPick · <a href="../">전체 카테고리로 돌아가기</a> · 무료 샘플과 디지털 키트는 <a href="../digital/">디지털 키트</a></p>
   <p>{DISCLOSURE}</p>
+  {GA_NOTE_KO}
 </div></footer>
 <script>{JS}</script>
 </body>
@@ -407,6 +424,7 @@ def digital_page():
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
+{GA}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Digital kits · 디지털 키트 — GearPick</title>
@@ -443,7 +461,7 @@ def digital_page():
     <p><span class="ko"><b>결제 흐름</b> — ① 구성 미리보기 ② 무료 샘플 ③ 다운로드 개시 시 청약철회 제한 고지·동의 ④ 결제 후 즉시 다운로드. 카드 정보는 판매 플랫폼(Gumroad)만 받습니다.</span><span class="en"><b>How checkout works</b> — ① read what is inside ② open the free sample ③ accept the notice that the right of withdrawal ends once the download starts ④ pay on Gumroad and download. Gumroad handles the card details; we never see them.</span></p>
   </section>
 </main>
-<footer><div class="wrap"><p>GearPick · <a href="../"><span class="ko">전체 카테고리로</span><span class="en">All categories</span></a></p><p>{DISCLOSURE}</p></div></footer>
+<footer><div class="wrap"><p>GearPick · <a href="../"><span class="ko">전체 카테고리로</span><span class="en">All categories</span></a></p><p>{DISCLOSURE}</p>{GA_NOTE_KOR}</div></footer>
 </body>
 </html>
 """
