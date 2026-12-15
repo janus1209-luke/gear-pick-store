@@ -8,3 +8,7 @@ products/
 
 # Internal working notes (prices + rejected candidates) — not part of the site.
 research-*.md
+
+# Python bytecode (build helpers)
+__pycache__/
+*.pyc
