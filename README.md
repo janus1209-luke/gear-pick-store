@@ -29,7 +29,8 @@ Consequences that shape every page here:
 /
 ├── index.html        The entire storefront: markup, CSS, JS, JSON-LD
 ├── README.md         This file
-└── CLAUDE_BRIEF.md   Handoff brief for continuing SEO, copy and template work
+├── CLAUDE_BRIEF.md   Handoff brief for continuing SEO, copy and template work
+└── deploy.sh         Publishes main → gh-pages (see Deploy below)
 ```
 
 `index.html` contains:
@@ -105,10 +106,22 @@ python3 -m http.server 8000
 
 ## Deploy
 
-GitHub Pages, `main` branch, `/` root — pushing to `main` publishes. After a deploy:
+GitHub Pages is live: **https://janus1209-luke.github.io/gear-pick-store/** (status `built`).
+
+Pages currently serves the **`gh-pages`** branch, because that is how the site was first enabled.
+`main` is the source of truth, so publish a change with:
 
 ```bash
-gh api /repos/janus1209-luke/gear-pick-store/pages --jq '.html_url, .status'
+./deploy.sh          # pushes main → gh-pages (force, same tree)
+```
+
+To drop the extra branch later: GitHub → Settings → Pages → Source → *Deploy from a branch* →
+`main` / `/`, then delete `gh-pages` and `deploy.sh`.
+
+Check the live state:
+
+```bash
+gh api /repos/janus1209-luke/gear-pick-store/pages --jq '.status, .source.branch'
 curl -sI https://janus1209-luke.github.io/gear-pick-store/ | head -1
 ```
 
