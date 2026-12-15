@@ -3,9 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>디지털 키트 — GearPick</title>
-<meta name="description" content="사업계획·매출 FCST, AI 업무 프롬프트 60개, 아웃도어 시즌 플래너. 결제 즉시 다운로드. 무료 샘플 제공.">
+<title>Digital kits · 디지털 키트 — GearPick</title>
+<meta name="description" content="Business plan & revenue forecast ($29), 60 AI work prompts ($19), outdoor season planner ($15), bundle $49. Pay on Gumroad, download instantly, free 3-page samples. 사업계획·매출 FCST, AI 업무 프롬프트, 아웃도어 플래너.">
 <link rel="canonical" href="https://janus1209-luke.github.io/gear-pick-store/digital/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GearPick digital kits — $15 to $49, instant download">
+<meta property="og:description" content="Finance forecast model, 60 AI work prompts, outdoor season planner. Free samples, no subscription.">
+<meta property="og:url" content="https://janus1209-luke.github.io/gear-pick-store/digital/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "GearPick digital kits", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Product", "name": "Business Plan & Revenue Forecast Kit", "description": "Twelve-month revenue model with three scenarios driven by unit economics, a one-page business plan, and a Notion KPI structure. Excel workbook plus a 5-page PDF guide. Every formula cell carries a cached value, so it reads correctly in Google Sheets preview.", "url": "https://janusphere2.gumroad.com/l/finance-fcst-kit", "brand": {"@type": "Brand", "name": "GearPick"}, "offers": {"@type": "Offer", "price": "29", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://janusphere2.gumroad.com/l/finance-fcst-kit"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Product", "name": "AI Work Automation Prompt Kit", "description": "Sixty prompts across six work groups — finance and reporting, email and communication, market research, marketing copy, data summaries, daily automation. Written for people who use AI at work, not for prompt collectors.", "url": "https://janusphere2.gumroad.com/l/ai-prompt-kit", "brand": {"@type": "Brand", "name": "GearPick"}, "offers": {"@type": "Offer", "price": "19", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://janusphere2.gumroad.com/l/ai-prompt-kit"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Product", "name": "Outdoor Season Planner — Camp · MTB · Golf", "description": "The three things you actually do at weekends in one workbook: camping prep lists, bike maintenance intervals, and round records with per-club distance and cost.", "url": "https://janusphere2.gumroad.com/l/outdoor-planner", "brand": {"@type": "Brand", "name": "GearPick"}, "offers": {"@type": "Offer", "price": "15", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://janusphere2.gumroad.com/l/outdoor-planner"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Product", "name": "All three kits — bundle", "description": "All three kits in one purchase. After checkout the three files land in your Gumroad library — $49 instead of $63.", "url": "https://janusphere2.gumroad.com/l/all-in-one-bundle", "brand": {"@type": "Brand", "name": "GearPick"}, "offers": {"@type": "Offer", "price": "49", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://janusphere2.gumroad.com/l/all-in-one-bundle"}}}]}</script>
 <style>
 :root{--bg:#f7f6f1;--surface:#fff;--surface2:#efeee6;--ink:#111614;--soft:#59605b;--line:#dedbd0;--accent:#14603f;--accent-soft:#e2f1e9;--gold:#9a5b05;--gold-soft:#fdf0d0;--radius:16px;--max:1120px}
 @media (prefers-color-scheme:dark){:root{--bg:#0b0f0d;--surface:#141a17;--surface2:#1c2420;--ink:#eef2ef;--soft:#9aa69f;--line:#2a342f;--accent:#45d39a;--accent-soft:#0f2a20;--gold:#f0b64a;--gold-soft:#2c2109}}
@@ -69,99 +74,85 @@ h1{font-size:clamp(26px,4vw,40px);line-height:1.2;letter-spacing:-.03em;margin:0
 footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 40px;font-size:13px;color:var(--soft)}
 footer a{color:var(--soft)}
 .hide{display:none!important}
+
+.langbox{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.en{display:none}
+.langbox:checked ~ header .ko,.langbox:checked ~ main .ko,.langbox:checked ~ footer .ko{display:none}
+.langbox:checked ~ header .en,.langbox:checked ~ main .en,.langbox:checked ~ footer .en{display:revert}
+.langswitch{margin-left:8px;font-size:12.5px;font-weight:700;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--accent);background:var(--accent-soft);white-space:nowrap}
+.langswitch:hover{filter:brightness(1.05)}
 </style>
 </head>
 <body>
+<input type="checkbox" id="lang" class="langbox" aria-label="Switch language / 언어 전환">
 <header class="bar"><div class="wrap bar-in">
   <a class="brand" href="../">Gear<b>Pick</b></a>
   <nav aria-label="카테고리"><a href="../tech/" >테크·장비</a><a href="../home/" >홈·리빙</a><a href="../beauty/" >뷰티·건강</a><a href="../outdoor/" >아웃도어·스포츠</a><a href="../digital/" aria-current=page>디지털 키트</a></nav>
+  <label class="langswitch" for="lang"><span class="ko">English</span><span class="en">한국어</span></label>
 </div></header>
 <main class="wrap">
   <section class="head">
-    <p class="kicker">카테고리 05 · Digital kits</p>
-    <h1>재고 0, 반품 0 — 바로 받는 실무 파일</h1>
-    <p class="lede">사업계획·매출 FCST, AI 업무 자동화 프롬프트 60개, 아웃도어 시즌 플래너. 결제하면 즉시 다운로드되고, 무료 샘플로 먼저 확인할 수 있습니다.</p>
-    <ul class="facts"><li>4개 상품</li><li>즉시 다운로드</li><li>무료 샘플</li><li>자체 제작 상품 · 마진 100%</li></ul>
-    <div class="controls">
-      <input id="q" type="search" placeholder="키트 검색" aria-label="상품 검색">
-      <div class="chips" role="group" aria-label="세부 필터"><button type="button" data-filter="all" aria-pressed="true">전체</button><button type="button" data-filter="키트" aria-pressed="false">키트</button></div>
-      <select id="sort" aria-label="정렬"><option value="rank">추천순</option><option value="asc">낮은 가격순</option><option value="desc">높은 가격순</option></select>
-    </div>
+    <p class="kicker"><span class="ko">카테고리 05 · Digital kits</span><span class="en">Category 05 · digital kits</span></p>
+    <h1><span class="ko">재고 0, 반품 0 — 바로 받는 실무 파일</span><span class="en">Zero stock, zero returns — files you download in a minute</span></h1>
+    <p class="lede"><span class="ko">사업계획·매출 FCST, AI 업무 자동화 프롬프트 60개, 아웃도어 시즌 플래너. 결제하면 즉시 다운로드되고, 무료 샘플로 먼저 확인할 수 있습니다.</span><span class="en">Four files we made ourselves: a revenue forecast model with three scenarios, 60 prompts for real office work, and a weekend planner for camping, MTB and golf. Pay on Gumroad with a card or PayPal, download at once, and read a free 3-page sample before you pay. No subscription, no account, no stock.</span></p>
+    <ul class="facts"><li><span class="ko">4개 상품</span><span class="en">4 products</span></li><li><span class="ko">즉시 다운로드</span><span class="en">Instant download</span></li><li><span class="ko">무료 샘플</span><span class="en">Free samples</span></li><li><span class="ko">자체 제작 상품 · 마진 100%</span><span class="en">Made by us · 100% margin</span></li></ul>
   </section>
   <section class="grid">
       <article class="card" data-sub="키트" data-price="0" data-rank="0" data-name="사업계획·매출 fcst 실무 키트business plan &amp; revenue forecast kit">
-        <div class="card-top"><span class="badge">재경 실무</span></div>
-        <h2>사업계획·매출 FCST 실무 키트</h2>
-        <p class="model">Business Plan &amp; Revenue Forecast Kit · XLSX · PDF</p>
-        <p class="verdict">드라이버 기반 12개월 매출 전망 3시나리오 + 1페이지 사업계획 + 노션 KPI 구조 가이드. Excel 워크북과 설명 PDF.</p>
-        <div class="price"><span class="now">$29</span><span class="low">약 39,000원</span><span class="gap">즉시 다운로드</span></div>
+        <div class="card-top"><span class="badge"><span class="ko">재경 실무</span><span class="en">FP&amp;A ready</span></span></div>
+        <h2><span class="ko">사업계획·매출 FCST 실무 키트</span><span class="en">Business Plan &amp; Revenue Forecast Kit</span></h2>
+        <p class="model"><span class="ko">Business Plan &amp; Revenue Forecast Kit · XLSX · PDF</span><span class="en">XLSX · PDF · instant download</span></p>
+        <p class="verdict ko">드라이버 기반 12개월 매출 전망 3시나리오 + 1페이지 사업계획 + 노션 KPI 구조 가이드. Excel 워크북과 설명 PDF.</p>
+        <p class="verdict en">Twelve-month revenue model with three scenarios driven by unit economics, a one-page business plan, and a Notion KPI structure. Excel workbook plus a 5-page PDF guide. Every formula cell carries a cached value, so it reads correctly in Google Sheets preview.</p>
+        <div class="price"><span class="now">$29</span><span class="low"><span class="ko">약 39,000원</span><span class="en">USD · card or PayPal</span></span><span class="gap"><span class="ko">즉시 다운로드</span><span class="en">Instant</span></span></div>
         <div class="cta">
-          <a class="btn" href="https://janusphere2.gumroad.com/l/finance-fcst-kit" rel="noopener" target="_blank">Gumroad에서 구매</a>
-          <small>결제 전 환불 정책 확인 · 무료 샘플 제공</small>
+          <a class="btn" href="https://janusphere2.gumroad.com/l/finance-fcst-kit" rel="noopener" target="_blank"><span class="ko">Gumroad에서 구매</span><span class="en">Buy on Gumroad</span></a>
+          <small><span class="ko">결제 전 환불 정책 확인 · 무료 샘플 제공</span><span class="en">No refunds after download; defective files replaced or refunded</span></small>
         </div>
       </article>
       <article class="card" data-sub="키트" data-price="0" data-rank="0" data-name="ai 업무 자동화 프롬프트 키트ai work automation prompt kit">
-        <div class="card-top"><span class="badge">업무 자동화</span></div>
-        <h2>AI 업무 자동화 프롬프트 키트</h2>
-        <p class="model">AI Work Automation Prompt Kit · PDF · Markdown</p>
-        <p class="verdict">메일·보고·엑셀·회의용 60개 프롬프트. 프롬프트 수집가가 아니라 AI를 업무에 쓰는 사람을 위해 썼습니다.</p>
-        <div class="price"><span class="now">$19</span><span class="low">약 26,000원</span><span class="gap">즉시 다운로드</span></div>
+        <div class="card-top"><span class="badge"><span class="ko">업무 자동화</span><span class="en">Work automation</span></span></div>
+        <h2><span class="ko">AI 업무 자동화 프롬프트 키트</span><span class="en">AI Work Automation Prompt Kit</span></h2>
+        <p class="model"><span class="ko">AI Work Automation Prompt Kit · PDF · Markdown</span><span class="en">PDF · Markdown · instant download</span></p>
+        <p class="verdict ko">메일·보고·엑셀·회의용 60개 프롬프트. 프롬프트 수집가가 아니라 AI를 업무에 쓰는 사람을 위해 썼습니다.</p>
+        <p class="verdict en">Sixty prompts across six work groups — finance and reporting, email and communication, market research, marketing copy, data summaries, daily automation. Written for people who use AI at work, not for prompt collectors.</p>
+        <div class="price"><span class="now">$19</span><span class="low"><span class="ko">약 26,000원</span><span class="en">USD · card or PayPal</span></span><span class="gap"><span class="ko">즉시 다운로드</span><span class="en">Instant</span></span></div>
         <div class="cta">
-          <a class="btn" href="https://janusphere2.gumroad.com/l/ai-prompt-kit" rel="noopener" target="_blank">Gumroad에서 구매</a>
-          <small>결제 전 환불 정책 확인 · 무료 샘플 제공</small>
+          <a class="btn" href="https://janusphere2.gumroad.com/l/ai-prompt-kit" rel="noopener" target="_blank"><span class="ko">Gumroad에서 구매</span><span class="en">Buy on Gumroad</span></a>
+          <small><span class="ko">결제 전 환불 정책 확인 · 무료 샘플 제공</span><span class="en">No refunds after download; defective files replaced or refunded</span></small>
         </div>
       </article>
       <article class="card" data-sub="키트" data-price="0" data-rank="0" data-name="아웃도어 시즌 플래너outdoor season planner — camp · mtb · golf">
-        <div class="card-top"><span class="badge">주말 계획</span></div>
-        <h2>아웃도어 시즌 플래너</h2>
-        <p class="model">Outdoor Season Planner — Camp · MTB · Golf · XLSX · PDF</p>
-        <p class="verdict">주말에 실제로 하는 세 가지를 한 곳에: 캠핑 준비, 자전거 정비, 라운드 기록.</p>
-        <div class="price"><span class="now">$15</span><span class="low">약 20,500원</span><span class="gap">즉시 다운로드</span></div>
+        <div class="card-top"><span class="badge"><span class="ko">주말 계획</span><span class="en">Weekend planning</span></span></div>
+        <h2><span class="ko">아웃도어 시즌 플래너</span><span class="en">Outdoor Season Planner — Camp · MTB · Golf</span></h2>
+        <p class="model"><span class="ko">Outdoor Season Planner — Camp · MTB · Golf · XLSX · PDF</span><span class="en">XLSX · PDF · instant download</span></p>
+        <p class="verdict ko">주말에 실제로 하는 세 가지를 한 곳에: 캠핑 준비, 자전거 정비, 라운드 기록.</p>
+        <p class="verdict en">The three things you actually do at weekends in one workbook: camping prep lists, bike maintenance intervals, and round records with per-club distance and cost.</p>
+        <div class="price"><span class="now">$15</span><span class="low"><span class="ko">약 20,500원</span><span class="en">USD · card or PayPal</span></span><span class="gap"><span class="ko">즉시 다운로드</span><span class="en">Instant</span></span></div>
         <div class="cta">
-          <a class="btn" href="https://janusphere2.gumroad.com/l/outdoor-planner" rel="noopener" target="_blank">Gumroad에서 구매</a>
-          <small>결제 전 환불 정책 확인 · 무료 샘플 제공</small>
+          <a class="btn" href="https://janusphere2.gumroad.com/l/outdoor-planner" rel="noopener" target="_blank"><span class="ko">Gumroad에서 구매</span><span class="en">Buy on Gumroad</span></a>
+          <small><span class="ko">결제 전 환불 정책 확인 · 무료 샘플 제공</span><span class="en">No refunds after download; defective files replaced or refunded</span></small>
         </div>
       </article>
-      <article class="card" data-sub="키트" data-price="0" data-rank="0" data-name="세 키트 묶음all three kits">
-        <div class="card-top"><span class="badge">묶음 할인</span></div>
-        <h2>세 키트 묶음</h2>
-        <p class="model">All three kits · 3종 전체</p>
-        <p class="verdict">세 상품을 한 번에. 결제하면 세 파일이 모두 라이브러리에 들어옵니다.</p>
-        <div class="price"><span class="now">$49</span><span class="low">약 65,500원 · 18,700원 절약</span><span class="gap">즉시 다운로드</span></div>
+      <article class="card" data-sub="키트" data-price="0" data-rank="0" data-name="세 키트 묶음all three kits — bundle">
+        <div class="card-top"><span class="badge"><span class="ko">묶음 할인</span><span class="en">Bundle price</span></span></div>
+        <h2><span class="ko">세 키트 묶음</span><span class="en">All three kits — bundle</span></h2>
+        <p class="model"><span class="ko">All three kits — bundle · 3종 전체</span><span class="en">3종 전체 · instant download</span></p>
+        <p class="verdict ko">세 상품을 한 번에. 결제하면 세 파일이 모두 라이브러리에 들어옵니다.</p>
+        <p class="verdict en">All three kits in one purchase. After checkout the three files land in your Gumroad library — $49 instead of $63.</p>
+        <div class="price"><span class="now">$49</span><span class="low"><span class="ko">약 65,500원 · 18,700원 절약</span><span class="en">USD · card or PayPal</span></span><span class="gap"><span class="ko">즉시 다운로드</span><span class="en">Instant</span></span></div>
         <div class="cta">
-          <a class="btn" href="https://janusphere2.gumroad.com/l/all-in-one-bundle" rel="noopener" target="_blank">Gumroad에서 구매</a>
-          <small>결제 전 환불 정책 확인 · 무료 샘플 제공</small>
+          <a class="btn" href="https://janusphere2.gumroad.com/l/all-in-one-bundle" rel="noopener" target="_blank"><span class="ko">Gumroad에서 구매</span><span class="en">Buy on Gumroad</span></a>
+          <small><span class="ko">결제 전 환불 정책 확인 · 무료 샘플 제공</span><span class="en">No refunds after download; defective files replaced or refunded</span></small>
         </div>
       </article>
   </section>
   <section class="note">
-    <p><b>환불 정책</b> — 디지털 상품 특성상 단순 변심 환불은 제공하지 않습니다(결제 전 고지). 파일 하자·오류가 있으면 재전송 또는 환불합니다.</p>
-    <p>구매 전 <a href="../samples/AI_Prompt_Kit_Sample.pdf">AI 키트 무료 샘플</a> · <a href="../samples/Outdoor_Planner_Sample.pdf">아웃도어 샘플</a> · <a href="../samples/Finance_FCST_Sample.pdf">FCST 샘플</a>을 먼저 확인하세요.</p>
+    <p><span class="ko"><b>환불 정책</b> — 디지털 상품 특성상 단순 변심 환불은 제공하지 않습니다(결제 전 고지). 파일 하자·오류가 있으면 재전송 또는 환불합니다.</span><span class="en"><b>Refunds</b> — Because the file is delivered instantly, change-of-mind refunds are not offered; this is stated before checkout. If a file is missing, corrupted or will not open, we resend it or refund it in full.</span></p>
+    <p><span class="ko">구매 전 <a href="../samples/AI_Prompt_Kit_Sample.pdf">AI 키트 무료 샘플</a> · <a href="../samples/Outdoor_Planner_Sample.pdf">아웃도어 샘플</a> · <a href="../samples/Finance_FCST_Sample.pdf">FCST 샘플</a>을 먼저 확인하세요.</span><span class="en">Read before buying: <a href="../samples/Finance_FCST_Sample.pdf">finance model sample</a> · <a href="../samples/AI_Prompt_Kit_Sample.pdf">AI prompt sample</a> · <a href="../samples/Outdoor_Planner_Sample.pdf">outdoor planner sample</a> (3 pages each, PDF).</span></p>
+    <p><span class="ko"><b>결제 흐름</b> — ① 구성 미리보기 ② 무료 샘플 ③ 다운로드 개시 시 청약철회 제한 고지·동의 ④ 결제 후 즉시 다운로드. 카드 정보는 판매 플랫폼(Gumroad)만 받습니다.</span><span class="en"><b>How checkout works</b> — ① read what is inside ② open the free sample ③ accept the notice that the right of withdrawal ends once the download starts ④ pay on Gumroad and download. Gumroad handles the card details; we never see them.</span></p>
   </section>
 </main>
-<footer><div class="wrap"><p>GearPick · <a href="../">전체 카테고리로</a></p><p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div></footer>
-<script>
-const q=document.getElementById('q'), chips=[...document.querySelectorAll('[data-filter]')], cards=[...document.querySelectorAll('.card')], sort=document.getElementById('sort');
-let sub='all';
-function apply(){
-  const t=(q.value||'').trim().toLowerCase();
-  cards.forEach(c=>{
-    const okSub = sub==='all' || c.dataset.sub===sub;
-    const okText = !t || c.dataset.name.includes(t);
-    c.classList.toggle('hide', !(okSub&&okText));
-  });
-}
-chips.forEach(b=>b.addEventListener('click',()=>{sub=b.dataset.filter;chips.forEach(o=>o.setAttribute('aria-pressed',String(o===b)));apply();}));
-q.addEventListener('input',apply);
-sort.addEventListener('change',()=>{
-  const g=document.querySelector('.grid');
-  const arr=[...cards].sort((a,b)=>{
-    if(sort.value==='asc') return +a.dataset.price - +b.dataset.price;
-    if(sort.value==='desc') return +b.dataset.price - +a.dataset.price;
-    return +a.dataset.rank - +b.dataset.rank;
-  });
-  arr.forEach(c=>g.appendChild(c));
-});
-</script>
+<footer><div class="wrap"><p>GearPick · <a href="../"><span class="ko">전체 카테고리로</span><span class="en">All categories</span></a></p><p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div></footer>
 </body>
 </html>

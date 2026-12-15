@@ -65,19 +65,23 @@ KITS = [
     {"name": "사업계획·매출 FCST 실무 키트", "en": "Business Plan & Revenue Forecast Kit",
      "price": "$29", "krw": "약 39,000원", "url": "https://janusphere2.gumroad.com/l/finance-fcst-kit",
      "desc": "드라이버 기반 12개월 매출 전망 3시나리오 + 1페이지 사업계획 + 노션 KPI 구조 가이드. Excel 워크북과 설명 PDF.",
-     "badge": "재경 실무", "file": "XLSX · PDF"},
+     "desc_en": "Twelve-month revenue model with three scenarios driven by unit economics, a one-page business plan, and a Notion KPI structure. Excel workbook plus a 5-page PDF guide. Every formula cell carries a cached value, so it reads correctly in Google Sheets preview.",
+     "badge": "재경 실무", "badge_en": "FP&A ready", "file": "XLSX · PDF"},
     {"name": "AI 업무 자동화 프롬프트 키트", "en": "AI Work Automation Prompt Kit",
      "price": "$19", "krw": "약 26,000원", "url": "https://janusphere2.gumroad.com/l/ai-prompt-kit",
      "desc": "메일·보고·엑셀·회의용 60개 프롬프트. 프롬프트 수집가가 아니라 AI를 업무에 쓰는 사람을 위해 썼습니다.",
-     "badge": "업무 자동화", "file": "PDF · Markdown"},
+     "desc_en": "Sixty prompts across six work groups — finance and reporting, email and communication, market research, marketing copy, data summaries, daily automation. Written for people who use AI at work, not for prompt collectors.",
+     "badge": "업무 자동화", "badge_en": "Work automation", "file": "PDF · Markdown"},
     {"name": "아웃도어 시즌 플래너", "en": "Outdoor Season Planner — Camp · MTB · Golf",
      "price": "$15", "krw": "약 20,500원", "url": "https://janusphere2.gumroad.com/l/outdoor-planner",
      "desc": "주말에 실제로 하는 세 가지를 한 곳에: 캠핑 준비, 자전거 정비, 라운드 기록.",
-     "badge": "주말 계획", "file": "XLSX · PDF"},
-    {"name": "세 키트 묶음", "en": "All three kits",
+     "desc_en": "The three things you actually do at weekends in one workbook: camping prep lists, bike maintenance intervals, and round records with per-club distance and cost.",
+     "badge": "주말 계획", "badge_en": "Weekend planning", "file": "XLSX · PDF"},
+    {"name": "세 키트 묶음", "en": "All three kits — bundle",
      "price": "$49", "krw": "약 65,500원 · 18,700원 절약", "url": "https://janusphere2.gumroad.com/l/all-in-one-bundle",
      "desc": "세 상품을 한 번에. 결제하면 세 파일이 모두 라이브러리에 들어옵니다.",
-     "badge": "묶음 할인", "file": "3종 전체"},
+     "desc_en": "All three kits in one purchase. After checkout the three files land in your Gumroad library — $49 instead of $63.",
+     "badge": "묶음 할인", "badge_en": "Bundle price", "file": "3종 전체"},
 ]
 
 DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
@@ -114,6 +118,9 @@ def load_catalog():
     old = [c for c in json.loads((ROOT / "data/from-index.json").read_text(encoding="utf-8"))
            if c.get("coupang_link") and c.get("coupang_price")]
     new = json.loads((ROOT / "data/new-items.json").read_text(encoding="utf-8"))
+    new2_path = ROOT / "data/new-items-2.json"
+    if new2_path.exists():
+        new = new + json.loads(new2_path.read_text(encoding="utf-8"))
     lows = legacy_market_lows()
     items = []
     for c in old:
@@ -370,55 +377,108 @@ def digital_page():
     cards = []
     for k in KITS:
         cards.append(f"""      <article class="card" data-sub="키트" data-price="0" data-rank="0" data-name="{html.escape((k['name'] + k['en']).lower())}">
-        <div class="card-top"><span class="badge">{html.escape(k['badge'])}</span></div>
-        <h2>{html.escape(k['name'])}</h2>
-        <p class="model">{html.escape(k['en'])} · {html.escape(k['file'])}</p>
-        <p class="verdict">{html.escape(k['desc'])}</p>
-        <div class="price"><span class="now">{html.escape(k['price'])}</span><span class="low">{html.escape(k['krw'])}</span><span class="gap">즉시 다운로드</span></div>
+        <div class="card-top"><span class="badge"><span class="ko">{html.escape(k['badge'])}</span><span class="en">{html.escape(k['badge_en'])}</span></span></div>
+        <h2><span class="ko">{html.escape(k['name'])}</span><span class="en">{html.escape(k['en'])}</span></h2>
+        <p class="model"><span class="ko">{html.escape(k['en'])} · {html.escape(k['file'])}</span><span class="en">{html.escape(k['file'])} · instant download</span></p>
+        <p class="verdict ko">{html.escape(k['desc'])}</p>
+        <p class="verdict en">{html.escape(k['desc_en'])}</p>
+        <div class="price"><span class="now">{html.escape(k['price'])}</span><span class="low"><span class="ko">{html.escape(k['krw'])}</span><span class="en">USD · card or PayPal</span></span><span class="gap"><span class="ko">즉시 다운로드</span><span class="en">Instant</span></span></div>
         <div class="cta">
-          <a class="btn" href="{k['url']}" rel="noopener" target="_blank">Gumroad에서 구매</a>
-          <small>결제 전 환불 정책 확인 · 무료 샘플 제공</small>
+          <a class="btn" href="{k['url']}" rel="noopener" target="_blank"><span class="ko">Gumroad에서 구매</span><span class="en">Buy on Gumroad</span></a>
+          <small><span class="ko">결제 전 환불 정책 확인 · 무료 샘플 제공</span><span class="en">No refunds after download; defective files replaced or refunded</span></small>
         </div>
       </article>""")
+    ld = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "GearPick digital kits",
+        "itemListElement": [
+            {"@type": "ListItem", "position": n, "item": {
+                "@type": "Product",
+                "name": k["en"],
+                "description": k["desc_en"],
+                "url": k["url"],
+                "brand": {"@type": "Brand", "name": "GearPick"},
+                "offers": {"@type": "Offer", "price": k["price"].replace("$", ""),
+                           "priceCurrency": "USD", "availability": "https://schema.org/InStock",
+                           "url": k["url"]}}}
+            for n, k in enumerate(KITS, 1)],
+    }, ensure_ascii=False)
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>디지털 키트 — GearPick</title>
-<meta name="description" content="사업계획·매출 FCST, AI 업무 프롬프트 60개, 아웃도어 시즌 플래너. 결제 즉시 다운로드. 무료 샘플 제공.">
+<title>Digital kits · 디지털 키트 — GearPick</title>
+<meta name="description" content="Business plan & revenue forecast ($29), 60 AI work prompts ($19), outdoor season planner ($15), bundle $49. Pay on Gumroad, download instantly, free 3-page samples. 사업계획·매출 FCST, AI 업무 프롬프트, 아웃도어 플래너.">
 <link rel="canonical" href="{SITE}/digital/">
-<style>{CSS}</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="GearPick digital kits — $15 to $49, instant download">
+<meta property="og:description" content="Finance forecast model, 60 AI work prompts, outdoor season planner. Free samples, no subscription.">
+<meta property="og:url" content="{SITE}/digital/">
+<script type="application/ld+json">{ld}</script>
+<style>{CSS}{LANG_CSS}</style>
 </head>
 <body>
+<input type="checkbox" id="lang" class="langbox" aria-label="Switch language / 언어 전환">
 <header class="bar"><div class="wrap bar-in">
   <a class="brand" href="../">Gear<b>Pick</b></a>
   <nav aria-label="카테고리">{nav}</nav>
+  <label class="langswitch" for="lang"><span class="ko">English</span><span class="en">한국어</span></label>
 </div></header>
 <main class="wrap">
   <section class="head">
-    <p class="kicker">카테고리 {cat['no']} · {html.escape(cat['en'])}</p>
-    <h1>{html.escape(cat['title'])}</h1>
-    <p class="lede">{html.escape(cat['lede'])}</p>
-    <ul class="facts"><li>4개 상품</li><li>즉시 다운로드</li><li>무료 샘플</li><li>{html.escape(cat['rate'])}</li></ul>
-    <div class="controls">
-      <input id="q" type="search" placeholder="키트 검색" aria-label="상품 검색">
-      <div class="chips" role="group" aria-label="세부 필터"><button type="button" data-filter="all" aria-pressed="true">전체</button><button type="button" data-filter="키트" aria-pressed="false">키트</button></div>
-      <select id="sort" aria-label="정렬"><option value="rank">추천순</option><option value="asc">낮은 가격순</option><option value="desc">높은 가격순</option></select>
-    </div>
+    <p class="kicker"><span class="ko">카테고리 {cat['no']} · {html.escape(cat['en'])}</span><span class="en">Category {cat['no']} · digital kits</span></p>
+    <h1><span class="ko">{html.escape(cat['title'])}</span><span class="en">Zero stock, zero returns — files you download in a minute</span></h1>
+    <p class="lede"><span class="ko">{html.escape(cat['lede'])}</span><span class="en">Four files we made ourselves: a revenue forecast model with three scenarios, 60 prompts for real office work, and a weekend planner for camping, MTB and golf. Pay on Gumroad with a card or PayPal, download at once, and read a free 3-page sample before you pay. No subscription, no account, no stock.</span></p>
+    <ul class="facts"><li><span class="ko">4개 상품</span><span class="en">4 products</span></li><li><span class="ko">즉시 다운로드</span><span class="en">Instant download</span></li><li><span class="ko">무료 샘플</span><span class="en">Free samples</span></li><li><span class="ko">{html.escape(cat['rate'])}</span><span class="en">Made by us · 100% margin</span></li></ul>
   </section>
   <section class="grid">
 {chr(10).join(cards)}
   </section>
   <section class="note">
-    <p><b>환불 정책</b> — 디지털 상품 특성상 단순 변심 환불은 제공하지 않습니다(결제 전 고지). 파일 하자·오류가 있으면 재전송 또는 환불합니다.</p>
-    <p>구매 전 <a href="../samples/AI_Prompt_Kit_Sample.pdf">AI 키트 무료 샘플</a> · <a href="../samples/Outdoor_Planner_Sample.pdf">아웃도어 샘플</a> · <a href="../samples/Finance_FCST_Sample.pdf">FCST 샘플</a>을 먼저 확인하세요.</p>
+    <p><span class="ko"><b>환불 정책</b> — 디지털 상품 특성상 단순 변심 환불은 제공하지 않습니다(결제 전 고지). 파일 하자·오류가 있으면 재전송 또는 환불합니다.</span><span class="en"><b>Refunds</b> — Because the file is delivered instantly, change-of-mind refunds are not offered; this is stated before checkout. If a file is missing, corrupted or will not open, we resend it or refund it in full.</span></p>
+    <p><span class="ko">구매 전 <a href="../samples/AI_Prompt_Kit_Sample.pdf">AI 키트 무료 샘플</a> · <a href="../samples/Outdoor_Planner_Sample.pdf">아웃도어 샘플</a> · <a href="../samples/Finance_FCST_Sample.pdf">FCST 샘플</a>을 먼저 확인하세요.</span><span class="en">Read before buying: <a href="../samples/Finance_FCST_Sample.pdf">finance model sample</a> · <a href="../samples/AI_Prompt_Kit_Sample.pdf">AI prompt sample</a> · <a href="../samples/Outdoor_Planner_Sample.pdf">outdoor planner sample</a> (3 pages each, PDF).</span></p>
+    <p><span class="ko"><b>결제 흐름</b> — ① 구성 미리보기 ② 무료 샘플 ③ 다운로드 개시 시 청약철회 제한 고지·동의 ④ 결제 후 즉시 다운로드. 카드 정보는 판매 플랫폼(Gumroad)만 받습니다.</span><span class="en"><b>How checkout works</b> — ① read what is inside ② open the free sample ③ accept the notice that the right of withdrawal ends once the download starts ④ pay on Gumroad and download. Gumroad handles the card details; we never see them.</span></p>
   </section>
 </main>
-<footer><div class="wrap"><p>GearPick · <a href="../">전체 카테고리로</a></p><p>{DISCLOSURE}</p></div></footer>
-<script>{JS}</script>
+<footer><div class="wrap"><p>GearPick · <a href="../"><span class="ko">전체 카테고리로</span><span class="en">All categories</span></a></p><p>{DISCLOSURE}</p></div></footer>
 </body>
 </html>
+"""
+
+
+LANG_CSS = """
+.langbox{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.en{display:none}
+.langbox:checked ~ header .ko,.langbox:checked ~ main .ko,.langbox:checked ~ footer .ko{display:none}
+.langbox:checked ~ header .en,.langbox:checked ~ main .en,.langbox:checked ~ footer .en{display:revert}
+.langswitch{margin-left:8px;font-size:12.5px;font-weight:700;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--accent);background:var(--accent-soft);white-space:nowrap}
+.langswitch:hover{filter:brightness(1.05)}
+"""
+
+
+def sitemap(items):
+    from datetime import date
+    today = "2026-12-15"
+    urls = [("", "daily", "1.0"), ("tech/", "daily", "0.9"), ("home/", "daily", "0.9"),
+            ("beauty/", "daily", "0.9"), ("outdoor/", "daily", "0.9"), ("digital/", "weekly", "0.9")]
+    rows = ["<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for path, freq, prio in urls:
+        rows.append(f"  <url><loc>{SITE}/{path}</loc><lastmod>{today}</lastmod>"
+                    f"<changefreq>{freq}</changefreq><priority>{prio}</priority></url>")
+    for s in ("Finance_FCST_Sample.pdf", "AI_Prompt_Kit_Sample.pdf", "Outdoor_Planner_Sample.pdf"):
+        rows.append(f"  <url><loc>{SITE}/samples/{s}</loc><lastmod>{today}</lastmod></url>")
+    rows.append("</urlset>")
+    return "\n".join(rows) + "\n"
+
+
+ROBOTS = f"""User-agent: *
+Allow: /
+Disallow: /products/
+
+Sitemap: {SITE}/sitemap.xml
 """
 
 
@@ -451,6 +511,9 @@ def main():
     snippet = "\n".join(rows)
     (ROOT / "data/index-newarrivals.html").write_text(snippet, encoding="utf-8")
     print(f"data/index-newarrivals.html — {len(new)} rows")
+    (ROOT / "sitemap.xml").write_text(sitemap(items), encoding="utf-8")
+    (ROOT / "robots.txt").write_text(ROBOTS, encoding="utf-8")
+    print("sitemap.xml · robots.txt written")
 
 
 if __name__ == "__main__":

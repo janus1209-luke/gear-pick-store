@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /products/
+
+Sitemap: https://janus1209-luke.github.io/gear-pick-store/sitemap.xml
