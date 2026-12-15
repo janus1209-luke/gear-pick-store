@@ -119,6 +119,9 @@ def load_catalog():
     new3_path = ROOT / "data/new-items-3.json"
     if new3_path.exists():
         new = new + json.loads(new3_path.read_text(encoding="utf-8"))
+    new4_path = ROOT / "data/new-items-4.json"
+    if new4_path.exists():
+        new = new + json.loads(new4_path.read_text(encoding="utf-8"))
     lows = legacy_market_lows()
     items = []
     for c in old:
@@ -507,10 +510,16 @@ Sitemap: {SITE}/sitemap.xml
 
 
 def main():
+    import sys
     items = load_catalog()
     (ROOT / "data/catalog.json").write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
     for key in CATS:
         if key == "digital":
+            # /digital/ is hand-maintained (shop planner, copy, screens). Never
+            # regenerate it by default; pass --with-digital to overwrite on purpose.
+            if "--with-digital" not in sys.argv:
+                print("digital/index.html — skipped (hand-edited; use --with-digital to regenerate)")
+                continue
             out = digital_page()
         else:
             out = page(key, [i for i in items if i["category"] == key])
