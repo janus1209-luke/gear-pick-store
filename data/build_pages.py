@@ -16,7 +16,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://janus1209-luke.github.io/gear-pick-store"
-CHECKED = "2026-12-15"
+CHECKED = "2026-12-16"
+OVERRIDES_PATH = ROOT / "data/copy-overrides.json"
 
 CATS = {
     "tech": {
@@ -109,6 +110,35 @@ def legacy_market_lows():
     return {s["slot"]: s.get("marketLow") for s in slots if s.get("marketLow")}
 
 
+def delivery_badges():
+    """Per-slot delivery badge from the 2026-12-16 Coupang Partners console sweep.
+
+    Only badge_1998ab96bf7.png means a domestic Rocket listing. global_b.png is
+    Coupang Global (overseas seller) and a missing badge is a marketplace seller
+    — neither may be labelled as Rocket on the shop.
+    """
+    p = ROOT.parent.parent / "storefront/coupang-links.json"
+    if not p.exists():
+        return {}
+    slots = json.loads(p.read_text(encoding="utf-8"))["slots"]
+    out = {}
+    # 슬롯 이름이 카드 id와 다른 두 건만 별칭으로 잇는다.
+    alias = {"home-shinil-suh-s240ge": "home-shinil-humidifier",
+             "home-ninja-blast-bc151": "home-ninja-blast"}
+    for s in slots:
+        b = (s.get("deliveryBadge2026-12-16") or {})
+        key = alias.get(s["slot"], s["slot"])
+        out[key] = (b.get("type") == "rocket")
+    return out
+
+
+def load_overrides():
+    if not OVERRIDES_PATH.exists():
+        return {}, {}
+    data = json.loads(OVERRIDES_PATH.read_text(encoding="utf-8"))
+    return data.get("items", {}), data.get("guides", {})
+
+
 def load_catalog():
     old = [c for c in json.loads((ROOT / "data/from-index.json").read_text(encoding="utf-8"))
            if c.get("coupang_link") and c.get("coupang_price")]
@@ -156,6 +186,21 @@ def load_catalog():
             "verdict": c["verdict"], "good": c["good"], "bad": [], "skip": c["skip"],
             "specs": c["specs"], "whyNow": c["why_now"], "checked": c["checked"], "legacy": False,
         })
+    # 9차 카피 점검 반영분: 문안·가격 패치와 배지 판정을 얹는다.
+    overrides, _ = load_overrides()
+    badges = delivery_badges()
+    for it in items:
+        patch = overrides.get(it["id"]) or {}
+        if "coupangPrice" in patch:
+            it["coupangPrice"] = patch["coupangPrice"]
+        if "marketLow" in patch:
+            it["marketLow"] = patch["marketLow"]
+        for field in ("verdict", "good", "bad", "skip", "specs", "whyNow"):
+            if field in patch:
+                it[field] = patch[field]
+        if it["id"] in overrides:
+            it["checked"] = CHECKED
+        it["rocket"] = bool(badges.get(it["id"]))
     return items
 
 
@@ -225,6 +270,13 @@ footer a{color:var(--soft)}
 .top-disclosure .wrap{padding-top:10px;padding-bottom:10px}
 .top-disclosure p{margin:0}
 .hide{display:none!important}
+.guides{margin:22px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.guides h2{font-size:15px;letter-spacing:-.01em;margin:0 0 12px;color:var(--ink)}
+.guides-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.guide{background:var(--surface2);border-radius:12px;padding:12px 14px}
+.guide h3{font-size:13px;margin:0 0 6px;color:var(--gold);letter-spacing:.02em}
+.guide p{margin:0;font-size:13px;color:var(--soft);line-height:1.6}
+.rocket{font-size:11px;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:4px 9px;border-radius:999px;white-space:nowrap}
 """
 
 JS = """
@@ -256,6 +308,20 @@ def money(v):
     return f"{v:,}원"
 
 
+def guide_html(cat_key):
+    """'이 카테고리에서 뭐 고를까' 3문장 블록 (data/copy-overrides.json)."""
+    _, guides = load_overrides()
+    rows = guides.get(cat_key) or []
+    if not rows:
+        return ""
+    cards = "".join(
+        f'<article class="guide"><h3>{html.escape(g["title"])}</h3>'
+        f'<p>{html.escape(g["text"])}</p></article>'
+        for g in rows)
+    return (f'<div class="guides"><h2>무엇을 고를까 — 같은 카테고리 안의 기준</h2>'
+            f'<div class="guides-grid">{cards}</div></div>')
+
+
 def gap_html(item):
     low = item["marketLow"]
     if not low:
@@ -271,7 +337,7 @@ def gap_html(item):
     return f'<span class="gap parity">다나와 최저가보다 {diff:,}원 높음</span>'
 
 
-def card_html(item, rank):
+def card_html(item, rank=None, n=None):
     title = html.escape(item["title"])
     model = f'<p class="model">{html.escape(item["model"])}</p>' if item.get("model") else ""
     specs = ""
@@ -289,8 +355,9 @@ def card_html(item, rank):
         src = (f'<p class="src">가격 출처 — <a href="{html.escape(item["priceSrc"])}" rel="nofollow noopener" '
                f'target="_blank">{html.escape(item.get("priceSrcLabel") or "다나와")}</a> · 확인 {item["checked"]}</p>')
     name = (item["title"] + " " + item.get("model", "")).lower()
+    rocket = '<span class="rocket">쿠팡 로켓 확인</span>' if item.get("rocket") else ""
     return f"""      <article class="card" data-sub="{html.escape(item.get('sub') or '')}" data-price="{item['coupangPrice']}" data-rank="{rank}" data-name="{html.escape(name)}">
-        <div class="card-top"><span class="badge">{html.escape(item['badge'])}</span></div>
+        <div class="card-top"><span class="badge">{html.escape(item['badge'])}</span>{rocket}</div>
         <h2>{title}</h2>
         {model}
         <p class="verdict">{html.escape(item['verdict'])}</p>
@@ -333,6 +400,7 @@ def page(cat_key, items):
         f'<button type="button" data-filter="{html.escape(s)}" aria-pressed="false">{html.escape(s)}</button>'
         for s in subs if s)
     body = "\n".join(card_html(i, n) for n, i in enumerate(items))
+    guide = guide_html(cat_key)
     title = f'{cat["name"]} 최저가 큐레이션 — GearPick'
     return f"""<!DOCTYPE html>
 <html lang="ko">
@@ -341,7 +409,7 @@ def page(cat_key, items):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>{html.escape(title)}</title>
-<meta name="description" content="{html.escape(cat['title'])} — {len(items)}종. 쿠팡 판매가가 다나와 국내 정품 최저가 이하인 상품만 실었습니다. 가격 확인 2026-12-15.">
+<meta name="description" content="{html.escape(cat['title'])} — {len(items)}종. 쿠팡 판매가가 다나와 국내 정품 최저가 이하인 상품만 실었습니다. 가격 확인 {CHECKED}.">
 <link rel="canonical" href="{SITE}/{cat_key}/">
 <style>{CSS}</style>
 </head>
@@ -358,7 +426,7 @@ def page(cat_key, items):
     <p class="lede">{html.escape(cat['lede'])}</p>
     <ul class="facts">
       <li>실물 {len(items)}종</li>
-      <li>가격 확인 {CHECKED}</li>
+      <li>다나와 대조 {CHECKED}</li>
       <li>쿠팡가 ≤ 다나와 국내 정품 최저가</li>
     </ul>
     <div class="controls">
@@ -370,12 +438,13 @@ def page(cat_key, items):
         <option value="desc">높은 가격순</option>
       </select>
     </div>
+    {guide}
   </section>
   <section class="grid">
 {body}
   </section>
   <section class="note">
-    <p><b>가격 비교 기준</b> — 쿠팡 파트너스 콘솔이 반환한 판매가와 다나와 국내 정품 최저가를 같은 날({CHECKED}) 대조했습니다. 해외구매·리퍼·병행 상품은 기준에서 제외하고, 쿠팡 가격이 다나와 최저가보다 비싼 상품은 이 페이지에 넣지 않았습니다. 다나와 최저가와 같거나 낮은 상품만 남겼습니다.</p>
+    <p><b>가격 비교 기준</b> — 쿠팡 파트너스 콘솔이 반환한 판매가와 다나와 국내 정품 최저가를 같은 날({CHECKED}) 대조했습니다. 해외구매·리퍼·병행 상품은 기준에서 제외하고, 쿠팡 가격이 다나와 최저가보다 비싼 상품은 이 페이지에 넣지 않았습니다. 다나와 최저가와 같거나 낮은 상품만 남겼습니다. 카드에 적힌 확인일은 그 금액을 마지막으로 확인한 날입니다.</p>
     <p><b>{DISCLOSURE}</b></p>
     <p>가격은 실시간으로 바뀝니다. 결제 전 쿠팡 상품 페이지에서 최종 가격과 옵션을 확인하세요. 재고는 보유하지 않으며, 배송·교환·반품은 모두 쿠팡이 처리합니다.</p>
   </section>
