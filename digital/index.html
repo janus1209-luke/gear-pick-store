@@ -73,18 +73,24 @@ h1{font-size:clamp(26px,4vw,40px);line-height:1.2;letter-spacing:-.03em;margin:0
 .note ol{margin:8px 0 0;padding-left:20px}
 footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 40px;font-size:13px;color:var(--soft)}
 footer a{color:var(--soft)}
+.top-disclosure{background:var(--gold-soft);border-bottom:1px solid color-mix(in srgb,var(--gold) 38%,transparent);font-size:12.5px;line-height:1.5;color:var(--ink)}
+.top-disclosure .wrap{padding-top:10px;padding-bottom:10px}
+.top-disclosure p{margin:0}
 .hide{display:none!important}
 
 .langbox{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .en{display:none}
 .langbox:checked ~ header .ko,.langbox:checked ~ main .ko,.langbox:checked ~ footer .ko{display:none}
 .langbox:checked ~ header .en,.langbox:checked ~ main .en,.langbox:checked ~ footer .en{display:revert}
+.langbox:checked ~ .top-disclosure .ko{display:none}
+.langbox:checked ~ .top-disclosure .en{display:revert}
 .langswitch{margin-left:8px;font-size:12.5px;font-weight:700;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--accent);background:var(--accent-soft);white-space:nowrap}
 .langswitch:hover{filter:brightness(1.05)}
 </style>
 </head>
 <body>
 <input type="checkbox" id="lang" class="langbox" aria-label="Switch language / 언어 전환">
+<div class="top-disclosure" role="note"><div class="wrap"><p><b><span class="ko">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span><span class="en">This post is part of the Coupang Partners programme, and we receive a fixed commission from it.</span></b></p></div></div>
 <header class="bar"><div class="wrap bar-in">
   <a class="brand" href="../">Gear<b>Pick</b></a>
   <nav aria-label="카테고리"><a href="../tech/" ><span class="ko">테크·장비</span><span class="en">Tech &amp; gear</span></a><a href="../home/" ><span class="ko">홈·리빙</span><span class="en">Home &amp; living</span></a><a href="../beauty/" ><span class="ko">뷰티·건강</span><span class="en">Beauty &amp; health</span></a><a href="../outdoor/" ><span class="ko">아웃도어·스포츠</span><span class="en">Outdoor &amp; sports</span></a><a href="../digital/" aria-current=page><span class="ko">디지털 키트</span><span class="en">Digital kits</span></a></nav>
@@ -95,7 +101,7 @@ footer a{color:var(--soft)}
     <p class="kicker"><span class="ko">카테고리 05 · Digital kits</span><span class="en">Category 05 · digital kits</span></p>
     <h1><span class="ko">재고 0, 반품 0 — 바로 받는 실무 파일</span><span class="en">Zero stock, zero returns — files you download in a minute</span></h1>
     <p class="lede"><span class="ko">사업계획·매출 FCST, AI 업무 자동화 프롬프트 60개, 아웃도어 시즌 플래너. 결제하면 즉시 다운로드되고, 무료 샘플로 먼저 확인할 수 있습니다.</span><span class="en">Four files we made ourselves: a revenue forecast model with three scenarios, 60 prompts for real office work, and a weekend planner for camping, MTB and golf. Pay on Gumroad with a card or PayPal, download at once, and read a free 3-page sample before you pay. No subscription, no account, no stock.</span></p>
-    <ul class="facts"><li><span class="ko">4개 상품</span><span class="en">4 products</span></li><li><span class="ko">즉시 다운로드</span><span class="en">Instant download</span></li><li><span class="ko">무료 샘플</span><span class="en">Free samples</span></li><li><span class="ko">자체 제작 상품 · 마진 100%</span><span class="en">Made by us · 100% margin</span></li></ul>
+    <ul class="facts"><li><span class="ko">4개 상품</span><span class="en">4 products</span></li><li><span class="ko">즉시 다운로드</span><span class="en">Instant download</span></li><li><span class="ko">무료 샘플</span><span class="en">Free samples</span></li><li><span class="ko">직접 만든 파일</span><span class="en">Made by us</span></li></ul>
   </section>
   <section class="grid">
       <article class="card" data-sub="키트" data-price="0" data-rank="0" data-name="사업계획·매출 fcst 실무 키트business plan &amp; revenue forecast kit">

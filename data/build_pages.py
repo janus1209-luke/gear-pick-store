@@ -25,7 +25,6 @@ CATS = {
         "en": "Tech & gear",
         "title": "실패가 조용한 테크 구매 — 스펙보다 확인 항목",
         "lede": "충전기가 절반 속도로 충전되고, SSD가 20GB를 넘기면 느려지고, 헤드폰이 두 시간을 못 버티는 식의 실패는 고장이 아니라 실망입니다. 이 페이지의 모든 상품은 쿠팡 판매가가 다나와 국내 정품 최저가 이하인 것만 실었습니다.",
-        "rate": "쿠팡 파트너스 요율 구간 1% · 유입·신뢰 담당",
     },
     "home": {
         "no": "02",
@@ -33,7 +32,6 @@ CATS = {
         "en": "Home & living",
         "title": "몇 년 쓰는 가전은 소모품부터 확인합니다",
         "lede": "구매가는 작은 숫자입니다. 필터·세제·걸레·수리비가 5년 뒤의 실제 비용을 정합니다. 청소기, 주방가전, 겨울 가전을 한자리에 모았고, 전부 쿠팡 판매가가 다나와 국내 정품 최저가 이하인 상품만 남겼습니다.",
-        "rate": "쿠팡 파트너스 요율 구간 최대 3%(주방·생활)",
     },
     "beauty": {
         "no": "03",
@@ -41,7 +39,6 @@ CATS = {
         "en": "Beauty & health",
         "title": "매일 쓰는 것만 — 입안, 피부, 몸의 숫자",
         "lede": "뷰티·헬스는 '한 번 사서 매일 쓰는' 물건만 값을 합니다. 전동칫솔, 체성분계, 헤어·스킨 디바이스를 같은 기준(쿠팡가 ≤ 다나와 국내 정품 최저가)으로 걸렀습니다.",
-        "rate": "쿠팡 파트너스 요율 구간 최대 3%(뷰티)",
     },
     "outdoor": {
         "no": "04",
@@ -49,7 +46,6 @@ CATS = {
         "en": "Outdoor & sports",
         "title": "캠핑·MTB·골프 — 장비는 한 번에 제대로",
         "lede": "주말에 실제로 쓰는 장비만 담았습니다. 파워스테이션, 텐트, 체어, 자전거 컴퓨터, 골프 거리측정기 — 겨울에 사두면 가장 싼 시즌 상품이 많습니다.",
-        "rate": "쿠팡 파트너스 요율 구간 최대 3%(스포츠·레저)",
     },
     "digital": {
         "no": "05",
@@ -57,7 +53,6 @@ CATS = {
         "en": "Digital kits",
         "title": "재고 0, 반품 0 — 바로 받는 실무 파일",
         "lede": "사업계획·매출 FCST, AI 업무 자동화 프롬프트 60개, 아웃도어 시즌 플래너. 결제하면 즉시 다운로드되고, 무료 샘플로 먼저 확인할 수 있습니다.",
-        "rate": "자체 제작 상품 · 마진 100%",
     },
 }
 
@@ -220,6 +215,9 @@ h1{font-size:clamp(26px,4vw,40px);line-height:1.2;letter-spacing:-.03em;margin:0
 .note ol{margin:8px 0 0;padding-left:20px}
 footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 40px;font-size:13px;color:var(--soft)}
 footer a{color:var(--soft)}
+.top-disclosure{background:var(--gold-soft);border-bottom:1px solid color-mix(in srgb,var(--gold) 38%,transparent);font-size:12.5px;line-height:1.5;color:var(--ink)}
+.top-disclosure .wrap{padding-top:10px;padding-bottom:10px}
+.top-disclosure p{margin:0}
 .hide{display:none!important}
 """
 
@@ -326,6 +324,7 @@ def page(cat_key, items):
 <style>{CSS}</style>
 </head>
 <body>
+<div class="top-disclosure" role="note" aria-label="제휴 고지"><div class="wrap"><p><b>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b></p></div></div>
 <header class="bar"><div class="wrap bar-in">
   <a class="brand" href="../">Gear<b>Pick</b></a>
   <nav aria-label="카테고리">{nav}</nav>
@@ -339,7 +338,6 @@ def page(cat_key, items):
       <li>실물 {len(items)}종</li>
       <li>가격 확인 {CHECKED}</li>
       <li>쿠팡가 ≤ 다나와 국내 정품 최저가</li>
-      <li>{html.escape(cat['rate'])}</li>
     </ul>
     <div class="controls">
       <input id="q" type="search" placeholder="상품명·브랜드 검색" aria-label="상품 검색">
@@ -423,6 +421,7 @@ def digital_page():
 </head>
 <body>
 <input type="checkbox" id="lang" class="langbox" aria-label="Switch language / 언어 전환">
+<div class="top-disclosure" role="note"><div class="wrap"><p><b><span class="ko">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span><span class="en">This post is part of the Coupang Partners programme, and we receive a fixed commission from it.</span></b></p></div></div>
 <header class="bar"><div class="wrap bar-in">
   <a class="brand" href="../">Gear<b>Pick</b></a>
   <nav aria-label="카테고리">{nav}</nav>
@@ -433,7 +432,7 @@ def digital_page():
     <p class="kicker"><span class="ko">카테고리 {cat['no']} · {html.escape(cat['en'])}</span><span class="en">Category {cat['no']} · digital kits</span></p>
     <h1><span class="ko">{html.escape(cat['title'])}</span><span class="en">Zero stock, zero returns — files you download in a minute</span></h1>
     <p class="lede"><span class="ko">{html.escape(cat['lede'])}</span><span class="en">Four files we made ourselves: a revenue forecast model with three scenarios, 60 prompts for real office work, and a weekend planner for camping, MTB and golf. Pay on Gumroad with a card or PayPal, download at once, and read a free 3-page sample before you pay. No subscription, no account, no stock.</span></p>
-    <ul class="facts"><li><span class="ko">4개 상품</span><span class="en">4 products</span></li><li><span class="ko">즉시 다운로드</span><span class="en">Instant download</span></li><li><span class="ko">무료 샘플</span><span class="en">Free samples</span></li><li><span class="ko">{html.escape(cat['rate'])}</span><span class="en">Made by us · 100% margin</span></li></ul>
+    <ul class="facts"><li><span class="ko">4개 상품</span><span class="en">4 products</span></li><li><span class="ko">즉시 다운로드</span><span class="en">Instant download</span></li><li><span class="ko">무료 샘플</span><span class="en">Free samples</span></li><li><span class="ko">직접 만든 파일</span><span class="en">Made by us</span></li></ul>
   </section>
   <section class="grid">
 {chr(10).join(cards)}
@@ -455,6 +454,8 @@ LANG_CSS = """
 .en{display:none}
 .langbox:checked ~ header .ko,.langbox:checked ~ main .ko,.langbox:checked ~ footer .ko{display:none}
 .langbox:checked ~ header .en,.langbox:checked ~ main .en,.langbox:checked ~ footer .en{display:revert}
+.langbox:checked ~ .top-disclosure .ko{display:none}
+.langbox:checked ~ .top-disclosure .en{display:revert}
 .langswitch{margin-left:8px;font-size:12.5px;font-weight:700;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--accent);background:var(--accent-soft);white-space:nowrap}
 .langswitch:hover{filter:brightness(1.05)}
 """
