@@ -6,17 +6,17 @@
   "badge": "Audio pick",
   "title": "SONY WH-1000XM6 · 샌드 핑크",
   "model": "",
-  "coupangPrice": 448000,
+  "coupangPrice": 448910,
   "marketLow": 499000,
   "originPrice": null,
-  "link": "https://link.coupang.com/a/juM6CbYqMm",
+  "link": "https://link.coupang.com/a/jvO3QBrvLo",
   "priceSrc": "https://prod.danawa.com/info/?pcode=92622830",
   "priceSrcLabel": "다나와 · 148개 판매처",
-  "verdict": "출퇴근과 비행기 소음만 없애는 것만으로 하루가 달라집니다. 6세대 QN3 칩, 쿠팡 448,000원 — 같은 색상 다나와 최저 499,000원보다 10% 쌈니다.",
+  "verdict": "출퇴근과 비행기 소음만 없애는 것만으로 하루가 달라집니다. 6세대 QN3 칩, 쿠팡 로켓 448,910원 — 같은 색상 다나와 최저 499,000원보다 10% 쌈니다.",
   "good": [
-   "이 색상 다나와 최저 499,000원 → 쿠팡 448,000원. 블랙은 448,910원(다나와 467,430원)입니다",
+   "이 색상 다나와 최저 499,000원 → 쿠팡 로켓 448,910원 (10% 낮음)",
    "다나와 평점 4.9(리뷰 45건) — 평가가 갈리지 않은 모델",
-   "국내 정품, A/S 창구도 국내"
+   "국내 로켓 배송·국내 정품 — A/S 창구도 국내"
   ],
   "bad": [
    "안경 쓴 사람에게 2시간 착용감은 여전히 변수입니다"
@@ -26,36 +26,7 @@
   "whyNow": "",
   "checked": "2026-12-16",
   "legacy": true,
-  "rocket": false
- },
- {
-  "id": "tech-portable-ssd-2tb",
-  "category": "tech",
-  "sub": "저장장치",
-  "badge": "Storage pick",
-  "title": "SAMSUNG Portable SSD T7 2TB",
-  "model": "",
-  "coupangPrice": 448000,
-  "marketLow": 535000,
-  "originPrice": null,
-  "link": "https://link.coupang.com/a/juNlknUsIC",
-  "priceSrc": "https://prod.danawa.com/info/?pcode=11367399",
-  "priceSrcLabel": "다나와 · 286개 판매처",
-  "verdict": "4K 원본이 쌓이는 사람에게 — 1,050MB/s, 3년 보증, 그리고 448,000원. 시장 최저 535,000원보다 16% 쌈니다.",
-  "good": [
-   "2TB가 1TB·4TB보다 리뷰·판매처 모두 많습니다 — 실제 주력 용량",
-   "다나와 리뷰 999+건, 3년 보증 — 클라이언트에게 건네기 가장 안전한 2TB",
-   "USB 3.2 Gen 2 1,050MB/s, 시장 최저 53.5만원 → 쿠팡 44.8만원"
-  ],
-  "bad": [
-   "T9보다 속도가 절반(1,050 vs 2,000MB/s) — 8K나 대형 프로젝트 파일이면 T9으로 올라가세요"
-  ],
-  "skip": "1TB면 충분하거나, 클라우드만 쓴다면.",
-  "specs": [],
-  "whyNow": "",
-  "checked": "2026-12-16",
-  "legacy": true,
-  "rocket": false
+  "rocket": true
  },
  {
   "id": "home-air-purifier",
@@ -783,42 +754,6 @@
   "rocket": false
  },
  {
-  "id": "tech-odyssey-g5-32-curved",
-  "category": "tech",
-  "sub": "모니터",
-  "badge": "32인치 QHD",
-  "title": "삼성전자 오디세이 G5 32 커브드",
-  "model": "LS32CG550EKXKR · 80cm · 165Hz",
-  "coupangPrice": 278000,
-  "marketLow": 279000,
-  "originPrice": 298000,
-  "link": "https://link.coupang.com/a/juUmTuq4Ps",
-  "productId": 8386038533,
-  "priceSrc": "https://prod.danawa.com/info/?pcode=48479498",
-  "priceSrcLabel": "다나와 · 오디세이 G5 G55C S32CG550 (109몰)",
-  "verdict": "32인치 QHD를 27만원대에 맞춘 모델입니다. 판매처가 109곳으로 가장 많아 가격이 안정적이고, 쿠팡이 다나와 최저(279,000원)보다 1,000원 낮습니다.",
-  "good": [
-   "32인치 QHD — 27인치 FHD 두 장을 붙인 것과 비슷한 작업 면적",
-   "165Hz · 1ms(MPRT) — 문서와 게임을 한 화면에서 씁니다",
-   "1000R 커브드 — 80cm 화면의 양 끝을 눈에서 같은 거리로 당깁니다",
-   "판매처 109곳 — 가격이 한 곳에서만 형성된 상품이 아닙니다"
-  ],
-  "bad": [
-   "32인치 QHD는 92ppi로 27인치 4K의 절반 수준입니다 — 문서를 오래 읽는다면 패스. 게다가 지금 이 모델은 다나와 최저가보다 비싼 구간이 확인돼 정리 검토 중입니다"
-  ],
-  "skip": "텍스트 선명도를 최우선으로 본다면 32인치 QHD(92ppi)보다 27인치 4K가 낫습니다. 또 스탠드는 틸트만 됩니다.",
-  "specs": [
-   "QHD 2560×1440",
-   "165Hz · 1ms(MPRT)",
-   "VA · 1000R 커브드",
-   "HDR10"
-  ],
-  "whyNow": "신형 S32CG510(다나와 329,540원)보다 5만원 이상 쌉니다. 해상도·주사율이 같고 패널만 한 세대 전이라, 32인치가 필요하면 이쪽이 합리적입니다.",
-  "checked": "2026-12-16",
-  "legacy": false,
-  "rocket": false
- },
- {
   "id": "tech-xiaomi-pb-33w-20000",
   "category": "tech",
   "sub": "충전",
@@ -925,42 +860,6 @@
   "checked": "2026-12-16",
   "legacy": false,
   "rocket": true
- },
- {
-  "id": "home-ninja-nj1001kr",
-  "category": "home",
-  "sub": "주방",
-  "badge": "소형 다지기",
-  "title": "닌자 프로페셔널 초퍼",
-  "model": "NJ1001KR · 200W · 0.5L",
-  "coupangPrice": 49500,
-  "marketLow": 50850,
-  "originPrice": 90000,
-  "link": "https://link.coupang.com/a/juUn5EzcSy",
-  "productId": 4604878225,
-  "priceSrc": "https://prod.danawa.com/info/?pcode=10321614",
-  "priceSrcLabel": "다나와 · 샤크닌자 프로페셔널 쵸퍼 NJ1001KR (60몰)",
-  "verdict": "양파·마늘·고기 다지기를 30초로 줄이는 소형 초퍼입니다. 다나와 최저 50,850원(60몰)보다 1,350원 낮고, 정가 90,000원에서 45% 내려온 상태입니다.",
-  "good": [
-   "200W·S자 6중 칼날 — 양파 3개를 10초에 같은 크기로 다집니다",
-   "용기·칼날·뚜껑이 분리돼 세척이 30초",
-   "0.5L 용기 — 1~2인분 카레·만두소에 맞는 크기",
-   "다나와 최저가(50,850원·60몰)보다 낮은 49,500원"
-  ],
-  "bad": [
-   "0.5L 용기 하나뿐이라 4인분 이상은 나눠 다져야 합니다 — 김장·대량 조리용이면 패스"
-  ],
-  "skip": "반죽·얼음·견과류를 대량으로 간다면 패스하세요. 200W 소형 모터는 그 용도가 아닙니다(그 경우 BN800KR 급).",
-  "specs": [
-   "200W",
-   "0.5L BPA프리 용기",
-   "S자 6중 칼날",
-   "원터치 작동"
-  ],
-  "whyNow": "명절·김장철에 다지기 수요가 몰리면 소형 초퍼 가격이 먼저 오릅니다. 4만원대 중반은 이 모델의 1년 최저 구간입니다.",
-  "checked": "2026-12-16",
-  "legacy": false,
-  "rocket": false
  },
  {
   "id": "beauty-oralb-io6",

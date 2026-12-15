@@ -139,6 +139,18 @@ def load_overrides():
     return data.get("items", {}), data.get("guides", {})
 
 
+def load_retired():
+    """Slots taken off the shop (price/overseas standard failed), with the reason.
+
+    The source card stays in data/*.json so the history is kept; this list is
+    what keeps it out of the generated pages and catalog.json.
+    """
+    if not OVERRIDES_PATH.exists():
+        return {}
+    data = json.loads(OVERRIDES_PATH.read_text(encoding="utf-8"))
+    return data.get("retired", {}) or {}
+
+
 def load_catalog():
     old = [c for c in json.loads((ROOT / "data/from-index.json").read_text(encoding="utf-8"))
            if c.get("coupang_link") and c.get("coupang_price")]
@@ -201,7 +213,11 @@ def load_catalog():
         if it["id"] in overrides:
             it["checked"] = CHECKED
         it["rocket"] = bool(badges.get(it["id"]))
-    return items
+    retired = load_retired()
+    kept = [it for it in items if it["id"] not in retired]
+    for slot in retired:
+        print(f"retired — {slot} kept out of the shop ({retired[slot].get('date', '')})")
+    return kept
 
 
 CSS = """
