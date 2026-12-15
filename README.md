@@ -162,6 +162,10 @@ written as "not specified by maker" rather than guessed.
 ## Free samples
 
 `samples/` holds the free sample PDFs served by the preview and consent dialogs, and by the
-`SAMPLES` map in `index.html`: `Finance_FCST_Sample.pdf` (3 pages — model structure, base-case first
-three months, one-page plan example), `AI_Prompt_Kit_Sample.pdf`, `Outdoor_Planner_Sample.pdf`.
+`SAMPLES` map in `index.html`: `Finance_FCST_Sample.pdf` (4 pages — model structure, base-case first
+three months, one-page plan example, purchase address), `AI_Prompt_Kit_Sample.pdf` (9 pages), and
+`Outdoor_Planner_Sample.pdf` (5 pages). Every sample ends on a purchase page: the Gumroad address of
+that kit and the store's `/digital/` page, both as clickable links whose full URL is also printed so
+a paper copy keeps them. Those addresses live at the top of each sample builder
+(`GUMROAD`/`BUNDLE`/`STORE`), so change them there and rebuild rather than editing a PDF by hand.
 Paid product files are **never** committed — `products/` is in `.gitignore`.

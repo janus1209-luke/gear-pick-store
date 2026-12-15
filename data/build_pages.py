@@ -428,7 +428,7 @@ def digital_page():
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Digital kits · 디지털 키트 — GearPick</title>
-<meta name="description" content="Business plan & revenue forecast ($29), 60 AI work prompts ($19), outdoor season planner ($15), bundle $49. Pay on Gumroad, download instantly, free 3-page samples. 사업계획·매출 FCST, AI 업무 프롬프트, 아웃도어 플래너.">
+<meta name="description" content="Business plan & revenue forecast ($29), 60 AI work prompts ($19), outdoor season planner ($15), bundle $49. Pay on Gumroad, download instantly, free samples, 4 to 9 pages. 사업계획·매출 FCST, AI 업무 프롬프트, 아웃도어 플래너.">
 <link rel="canonical" href="{SITE}/digital/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="GearPick digital kits — $15 to $49, instant download">
@@ -449,7 +449,7 @@ def digital_page():
   <section class="head">
     <p class="kicker"><span class="ko">카테고리 {cat['no']} · {html.escape(cat['en'])}</span><span class="en">Category {cat['no']} · digital kits</span></p>
     <h1><span class="ko">{html.escape(cat['title'])}</span><span class="en">Zero stock, zero returns — files you download in a minute</span></h1>
-    <p class="lede"><span class="ko">{html.escape(cat['lede'])}</span><span class="en">Four files we made ourselves: a revenue forecast model with three scenarios, 60 prompts for real office work, and a weekend planner for camping, MTB and golf. Pay on Gumroad with a card or PayPal, download at once, and read a free 3-page sample before you pay. No subscription, no account, no stock.</span></p>
+    <p class="lede"><span class="ko">{html.escape(cat['lede'])}</span><span class="en">Four files we made ourselves: a revenue forecast model with three scenarios, 60 prompts for real office work, and a weekend planner for camping, MTB and golf. Pay on Gumroad with a card or PayPal, download at once, and read a free sample before you pay. No subscription, no account, no stock.</span></p>
     <ul class="facts"><li><span class="ko">4개 상품</span><span class="en">4 products</span></li><li><span class="ko">즉시 다운로드</span><span class="en">Instant download</span></li><li><span class="ko">무료 샘플</span><span class="en">Free samples</span></li><li><span class="ko">직접 만든 파일</span><span class="en">Made by us</span></li></ul>
   </section>
   <section class="grid">
@@ -457,11 +457,11 @@ def digital_page():
   </section>
   <section class="note">
     <p><span class="ko"><b>환불 정책</b> — 디지털 상품 특성상 단순 변심 환불은 제공하지 않습니다(결제 전 고지). 파일 하자·오류가 있으면 재전송 또는 환불합니다.</span><span class="en"><b>Refunds</b> — Because the file is delivered instantly, change-of-mind refunds are not offered; this is stated before checkout. If a file is missing, corrupted or will not open, we resend it or refund it in full.</span></p>
-    <p><span class="ko">구매 전 <a href="../samples/AI_Prompt_Kit_Sample.pdf">AI 키트 무료 샘플</a> · <a href="../samples/Outdoor_Planner_Sample.pdf">아웃도어 샘플</a> · <a href="../samples/Finance_FCST_Sample.pdf">FCST 샘플</a>을 먼저 확인하세요.</span><span class="en">Read before buying: <a href="../samples/Finance_FCST_Sample.pdf">finance model sample</a> · <a href="../samples/AI_Prompt_Kit_Sample.pdf">AI prompt sample</a> · <a href="../samples/Outdoor_Planner_Sample.pdf">outdoor planner sample</a> (3 pages each, PDF).</span></p>
+    <p><span class="ko">구매 전 <a href="../samples/AI_Prompt_Kit_Sample.pdf">AI 키트 무료 샘플</a> · <a href="../samples/Outdoor_Planner_Sample.pdf">아웃도어 샘플</a> · <a href="../samples/Finance_FCST_Sample.pdf">FCST 샘플</a>을 먼저 확인하세요.</span><span class="en">Read before buying: <a href="../samples/Finance_FCST_Sample.pdf">finance model sample</a> · <a href="../samples/AI_Prompt_Kit_Sample.pdf">AI prompt sample</a> · <a href="../samples/Outdoor_Planner_Sample.pdf">outdoor planner sample</a> (free PDFs, 4, 9 and 5 pages).</span></p>
     <p><span class="ko"><b>결제 흐름</b> — ① 구성 미리보기 ② 무료 샘플 ③ 다운로드 개시 시 청약철회 제한 고지·동의 ④ 결제 후 즉시 다운로드. 카드 정보는 판매 플랫폼(Gumroad)만 받습니다.</span><span class="en"><b>How checkout works</b> — ① read what is inside ② open the free sample ③ accept the notice that the right of withdrawal ends once the download starts ④ pay on Gumroad and download. Gumroad handles the card details; we never see them.</span></p>
   </section>
 </main>
-<footer><div class="wrap"><p>GearPick · <a href="../"><span class="ko">전체 카테고리로</span><span class="en">All categories</span></a></p><p>{DISCLOSURE}</p>{GA_NOTE_KOR}</div></footer>
+<footer><div class="wrap"><p>GearPick · <a href="../"><span class="ko">전체 카테고리로</span><span class="en">All categories</span></a></p>{GA_NOTE_KOR}</div></footer>
 </body>
 </html>
 """
