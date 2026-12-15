@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>GearPick — 16 picks checked this month: tech, home, beauty·health, outdoor &amp; digital kits</title>
+<title>GearPick — 24 picks checked this month: tech, home, beauty·health, outdoor &amp; digital kits</title>
 <meta name="description" content="GearPick curates what people actually search for across Korean and global retailers — tech and gear, home and living, beauty and health, outdoor and sports, plus instant-download digital kits. Sixteen picks, each with the price we checked (1–15 December 2026), the seller count behind it, and a plain skip-it-if. No stock held, no returns handled. Includes the 1,000Wh power station comparison, camping shelters, MTB computers and golf rangefinders.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="GearPick">
@@ -477,6 +477,19 @@
   @media (max-width:760px){ .scroll-hint{display:block} }
 
   .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+
+  /* ---------- new arrivals list (2026-12-15) ---------- */
+  .na-list{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+  .na-list li{display:grid; grid-template-columns:1fr auto auto; gap:12px; align-items:center; padding:12px 14px; background:var(--surface); border:1px solid var(--line); border-radius:12px}
+  .na-main{display:flex; gap:12px; align-items:baseline; text-decoration:none; color:var(--ink); min-width:0}
+  .na-no{font-family:var(--mono); font-size:11px; color:var(--gold); font-weight:800}
+  .na-main b{font-size:14.5px; letter-spacing:-.01em}
+  .na-main small{display:block; font-size:11.5px; color:var(--ink-soft); font-weight:400}
+  .na-price{text-align:right; white-space:nowrap}
+  .na-price b{display:block; font-size:14.5px}
+  .na-price small{font-size:11.5px; color:var(--ink-soft)}
+  .na-buy{font-size:12.5px; font-weight:800; text-decoration:none; color:var(--accent-ink); background:var(--accent); padding:7px 12px; border-radius:8px; white-space:nowrap}
+  @media (max-width:640px){ .na-list li{grid-template-columns:1fr auto; row-gap:6px} .na-price{grid-column:1/2; text-align:left} .na-price b{display:inline; margin-right:8px} }
 </style>
 </head>
 <body>
@@ -498,11 +511,11 @@
 
     <nav class="nav" aria-label="Primary">
       <a href="#categories"><span class="lang-en">All</span><span class="lang-ko">전체</span></a>
-      <a href="#tech"><span class="lang-en">Tech</span><span class="lang-ko">테크</span></a>
-      <a href="#home"><span class="lang-en">Home</span><span class="lang-ko">홈</span></a>
-      <a href="#beauty"><span class="lang-en">Beauty</span><span class="lang-ko">뷰티</span></a>
-      <a href="#compare"><span class="lang-en">Outdoor</span><span class="lang-ko">아웃도어</span></a>
-      <a href="#digital"><span class="lang-en">Digital kits</span><span class="lang-ko">디지털</span></a>
+      <a href="tech/"><span class="lang-en">Tech</span><span class="lang-ko">테크</span></a>
+      <a href="home/"><span class="lang-en">Home</span><span class="lang-ko">홈</span></a>
+      <a href="beauty/"><span class="lang-en">Beauty</span><span class="lang-ko">뷰티</span></a>
+      <a href="outdoor/"><span class="lang-en">Outdoor</span><span class="lang-ko">아웃도어</span></a>
+      <a href="digital/"><span class="lang-en">Digital kits</span><span class="lang-ko">디지털</span></a>
       <a href="#disclosure"><span class="lang-en">Disclosure</span><span class="lang-ko">고지</span></a>
     </nav>
 
@@ -526,11 +539,11 @@
   <div class="mobile-nav" id="mobileNav" data-open="false">
     <ul>
       <li><a href="#categories"><span class="lang-en">All categories</span><span class="lang-ko">전체</span></a></li>
-      <li><a href="#tech"><span class="lang-en">Tech &amp; gear</span><span class="lang-ko">테크·장비</span></a></li>
-      <li><a href="#home"><span class="lang-en">Home &amp; living</span><span class="lang-ko">홈·리빙</span></a></li>
-      <li><a href="#beauty"><span class="lang-en">Beauty &amp; health</span><span class="lang-ko">뷰티·헬스</span></a></li>
-      <li><a href="#compare"><span class="lang-en">Outdoor &amp; sports</span><span class="lang-ko">아웃도어·스포츠</span></a></li>
-      <li><a href="#digital"><span class="lang-en">Digital &amp; AI kits</span><span class="lang-ko">디지털·AI</span></a></li>
+      <li><a href="tech/"><span class="lang-en">Tech &amp; gear</span><span class="lang-ko">테크·장비</span></a></li>
+      <li><a href="home/"><span class="lang-en">Home &amp; living</span><span class="lang-ko">홈·리빙</span></a></li>
+      <li><a href="beauty/"><span class="lang-en">Beauty &amp; health</span><span class="lang-ko">뷰티·헬스</span></a></li>
+      <li><a href="outdoor/"><span class="lang-en">Outdoor &amp; sports</span><span class="lang-ko">아웃도어·스포츠</span></a></li>
+      <li><a href="digital/"><span class="lang-en">Digital &amp; AI kits</span><span class="lang-ko">디지털·AI</span></a></li>
       <li><a href="#disclosure"><span class="lang-en">Disclosure</span><span class="lang-ko">제휴 고지</span></a></li>
     </ul>
   </div>
@@ -543,14 +556,14 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="kicker"><span class="lang-en">Independent buying guide · 16 picks, prices checked 1–15 Dec 2026</span><span class="lang-ko">독립 구매 가이드 · 16종 가격 확인 완료 · 2026년 12월 15일 갱신</span></p>
+        <p class="kicker"><span class="lang-en">Independent buying guide · 16 picks on this page, 24 across the category pages · prices checked 1–15 Dec 2026</span><span class="lang-ko">독립 구매 가이드 · 이 페이지 16종 + 카테고리 페이지 24종 · 2026년 12월 15일 갱신</span></p>
         <h1>
           <span class="lang-en">The whole catalogue, narrowed to what's worth buying.</span>
           <span class="lang-ko">전 세계 카탈로그를, 살 만한 것만 남겼습니다.</span>
         </h1>
         <p class="lede">
-          <span class="lang-en">Sixteen products across tech, home, beauty·health and outdoor — each with the price we checked on the date shown, the number of sellers behind that price, and a plain "skip it if". We hold no stock: the retailer ships it, the retailer takes it back.</span>
-          <span class="lang-ko">테크·홈·뷰티·아웃도어에서 16종. 모든 가격에 확인일을, 모든 추천에 '이럴 땐 사지 마세요'를 붙였습니다. 재고는 갖지 않습니다. 배송도 반품도 판매처가 맡습니다.</span>
+          <span class="lang-en">Twenty-four products across tech, home, beauty·health and outdoor, filed under five category pages — each with the price we checked on the date shown, the number of sellers behind that price, and a plain "skip it if". We hold no stock: the retailer ships it, the retailer takes it back.</span>
+          <span class="lang-ko">테크·홈·뷰티·아웃도어 24종을 다섯 개 카테고리 페이지에 나눠 담았습니다. 모든 가격에 확인일을, 모든 추천에 '이럴 땐 사지 마세요'를 붙였습니다. 재고는 갖지 않습니다. 배송도 반품도 판매처가 맡습니다.</span>
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#categories"><span class="lang-en">Browse the catalogue</span><span class="lang-ko">카테고리 둘러보기</span></a>
@@ -566,11 +579,11 @@
 
       <aside class="hero-card" aria-label="This week's shortlists">
         <h3><span class="lang-en">This week's shortlists</span><span class="lang-ko">이번 주 쇼트리스트</span></h3>
-        <a class="hero-stat" href="#tech"><span><span class="lang-en">Tech &amp; gear</span><span class="lang-ko">테크·장비</span></span><b><span class="lang-en">3 picks</span><span class="lang-ko">3종</span></b></a>
-        <a class="hero-stat" href="#home"><span><span class="lang-en">Home &amp; living</span><span class="lang-ko">홈·리빙</span></span><b><span class="lang-en">5 picks</span><span class="lang-ko">5종</span></b></a>
-        <a class="hero-stat" href="#beauty"><span><span class="lang-en">Beauty &amp; health</span><span class="lang-ko">뷰티·헬스</span></span><b><span class="lang-en">3 picks</span><span class="lang-ko">3종</span></b></a>
-        <a class="hero-stat" href="#compare"><span><span class="lang-en">Outdoor &amp; sports</span><span class="lang-ko">아웃도어·스포츠</span></span><b><span class="lang-en">5 picks + 3-way compare</span><span class="lang-ko">5종 + 3종 비교</span></b></a>
-        <a class="hero-stat" href="#digital"><span><span class="lang-en">Digital &amp; AI kits</span><span class="lang-ko">디지털·AI 키트</span></span><b><span class="lang-en">3 kits · from $15</span><span class="lang-ko">3종 · $15부터</span></b></a>
+        <a class="hero-stat" href="tech/"><span><span class="lang-en">Tech &amp; gear</span><span class="lang-ko">테크·장비</span></span><b><span class="lang-en">3 picks</span><span class="lang-ko">3종</span></b></a>
+        <a class="hero-stat" href="home/"><span><span class="lang-en">Home &amp; living</span><span class="lang-ko">홈·리빙</span></span><b><span class="lang-en">10 picks</span><span class="lang-ko">10종</span></b></a>
+        <a class="hero-stat" href="beauty/"><span><span class="lang-en">Beauty &amp; health</span><span class="lang-ko">뷰티·헬스</span></span><b><span class="lang-en">5 picks</span><span class="lang-ko">5종</span></b></a>
+        <a class="hero-stat" href="outdoor/"><span><span class="lang-en">Outdoor &amp; sports</span><span class="lang-ko">아웃도어·스포츠</span></span><b><span class="lang-en">6 picks + 3-way compare</span><span class="lang-ko">6종 + 3종 비교</span></b></a>
+        <a class="hero-stat" href="digital/"><span><span class="lang-en">Digital &amp; AI kits</span><span class="lang-ko">디지털·AI 키트</span></span><b><span class="lang-en">4 kits · from $15</span><span class="lang-ko">4종 · $15부터</span></b></a>
         <p class="hero-note">
           <span class="lang-en">Prices were re-checked between 1 and 15 December 2026. US 120V and Korean 220V prices never share a table.</span>
           <span class="lang-ko">가격은 2026년 12월 1~15일에 다시 확인했습니다. 미국 120V 가격과 국내 220V 가격은 한 표에 섞지 않습니다.</span>
@@ -604,40 +617,140 @@
       </div>
 
       <div class="cat-grid">
-        <a class="cat" href="#tech">
+        <a class="cat" href="tech/">
           <span class="cat-k">01 · Tech</span>
           <h3><span class="lang-en">Tech &amp; Gear</span><span class="lang-ko">테크·장비</span></h3>
           <p><span class="lang-en">Chargers, storage, audio — the buys that fail quietly.</span><span class="lang-ko">충전기·저장장치·오디오 — 조용히 실패하는 구매.</span></p>
           <span class="cat-go"><span class="lang-en">3 picks →</span><span class="lang-ko">3종 →</span></span>
         </a>
-        <a class="cat" href="#home">
+        <a class="cat" href="home/">
           <span class="cat-k">02 · Home</span>
           <h3><span class="lang-en">Home &amp; Living</span><span class="lang-ko">홈·리빙</span></h3>
           <p><span class="lang-en">Cleaning, air, coffee, winter — appliances you keep for years.</span><span class="lang-ko">청소·공기·커피·겨울 — 몇 년을 쓰는 가전.</span></p>
-          <span class="cat-go"><span class="lang-en">5 picks →</span><span class="lang-ko">5종 →</span></span>
+          <span class="cat-go"><span class="lang-en">10 picks →</span><span class="lang-ko">10종 →</span></span>
         </a>
-        <a class="cat" href="#beauty">
+        <a class="cat" href="beauty/">
           <span class="cat-k">03 · Beauty</span>
           <h3><span class="lang-en">Beauty &amp; Health</span><span class="lang-ko">뷰티·헬스</span></h3>
-          <p><span class="lang-en">Hair, skin, body composition — the 3% category, checked hardest.</span><span class="lang-ko">헤어·피부·체성분 — 가장 공들여 고른 3% 구간.</span></p>
-          <span class="cat-go"><span class="lang-en">3 picks →</span><span class="lang-ko">3종 →</span></span>
+          <p><span class="lang-en">Hair, skin, body composition, brushing — the 3% category, checked hardest.</span><span class="lang-ko">헤어·피부·체성분·구강 — 가장 공들여 고른 3% 구간.</span></p>
+          <span class="cat-go"><span class="lang-en">5 picks →</span><span class="lang-ko">5종 →</span></span>
         </a>
-        <a class="cat" href="#compare">
+        <a class="cat" href="outdoor/">
           <span class="cat-k">04 · Outdoor</span>
           <h3><span class="lang-en">Outdoor &amp; Sports</span><span class="lang-ko">아웃도어·스포츠</span></h3>
           <p><span class="lang-en">Power, shelter, MTB, golf — plus the 1kWh station comparison.</span><span class="lang-ko">파워·쉘터·MTB·골프 — 1kWh 파워뱅크 비교 포함.</span></p>
-          <span class="cat-go"><span class="lang-en">5 picks + 3-way compare →</span><span class="lang-ko">5종 + 3종 비교 →</span></span>
+          <span class="cat-go"><span class="lang-en">6 picks + 3-way compare →</span><span class="lang-ko">6종 + 3종 비교 →</span></span>
         </a>
-        <a class="cat" href="#digital">
+        <a class="cat" href="digital/">
           <span class="cat-k">05 · Digital</span>
           <h3><span class="lang-en">Digital &amp; AI Kits</span><span class="lang-ko">디지털·AI 키트</span></h3>
           <p><span class="lang-en">Files we made: finance, AI prompts, outdoor planning.</span><span class="lang-ko">직접 만든 파일: 재무·AI 프롬프트·아웃도어 계획.</span></p>
-          <span class="cat-go"><span class="lang-en">3 kits · from $15 →</span><span class="lang-ko">3종 · $15부터 →</span></span>
+          <span class="cat-go"><span class="lang-en">4 kits · from $15 →</span><span class="lang-ko">4종 · $15부터 →</span></span>
         </a>
       </div>
       <p class="footnote">
         <span class="lang-en">No apparel, footwear, bedding or anything sized to a body — those categories come back, and a return cancels the click that earned it.</span>
         <span class="lang-ko">의류·신발·침구처럼 몸에 맞춰 고르는 것은 취급하지 않습니다. 그런 카테고리는 반품이 나오고, 반품 한 건이 클릭으로 번 수수료를 지웁니다.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= NEW ARRIVALS (2026-12-15) ================= -->
+  <section class="section" id="new">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="lang-en">Added 15 Dec 2026 · 10 picks</span><span class="lang-ko">2026년 12월 15일 새로 담은 10종</span></p>
+        <h2><span class="lang-en">Ten more, all at or under the Danawa low</span><span class="lang-ko">다나와 최저가 이하인 것만 열 종 더</span></h2>
+        <p>
+          <span class="lang-en">Robotic vacuums, a stick vacuum, two toothbrushes, a body-composition scale, a humidifier, a portable blender and a golf rangefinder. Each one was checked the same way: Coupang's selling price against the Danawa domestic low, on the same day. Anything above that line was left out — the rejected models are listed in the notes.</span>
+          <span class="lang-ko">로봇청소기·스틱청소기·전동칫솔 2종·체성분계·가습기·휴대용 블렌더·골프 거리측정기. 모두 같은 방식으로 확인했습니다 — 쿠팡 판매가를 같은 날 다나와 국내 정품 최저가와 대조. 그 선을 넘은 상품은 넣지 않았습니다.</span>
+        </p>
+      </div>
+      <ul class="na-list">
+        <li>
+          <a class="na-main" href="home/">
+            <span class="na-no">01</span>
+            <span><b>로보락 S8 Pro 로봇청소기</b><small>RRA0TAL+SPCDZ04RR · 화이트 · 로봇청소기 추천</small></span>
+          </a>
+          <span class="na-price"><b>449,000원</b><small>다나와 449,000원</small></span>
+          <a class="na-buy" href="https://link.coupang.com/a/juQQUyp5bw" data-affiliate-slot="home-roborock-s8-pro" data-coupang-price="449000" rel="sponsored nofollow noopener" target="_blank">쿠팡</a>
+        </li>
+        <li>
+          <a class="na-main" href="home/">
+            <span class="na-no">02</span>
+            <span><b>샤오미 H50 Pro 로봇청소기</b><small>OV42GL · 화이트 · 가성비 올인원</small></span>
+          </a>
+          <span class="na-price"><b>498,800원</b><small>다나와 499,000원</small></span>
+          <a class="na-buy" href="https://link.coupang.com/a/juQ9YMty9s" data-affiliate-slot="home-xiaomi-h50-pro" data-coupang-price="498800" rel="sponsored nofollow noopener" target="_blank">쿠팡</a>
+        </li>
+        <li>
+          <a class="na-main" href="home/">
+            <span class="na-no">03</span>
+            <span><b>로보락 H60 무선 스틱청소기</b><small>H10A3A · 화이트 · 오늘의 가격</small></span>
+          </a>
+          <span class="na-price"><b>94,000원</b><small>다나와 94,000원</small></span>
+          <a class="na-buy" href="https://link.coupang.com/a/juRbRmVYgC" data-affiliate-slot="home-roborock-h60" data-coupang-price="94000" rel="sponsored nofollow noopener" target="_blank">쿠팡</a>
+        </li>
+        <li>
+          <a class="na-main" href="home/">
+            <span class="na-no">04</span>
+            <span><b>로보락 H60 Pro 무선 스틱청소기</b><small>블랙 · 한 단계 위</small></span>
+          </a>
+          <span class="na-price"><b>160,000원</b><small>다나와 160,000원</small></span>
+          <a class="na-buy" href="https://link.coupang.com/a/juRcYVvDsO" data-affiliate-slot="home-roborock-h60-pro" data-coupang-price="160000" rel="sponsored nofollow noopener" target="_blank">쿠팡</a>
+        </li>
+        <li>
+          <a class="na-main" href="home/">
+            <span class="na-no">05</span>
+            <span><b>신일 초음파 가습기 SUH-S240GE</b><small>2.4L · 화이트 · 3만원 이하</small></span>
+          </a>
+          <span class="na-price"><b>29,900원</b><small>다나와 29,900원</small></span>
+          <a class="na-buy" href="https://link.coupang.com/a/juRjhu6e0i" data-affiliate-slot="home-shinil-humidifier" data-coupang-price="29900" rel="sponsored nofollow noopener" target="_blank">쿠팡</a>
+        </li>
+        <li>
+          <a class="na-main" href="home/">
+            <span class="na-no">06</span>
+            <span><b>닌자 블라스트 포터블 블렌더 BC151KRCR</b><small>0.47L · 크랜베리레드 · 주방 소형</small></span>
+          </a>
+          <span class="na-price"><b>62,400원</b><small>다나와 78,630원</small></span>
+          <a class="na-buy" href="https://link.coupang.com/a/juRipLWoY8" data-affiliate-slot="home-ninja-blast" data-coupang-price="62400" rel="sponsored nofollow noopener" target="_blank">쿠팡</a>
+        </li>
+        <li>
+          <a class="na-main" href="beauty/">
+            <span class="na-no">07</span>
+            <span><b>인바디 다이얼 H30 스마트 체중계</b><small>블루투스 · 화이트 · 체성분 입문</small></span>
+          </a>
+          <span class="na-price"><b>326,000원</b><small>다나와 329,000원</small></span>
+          <a class="na-buy" href="https://link.coupang.com/a/juReuJdNIq" data-affiliate-slot="beauty-inbody-h30" data-coupang-price="326000" rel="sponsored nofollow noopener" target="_blank">쿠팡</a>
+        </li>
+        <li>
+          <a class="na-main" href="beauty/">
+            <span class="na-no">08</span>
+            <span><b>오랄비 iO5 전동칫솔</b><small>iO5 · 매트블랙 · 구강 1픽</small></span>
+          </a>
+          <span class="na-price"><b>149,000원</b><small>다나와 157,030원</small></span>
+          <a class="na-buy" href="https://link.coupang.com/a/juRfXaSD7c" data-affiliate-slot="beauty-oralb-io5" data-coupang-price="149000" rel="sponsored nofollow noopener" target="_blank">쿠팡</a>
+        </li>
+        <li>
+          <a class="na-main" href="beauty/">
+            <span class="na-no">09</span>
+            <span><b>오랄비 iO3 전동칫솔</b><small>iO3 · 아이스블루 · 입문 픽</small></span>
+          </a>
+          <span class="na-price"><b>145,210원</b><small>다나와 168,480원</small></span>
+          <a class="na-buy" href="https://link.coupang.com/a/juRgIzKe4W" data-affiliate-slot="beauty-oralb-io3" data-coupang-price="145210" rel="sponsored nofollow noopener" target="_blank">쿠팡</a>
+        </li>
+        <li>
+          <a class="na-main" href="outdoor/">
+            <span class="na-no">10</span>
+            <span><b>골프버디 GB 레이저 2S PRO 거리측정기</b><small>GB 2S PRO · 블랙 · 골프 신규</small></span>
+          </a>
+          <span class="na-price"><b>129,000원</b><small>다나와 165,000원</small></span>
+          <a class="na-buy" href="https://link.coupang.com/a/juRjZs4JBQ" data-affiliate-slot="golf-golfbuddy-2s-pro" data-coupang-price="129000" rel="sponsored nofollow noopener" target="_blank">쿠팡</a>
+        </li>
+      </ul>
+      <p class="footnote">
+        <span class="lang-en">Coupang prices checked 15 Dec 2026 · affiliate links · you pay the same. Full specs and skip-it-if notes are on each category page.</span>
+        <span class="lang-ko">쿠팡 판매가 2026-12-15 확인 · 제휴 링크 · 구매자 가격은 동일. 스펙과 '이럴 땐 패스'는 각 카테고리 페이지에 있습니다.</span>
       </p>
     </div>
   </section>

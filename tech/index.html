@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>테크·장비 최저가 큐레이션 — GearPick</title>
+<meta name="description" content="실패가 조용한 테크 구매 — 스펙보다 확인 항목 — 3종. 쿠팡 판매가가 다나와 국내 정품 최저가 이하인 상품만 실었습니다. 가격 확인 2026-12-15.">
+<link rel="canonical" href="https://janus1209-luke.github.io/gear-pick-store/tech/">
+<style>
+:root{--bg:#f7f6f1;--surface:#fff;--surface2:#efeee6;--ink:#111614;--soft:#59605b;--line:#dedbd0;--accent:#14603f;--accent-soft:#e2f1e9;--gold:#9a5b05;--gold-soft:#fdf0d0;--radius:16px;--max:1120px}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0f0d;--surface:#141a17;--surface2:#1c2420;--ink:#eef2ef;--soft:#9aa69f;--line:#2a342f;--accent:#45d39a;--accent-soft:#0f2a20;--gold:#f0b64a;--gold-soft:#2c2109}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+img{max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;gap:18px;height:60px}
+.brand{font-weight:800;letter-spacing:-.02em;text-decoration:none;color:var(--ink);font-size:17px}
+.brand b{color:var(--accent)}
+.bar nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.bar nav a{font-size:13px;padding:6px 10px;border-radius:999px;text-decoration:none;color:var(--soft)}
+.bar nav a[aria-current]{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.head{padding:42px 0 18px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 10px}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.2;letter-spacing:-.03em;margin:0 0 14px}
+.lede{color:var(--soft);max-width:70ch;margin:0 0 18px}
+.facts{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:0 0 22px}
+.facts li{font-size:12.5px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--soft)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.controls input,.controls select{font:inherit;font-size:14px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.controls input{flex:1 1 200px;min-width:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{font:inherit;font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+@media (prefers-color-scheme:dark){.chips button[aria-pressed="true"]{color:#06130d}}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));padding:22px 0 8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:12px}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.badge{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--gold);background:var(--gold-soft);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.card h2{font-size:19px;line-height:1.3;margin:0;letter-spacing:-.02em}
+.model{font-size:12.5px;color:var(--soft);margin:-6px 0 0}
+.verdict{margin:0;font-size:14.5px}
+.specs{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.specs li{font-size:12px;font-family:ui-monospace,Menlo,monospace;background:var(--surface2);border-radius:6px;padding:3px 7px;color:var(--soft)}
+.good{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:13.5px}
+.good li{position:relative;padding-left:18px}
+.good li::before{content:"→";position:absolute;left:0;color:var(--accent);font-weight:700}
+.bad{list-style:none;padding:0;margin:0;display:grid;gap:5px;font-size:13px;color:var(--soft)}
+.bad li{position:relative;padding-left:16px}
+.bad li::before{content:"·";position:absolute;left:2px}
+.skip{font-size:13px;background:var(--surface2);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:9px 12px;color:var(--soft)}
+.skip b{color:var(--ink)}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:4px;border-top:1px dashed var(--line)}
+.price .now{font-size:24px;font-weight:800;letter-spacing:-.03em}
+.price .low{font-size:12.5px;color:var(--soft)}
+.price .gap{font-size:12px;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:999px}
+.price .gap.parity{color:var(--gold);background:var(--gold-soft)}
+.src{font-size:11.5px;color:var(--soft)}
+.src a{color:var(--soft)}
+.cta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;background:var(--accent);color:#fff;font-weight:800;font-size:14px;padding:11px 16px;border-radius:10px}
+@media (prefers-color-scheme:dark){.btn{color:#06130d}}
+.btn:hover{filter:brightness(1.07)}
+.cta small{font-size:11.5px;color:var(--soft)}
+.note{margin:34px 0 0;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);font-size:13.5px;color:var(--soft)}
+.note b{color:var(--ink)}
+.note ol{margin:8px 0 0;padding-left:20px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 40px;font-size:13px;color:var(--soft)}
+footer a{color:var(--soft)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap bar-in">
+  <a class="brand" href="../">Gear<b>Pick</b></a>
+  <nav aria-label="카테고리"><a href="../tech/" aria-current=page>테크·장비</a><a href="../home/" >홈·리빙</a><a href="../beauty/" >뷰티·건강</a><a href="../outdoor/" >아웃도어·스포츠</a><a href="../digital/" >디지털 키트</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="head">
+    <p class="kicker">카테고리 01 · Tech &amp; gear</p>
+    <h1>실패가 조용한 테크 구매 — 스펙보다 확인 항목</h1>
+    <p class="lede">충전기가 절반 속도로 충전되고, SSD가 20GB를 넘기면 느려지고, 헤드폰이 두 시간을 못 버티는 식의 실패는 고장이 아니라 실망입니다. 이 페이지의 모든 상품은 쿠팡 판매가가 다나와 국내 정품 최저가 이하인 것만 실었습니다.</p>
+    <ul class="facts">
+      <li>실물 3종</li>
+      <li>가격 확인 2026-12-15</li>
+      <li>쿠팡가 ≤ 다나와 국내 정품 최저가</li>
+      <li>쿠팡 파트너스 요율 구간 1% · 유입·신뢰 담당</li>
+    </ul>
+    <div class="controls">
+      <input id="q" type="search" placeholder="상품명·브랜드 검색" aria-label="상품 검색">
+      <div class="chips" role="group" aria-label="세부 필터"><button type="button" data-filter="all" aria-pressed="true">전체</button><button type="button" data-filter="오디오" aria-pressed="false">오디오</button><button type="button" data-filter="저장장치" aria-pressed="false">저장장치</button><button type="button" data-filter="충전" aria-pressed="false">충전</button></div>
+      <select id="sort" aria-label="정렬">
+        <option value="rank">추천순</option>
+        <option value="asc">낮은 가격순</option>
+        <option value="desc">높은 가격순</option>
+      </select>
+    </div>
+  </section>
+  <section class="grid">
+      <article class="card" data-sub="충전" data-price="65800" data-rank="0" data-name="anker prime charger 140w · 4 ports ">
+        <div class="card-top"><span class="badge">Entry pick</span></div>
+        <h2>Anker Prime Charger 140W · 4 ports</h2>
+        
+        <p class="verdict">단일 포트 140W PD 3.1, 4포트 동시 — 65,800원. 같은 급 다나와 최저(93,900원)보다 28,100원 쌉니다.</p>
+        
+        <ul class="good"><li>단일 포트 140W — 표기가 아니라 노트북이 요구하는 최대 출력까지 협상합니다</li><li>4포트 동시 사용 — 카메라와 폰이 순서를 기다리지 않습니다</li><li>같은 앤커 140W급 다나와 최저 93,900원 → 쿠팡 65,800원. 테크 픽 중 차이가 가장 큽니다</li></ul>
+        <ul class="bad"><li>해외 셀러(헬로차이나) 상품으로 리뷰가 아직 없고 배송이 하루이틀 더 걸립니다. 18,000원 웰컴백 쿠폰이 붙으면 47,800원까지 내려갑니다</li></ul>
+        <div class="skip"><b>이럴 땐 패스</b> 이런 분은 패스 이미 100W 충전기가 있다면. 여기서 얻는 건 와트가 아니라 포트입니다.</div>
+        
+        <div class="price"><span class="now">65,800원</span><span class="low">다나와 국내 정품 최저 93,900원</span><span class="gap">다나와 최저가 대비 30% 낮음</span></div>
+        <p class="src">가격 출처 — <a href="https://prod.danawa.com/info/?cate=12354872&amp;pcode=104223950" rel="nofollow noopener" target="_blank">다나와 · 앤커 150W A1903(최대 140W 출력) 93,900원</a> · 확인 2026-12-15</p>
+        <div class="cta">
+          <a class="btn" href="https://link.coupang.com/a/juNjScbsn6" data-affiliate-slot="tech-usbc-charger-140w" data-coupang-price="65800" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 65,800원에 보기</a>
+          <small>제휴 링크 · 구매자 가격은 같습니다</small>
+        </div>
+      </article>
+      <article class="card" data-sub="오디오" data-price="448000" data-rank="1" data-name="sony wh-1000xm6 · 샌드 핑크 ">
+        <div class="card-top"><span class="badge">Audio pick</span></div>
+        <h2>SONY WH-1000XM6 · 샌드 핑크</h2>
+        
+        <p class="verdict">출퇴근과 비행기 소음만 없애는 것만으로 하루가 달라집니다. 6세대 QN3 칩, 쿠팡 448,000원 — 같은 색상 다나와 최저 499,000원보다 10% 쌈니다.</p>
+        
+        <ul class="good"><li>이 색상 다나와 최저 499,000원 → 쿠팡 448,000원. 블랙은 448,910원(다나와 467,430원)입니다</li><li>다나와 평점 4.9(리뷰 45건) — 평가가 갈리지 않은 모델</li><li>국내 정품, A/S 창구도 국내</li></ul>
+        <ul class="bad"><li>안경 쓴 사람에게 2시간 착용감은 여전히 변수입니다</li></ul>
+        <div class="skip"><b>이럴 땐 패스</b> 이런 분은 패스 이어폰으로 충분하거나 예산이 30만원이라면. 헤드폰은 매일 쓰는 사람에게만 값을 합니다.</div>
+        
+        <div class="price"><span class="now">448,000원</span><span class="low">다나와 국내 정품 최저 499,000원</span><span class="gap">다나와 최저가 대비 10% 낮음</span></div>
+        <p class="src">가격 출처 — <a href="https://prod.danawa.com/info/?pcode=92622830" rel="nofollow noopener" target="_blank">다나와 · 148개 판매처</a> · 확인 2026-12-15</p>
+        <div class="cta">
+          <a class="btn" href="https://link.coupang.com/a/juM6CbYqMm" data-affiliate-slot="tech-anc-headphones" data-coupang-price="448000" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 448,000원에 보기</a>
+          <small>제휴 링크 · 구매자 가격은 같습니다</small>
+        </div>
+      </article>
+      <article class="card" data-sub="저장장치" data-price="448000" data-rank="2" data-name="samsung portable ssd t7 2tb ">
+        <div class="card-top"><span class="badge">Storage pick</span></div>
+        <h2>SAMSUNG Portable SSD T7 2TB</h2>
+        
+        <p class="verdict">4K 원본이 쌓이는 사람에게 — 1,050MB/s, 3년 보증, 그리고 448,000원. 시장 최저 535,000원보다 16% 쌈니다.</p>
+        
+        <ul class="good"><li>2TB가 1TB·4TB보다 리뷰·판매처 모두 많습니다 — 실제 주력 용량</li><li>다나와 리뷰 999+건, 3년 보증 — 클라이언트에게 건네기 가장 안전한 2TB</li><li>USB 3.2 Gen 2 1,050MB/s, 시장 최저 53.5만원 → 쿠팡 44.8만원</li></ul>
+        <ul class="bad"><li>T9보다 속도가 절반(1,050 vs 2,000MB/s) — 8K나 대형 프로젝트 파일이면 T9으로 올라가세요</li></ul>
+        <div class="skip"><b>이럴 땐 패스</b> 이런 분은 패스 1TB면 충분하거나, 클라우드만 쓴다면.</div>
+        
+        <div class="price"><span class="now">448,000원</span><span class="low">다나와 국내 정품 최저 535,000원</span><span class="gap">다나와 최저가 대비 16% 낮음</span></div>
+        <p class="src">가격 출처 — <a href="https://prod.danawa.com/info/?pcode=11367399" rel="nofollow noopener" target="_blank">다나와 · 286개 판매처</a> · 확인 2026-12-15</p>
+        <div class="cta">
+          <a class="btn" href="https://link.coupang.com/a/juNlknUsIC" data-affiliate-slot="tech-portable-ssd-2tb" data-coupang-price="448000" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 448,000원에 보기</a>
+          <small>제휴 링크 · 구매자 가격은 같습니다</small>
+        </div>
+      </article>
+  </section>
+  <section class="note">
+    <p><b>가격 비교 기준</b> — 쿠팡 파트너스 콘솔이 반환한 판매가와 다나와 국내 정품 최저가를 같은 날(2026-12-15) 대조했습니다. 해외구매·리퍼·병행 상품은 기준에서 제외하고, 쿠팡 가격이 다나와 최저가보다 비싼 상품은 이 페이지에 넣지 않았습니다. 다나와 최저가와 같거나 낮은 상품만 남겼습니다.</p>
+    <p><b>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b></p>
+    <p>가격은 실시간으로 바뀝니다. 결제 전 쿠팡 상품 페이지에서 최종 가격과 옵션을 확인하세요. 재고는 보유하지 않으며, 배송·교환·반품은 모두 쿠팡이 처리합니다.</p>
+  </section>
+</main>
+<footer><div class="wrap">
+  <p>GearPick · <a href="../">전체 카테고리로 돌아가기</a> · 무료 샘플과 디지털 키트는 <a href="../digital/">디지털 키트</a></p>
+  <p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+</div></footer>
+<script>
+const q=document.getElementById('q'), chips=[...document.querySelectorAll('[data-filter]')], cards=[...document.querySelectorAll('.card')], sort=document.getElementById('sort');
+let sub='all';
+function apply(){
+  const t=(q.value||'').trim().toLowerCase();
+  cards.forEach(c=>{
+    const okSub = sub==='all' || c.dataset.sub===sub;
+    const okText = !t || c.dataset.name.includes(t);
+    c.classList.toggle('hide', !(okSub&&okText));
+  });
+}
+chips.forEach(b=>b.addEventListener('click',()=>{sub=b.dataset.filter;chips.forEach(o=>o.setAttribute('aria-pressed',String(o===b)));apply();}));
+q.addEventListener('input',apply);
+sort.addEventListener('change',()=>{
+  const g=document.querySelector('.grid');
+  const arr=[...cards].sort((a,b)=>{
+    if(sort.value==='asc') return +a.dataset.price - +b.dataset.price;
+    if(sort.value==='desc') return +b.dataset.price - +a.dataset.price;
+    return +a.dataset.rank - +b.dataset.rank;
+  });
+  arr.forEach(c=>g.appendChild(c));
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,454 @@
+#!/usr/bin/env python3
+"""Build the five category sub-pages and the index "new arrivals" snippet.
+
+Sources:
+  data/from-index.json  — cards already on index.html (scraped by extract_cards.py)
+  data/new-items.json   — the 10 picks added on 2026-12-15
+Outputs:
+  {tech,home,beauty,outdoor,digital}/index.html
+  data/index-newarrivals.html
+  data/catalog.json
+"""
+import html
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = "https://janus1209-luke.github.io/gear-pick-store"
+CHECKED = "2026-12-15"
+
+CATS = {
+    "tech": {
+        "no": "01",
+        "name": "테크·장비",
+        "en": "Tech & gear",
+        "title": "실패가 조용한 테크 구매 — 스펙보다 확인 항목",
+        "lede": "충전기가 절반 속도로 충전되고, SSD가 20GB를 넘기면 느려지고, 헤드폰이 두 시간을 못 버티는 식의 실패는 고장이 아니라 실망입니다. 이 페이지의 모든 상품은 쿠팡 판매가가 다나와 국내 정품 최저가 이하인 것만 실었습니다.",
+        "rate": "쿠팡 파트너스 요율 구간 1% · 유입·신뢰 담당",
+    },
+    "home": {
+        "no": "02",
+        "name": "홈·리빙",
+        "en": "Home & living",
+        "title": "몇 년 쓰는 가전은 소모품부터 확인합니다",
+        "lede": "구매가는 작은 숫자입니다. 필터·세제·걸레·수리비가 5년 뒤의 실제 비용을 정합니다. 청소기, 주방가전, 겨울 가전을 한자리에 모았고, 전부 쿠팡 판매가가 다나와 국내 정품 최저가 이하인 상품만 남겼습니다.",
+        "rate": "쿠팡 파트너스 요율 구간 최대 3%(주방·생활)",
+    },
+    "beauty": {
+        "no": "03",
+        "name": "뷰티·건강",
+        "en": "Beauty & health",
+        "title": "매일 쓰는 것만 — 입안, 피부, 몸의 숫자",
+        "lede": "뷰티·헬스는 '한 번 사서 매일 쓰는' 물건만 값을 합니다. 전동칫솔, 체성분계, 헤어·스킨 디바이스를 같은 기준(쿠팡가 ≤ 다나와 국내 정품 최저가)으로 걸렀습니다.",
+        "rate": "쿠팡 파트너스 요율 구간 최대 3%(뷰티)",
+    },
+    "outdoor": {
+        "no": "04",
+        "name": "아웃도어·스포츠",
+        "en": "Outdoor & sports",
+        "title": "캠핑·MTB·골프 — 장비는 한 번에 제대로",
+        "lede": "주말에 실제로 쓰는 장비만 담았습니다. 파워스테이션, 텐트, 체어, 자전거 컴퓨터, 골프 거리측정기 — 겨울에 사두면 가장 싼 시즌 상품이 많습니다.",
+        "rate": "쿠팡 파트너스 요율 구간 최대 3%(스포츠·레저)",
+    },
+    "digital": {
+        "no": "05",
+        "name": "디지털 키트",
+        "en": "Digital kits",
+        "title": "재고 0, 반품 0 — 바로 받는 실무 파일",
+        "lede": "사업계획·매출 FCST, AI 업무 자동화 프롬프트 60개, 아웃도어 시즌 플래너. 결제하면 즉시 다운로드되고, 무료 샘플로 먼저 확인할 수 있습니다.",
+        "rate": "자체 제작 상품 · 마진 100%",
+    },
+}
+
+KITS = [
+    {"name": "사업계획·매출 FCST 실무 키트", "en": "Business Plan & Revenue Forecast Kit",
+     "price": "$29", "krw": "약 39,000원", "url": "https://janusphere2.gumroad.com/l/finance-fcst-kit",
+     "desc": "드라이버 기반 12개월 매출 전망 3시나리오 + 1페이지 사업계획 + 노션 KPI 구조 가이드. Excel 워크북과 설명 PDF.",
+     "badge": "재경 실무", "file": "XLSX · PDF"},
+    {"name": "AI 업무 자동화 프롬프트 키트", "en": "AI Work Automation Prompt Kit",
+     "price": "$19", "krw": "약 26,000원", "url": "https://janusphere2.gumroad.com/l/ai-prompt-kit",
+     "desc": "메일·보고·엑셀·회의용 60개 프롬프트. 프롬프트 수집가가 아니라 AI를 업무에 쓰는 사람을 위해 썼습니다.",
+     "badge": "업무 자동화", "file": "PDF · Markdown"},
+    {"name": "아웃도어 시즌 플래너", "en": "Outdoor Season Planner — Camp · MTB · Golf",
+     "price": "$15", "krw": "약 20,500원", "url": "https://janusphere2.gumroad.com/l/outdoor-planner",
+     "desc": "주말에 실제로 하는 세 가지를 한 곳에: 캠핑 준비, 자전거 정비, 라운드 기록.",
+     "badge": "주말 계획", "file": "XLSX · PDF"},
+    {"name": "세 키트 묶음", "en": "All three kits",
+     "price": "$49", "krw": "약 65,500원 · 18,700원 절약", "url": "https://janusphere2.gumroad.com/l/all-in-one-bundle",
+     "desc": "세 상품을 한 번에. 결제하면 세 파일이 모두 라이브러리에 들어옵니다.",
+     "badge": "묶음 할인", "file": "3종 전체"},
+]
+
+DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+
+
+SUBS = {
+    "tech-usbc-charger-140w": "충전",
+    "tech-anc-headphones": "오디오",
+    "tech-portable-ssd-2tb": "저장장치",
+    "home-air-purifier": "공기",
+    "home-airfryer": "주방",
+    "home-espresso-machine": "주방",
+    "home-humidifier": "계절가전",
+    "beauty-airwrap": "헤어",
+    "beauty-medicube": "스킨",
+    "power-ecoflow-delta3plus-kr": "파워",
+    "camp-shelter-carcamp-34p": "캠핑",
+    "camp-chair-helinox": "캠핑",
+    "mtb-computer-gps": "MTB",
+    "golf-rangefinder-mid": "골프",
+}
+
+
+def legacy_market_lows():
+    """marketLow recorded in storefront/coupang-links.json for the 14 links already live."""
+    p = ROOT.parent.parent / "storefront/coupang-links.json"
+    if not p.exists():
+        return {}
+    slots = json.loads(p.read_text(encoding="utf-8"))["slots"]
+    return {s["slot"]: s.get("marketLow") for s in slots if s.get("marketLow")}
+
+
+def load_catalog():
+    old = [c for c in json.loads((ROOT / "data/from-index.json").read_text(encoding="utf-8"))
+           if c.get("coupang_link") and c.get("coupang_price")]
+    new = json.loads((ROOT / "data/new-items.json").read_text(encoding="utf-8"))
+    lows = legacy_market_lows()
+    items = []
+    for c in old:
+        items.append({
+            "id": c["slot"],
+            "category": c["category"],
+            "sub": SUBS.get(c["slot"], ""),
+            "badge": c["badge_ko"],
+            "title": c["title"],
+            "model": "",
+            "coupangPrice": c["coupang_price"],
+            "marketLow": lows.get(c["slot"]),
+            "originPrice": None,
+            "link": c["coupang_link"],
+            "priceSrc": c["price_src"],
+            "priceSrcLabel": c["price_src_ko"].replace("가격 출처 — ", ""),
+            "verdict": c["verdict_ko"],
+            "good": c["good_ko"],
+            "bad": c["bad_ko"],
+            "skip": c["skip_ko"],
+            "specs": [],
+            "whyNow": "",
+            "checked": CHECKED,
+            "legacy": True,
+        })
+    for c in new:
+        items.append({
+            "id": c["slot"], "category": c["category"], "sub": c["sub"], "badge": c["badge"],
+            "title": c["title"], "model": c["model"], "coupangPrice": c["coupang_price"],
+            "marketLow": c["market_low"], "originPrice": c["origin_price"], "link": c["link"],
+            "productId": c["product_id"], "priceSrc": c["price_src"], "priceSrcLabel": c["price_src_label"],
+            "verdict": c["verdict"], "good": c["good"], "bad": [], "skip": c["skip"],
+            "specs": c["specs"], "whyNow": c["why_now"], "checked": c["checked"], "legacy": False,
+        })
+    return items
+
+
+CSS = """
+:root{--bg:#f7f6f1;--surface:#fff;--surface2:#efeee6;--ink:#111614;--soft:#59605b;--line:#dedbd0;--accent:#14603f;--accent-soft:#e2f1e9;--gold:#9a5b05;--gold-soft:#fdf0d0;--radius:16px;--max:1120px}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0f0d;--surface:#141a17;--surface2:#1c2420;--ink:#eef2ef;--soft:#9aa69f;--line:#2a342f;--accent:#45d39a;--accent-soft:#0f2a20;--gold:#f0b64a;--gold-soft:#2c2109}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+img{max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;gap:18px;height:60px}
+.brand{font-weight:800;letter-spacing:-.02em;text-decoration:none;color:var(--ink);font-size:17px}
+.brand b{color:var(--accent)}
+.bar nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.bar nav a{font-size:13px;padding:6px 10px;border-radius:999px;text-decoration:none;color:var(--soft)}
+.bar nav a[aria-current]{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.head{padding:42px 0 18px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 10px}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.2;letter-spacing:-.03em;margin:0 0 14px}
+.lede{color:var(--soft);max-width:70ch;margin:0 0 18px}
+.facts{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:0 0 22px}
+.facts li{font-size:12.5px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--soft)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.controls input,.controls select{font:inherit;font-size:14px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.controls input{flex:1 1 200px;min-width:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{font:inherit;font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+@media (prefers-color-scheme:dark){.chips button[aria-pressed="true"]{color:#06130d}}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));padding:22px 0 8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:12px}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.badge{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--gold);background:var(--gold-soft);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.card h2{font-size:19px;line-height:1.3;margin:0;letter-spacing:-.02em}
+.model{font-size:12.5px;color:var(--soft);margin:-6px 0 0}
+.verdict{margin:0;font-size:14.5px}
+.specs{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.specs li{font-size:12px;font-family:ui-monospace,Menlo,monospace;background:var(--surface2);border-radius:6px;padding:3px 7px;color:var(--soft)}
+.good{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:13.5px}
+.good li{position:relative;padding-left:18px}
+.good li::before{content:"→";position:absolute;left:0;color:var(--accent);font-weight:700}
+.bad{list-style:none;padding:0;margin:0;display:grid;gap:5px;font-size:13px;color:var(--soft)}
+.bad li{position:relative;padding-left:16px}
+.bad li::before{content:"·";position:absolute;left:2px}
+.skip{font-size:13px;background:var(--surface2);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:9px 12px;color:var(--soft)}
+.skip b{color:var(--ink)}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:4px;border-top:1px dashed var(--line)}
+.price .now{font-size:24px;font-weight:800;letter-spacing:-.03em}
+.price .low{font-size:12.5px;color:var(--soft)}
+.price .gap{font-size:12px;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:999px}
+.price .gap.parity{color:var(--gold);background:var(--gold-soft)}
+.src{font-size:11.5px;color:var(--soft)}
+.src a{color:var(--soft)}
+.cta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;background:var(--accent);color:#fff;font-weight:800;font-size:14px;padding:11px 16px;border-radius:10px}
+@media (prefers-color-scheme:dark){.btn{color:#06130d}}
+.btn:hover{filter:brightness(1.07)}
+.cta small{font-size:11.5px;color:var(--soft)}
+.note{margin:34px 0 0;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);font-size:13.5px;color:var(--soft)}
+.note b{color:var(--ink)}
+.note ol{margin:8px 0 0;padding-left:20px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 40px;font-size:13px;color:var(--soft)}
+footer a{color:var(--soft)}
+.hide{display:none!important}
+"""
+
+JS = """
+const q=document.getElementById('q'), chips=[...document.querySelectorAll('[data-filter]')], cards=[...document.querySelectorAll('.card')], sort=document.getElementById('sort');
+let sub='all';
+function apply(){
+  const t=(q.value||'').trim().toLowerCase();
+  cards.forEach(c=>{
+    const okSub = sub==='all' || c.dataset.sub===sub;
+    const okText = !t || c.dataset.name.includes(t);
+    c.classList.toggle('hide', !(okSub&&okText));
+  });
+}
+chips.forEach(b=>b.addEventListener('click',()=>{sub=b.dataset.filter;chips.forEach(o=>o.setAttribute('aria-pressed',String(o===b)));apply();}));
+q.addEventListener('input',apply);
+sort.addEventListener('change',()=>{
+  const g=document.querySelector('.grid');
+  const arr=[...cards].sort((a,b)=>{
+    if(sort.value==='asc') return +a.dataset.price - +b.dataset.price;
+    if(sort.value==='desc') return +b.dataset.price - +a.dataset.price;
+    return +a.dataset.rank - +b.dataset.rank;
+  });
+  arr.forEach(c=>g.appendChild(c));
+});
+"""
+
+
+def money(v):
+    return f"{v:,}원"
+
+
+def gap_html(item):
+    low = item["marketLow"]
+    if not low:
+        return ""
+    diff = item["coupangPrice"] - low
+    if diff <= 0:
+        pct = round(-diff / low * 100)
+        if diff == 0:
+            return '<span class="gap parity">다나와 최저가와 동일</span>'
+        return f'<span class="gap">다나와 최저가 대비 {pct}% 낮음</span>'
+    return f'<span class="gap parity">다나와 최저가보다 {diff:,}원 높음</span>'
+
+
+def card_html(item, rank):
+    title = html.escape(item["title"])
+    model = f'<p class="model">{html.escape(item["model"])}</p>' if item.get("model") else ""
+    specs = ""
+    if item.get("specs"):
+        specs = '<ul class="specs">' + "".join(f"<li>{html.escape(s)}</li>" for s in item["specs"]) + "</ul>"
+    good = '<ul class="good">' + "".join(f"<li>{html.escape(g)}</li>" for g in item["good"]) + "</ul>" if item["good"] else ""
+    bad = '<ul class="bad">' + "".join(f"<li>{html.escape(b)}</li>" for b in item["bad"]) + "</ul>" if item.get("bad") else ""
+    skip = f'<div class="skip"><b>이럴 땐 패스</b> {html.escape(item["skip"])}</div>' if item.get("skip") else ""
+    why = f'<p class="verdict"><b>왜 지금:</b> {html.escape(item["whyNow"])}</p>' if item.get("whyNow") else ""
+    low = ""
+    if item.get("marketLow"):
+        low = f'<span class="low">다나와 국내 정품 최저 {money(item["marketLow"])}</span>'
+    src = ""
+    if item.get("priceSrc"):
+        src = (f'<p class="src">가격 출처 — <a href="{html.escape(item["priceSrc"])}" rel="nofollow noopener" '
+               f'target="_blank">{html.escape(item.get("priceSrcLabel") or "다나와")}</a> · 확인 {item["checked"]}</p>')
+    name = (item["title"] + " " + item.get("model", "")).lower()
+    return f"""      <article class="card" data-sub="{html.escape(item.get('sub') or '')}" data-price="{item['coupangPrice']}" data-rank="{rank}" data-name="{html.escape(name)}">
+        <div class="card-top"><span class="badge">{html.escape(item['badge'])}</span></div>
+        <h2>{title}</h2>
+        {model}
+        <p class="verdict">{html.escape(item['verdict'])}</p>
+        {specs}
+        {good}
+        {bad}
+        {skip}
+        {why}
+        <div class="price"><span class="now">{money(item['coupangPrice'])}</span>{low}{gap_html(item)}</div>
+        {src}
+        <div class="cta">
+          <a class="btn" href="{item['link']}" data-affiliate-slot="{item['id']}" data-coupang-price="{item['coupangPrice']}" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 {money(item['coupangPrice'])}에 보기</a>
+          <small>제휴 링크 · 구매자 가격은 같습니다</small>
+        </div>
+      </article>"""
+
+
+def page(cat_key, items):
+    cat = CATS[cat_key]
+    nav = "".join(
+        f'<a href="../{k}/" {"aria-current=page" if k == cat_key else ""}>{v["name"]}</a>'
+        for k, v in CATS.items())
+    subs = sorted({i.get("sub") or "" for i in items})
+    chips = '<button type="button" data-filter="all" aria-pressed="true">전체</button>' + "".join(
+        f'<button type="button" data-filter="{html.escape(s)}" aria-pressed="false">{html.escape(s)}</button>'
+        for s in subs if s)
+    body = "\n".join(card_html(i, n) for n, i in enumerate(items))
+    title = f'{cat["name"]} 최저가 큐레이션 — GearPick'
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(cat['title'])} — {len(items)}종. 쿠팡 판매가가 다나와 국내 정품 최저가 이하인 상품만 실었습니다. 가격 확인 2026-12-15.">
+<link rel="canonical" href="{SITE}/{cat_key}/">
+<style>{CSS}</style>
+</head>
+<body>
+<header class="bar"><div class="wrap bar-in">
+  <a class="brand" href="../">Gear<b>Pick</b></a>
+  <nav aria-label="카테고리">{nav}</nav>
+</div></header>
+<main class="wrap">
+  <section class="head">
+    <p class="kicker">카테고리 {cat['no']} · {html.escape(cat['en'])}</p>
+    <h1>{html.escape(cat['title'])}</h1>
+    <p class="lede">{html.escape(cat['lede'])}</p>
+    <ul class="facts">
+      <li>실물 {len(items)}종</li>
+      <li>가격 확인 {CHECKED}</li>
+      <li>쿠팡가 ≤ 다나와 국내 정품 최저가</li>
+      <li>{html.escape(cat['rate'])}</li>
+    </ul>
+    <div class="controls">
+      <input id="q" type="search" placeholder="상품명·브랜드 검색" aria-label="상품 검색">
+      <div class="chips" role="group" aria-label="세부 필터">{chips}</div>
+      <select id="sort" aria-label="정렬">
+        <option value="rank">추천순</option>
+        <option value="asc">낮은 가격순</option>
+        <option value="desc">높은 가격순</option>
+      </select>
+    </div>
+  </section>
+  <section class="grid">
+{body}
+  </section>
+  <section class="note">
+    <p><b>가격 비교 기준</b> — 쿠팡 파트너스 콘솔이 반환한 판매가와 다나와 국내 정품 최저가를 같은 날({CHECKED}) 대조했습니다. 해외구매·리퍼·병행 상품은 기준에서 제외하고, 쿠팡 가격이 다나와 최저가보다 비싼 상품은 이 페이지에 넣지 않았습니다. 다나와 최저가와 같거나 낮은 상품만 남겼습니다.</p>
+    <p><b>{DISCLOSURE}</b></p>
+    <p>가격은 실시간으로 바뀝니다. 결제 전 쿠팡 상품 페이지에서 최종 가격과 옵션을 확인하세요. 재고는 보유하지 않으며, 배송·교환·반품은 모두 쿠팡이 처리합니다.</p>
+  </section>
+</main>
+<footer><div class="wrap">
+  <p>GearPick · <a href="../">전체 카테고리로 돌아가기</a> · 무료 샘플과 디지털 키트는 <a href="../digital/">디지털 키트</a></p>
+  <p>{DISCLOSURE}</p>
+</div></footer>
+<script>{JS}</script>
+</body>
+</html>
+"""
+
+
+def digital_page():
+    cat = CATS["digital"]
+    nav = "".join(f'<a href="../{k}/" {"aria-current=page" if k == "digital" else ""}>{v["name"]}</a>'
+                  for k, v in CATS.items())
+    cards = []
+    for k in KITS:
+        cards.append(f"""      <article class="card" data-sub="키트" data-price="0" data-rank="0" data-name="{html.escape((k['name'] + k['en']).lower())}">
+        <div class="card-top"><span class="badge">{html.escape(k['badge'])}</span></div>
+        <h2>{html.escape(k['name'])}</h2>
+        <p class="model">{html.escape(k['en'])} · {html.escape(k['file'])}</p>
+        <p class="verdict">{html.escape(k['desc'])}</p>
+        <div class="price"><span class="now">{html.escape(k['price'])}</span><span class="low">{html.escape(k['krw'])}</span><span class="gap">즉시 다운로드</span></div>
+        <div class="cta">
+          <a class="btn" href="{k['url']}" rel="noopener" target="_blank">Gumroad에서 구매</a>
+          <small>결제 전 환불 정책 확인 · 무료 샘플 제공</small>
+        </div>
+      </article>""")
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>디지털 키트 — GearPick</title>
+<meta name="description" content="사업계획·매출 FCST, AI 업무 프롬프트 60개, 아웃도어 시즌 플래너. 결제 즉시 다운로드. 무료 샘플 제공.">
+<link rel="canonical" href="{SITE}/digital/">
+<style>{CSS}</style>
+</head>
+<body>
+<header class="bar"><div class="wrap bar-in">
+  <a class="brand" href="../">Gear<b>Pick</b></a>
+  <nav aria-label="카테고리">{nav}</nav>
+</div></header>
+<main class="wrap">
+  <section class="head">
+    <p class="kicker">카테고리 {cat['no']} · {html.escape(cat['en'])}</p>
+    <h1>{html.escape(cat['title'])}</h1>
+    <p class="lede">{html.escape(cat['lede'])}</p>
+    <ul class="facts"><li>4개 상품</li><li>즉시 다운로드</li><li>무료 샘플</li><li>{html.escape(cat['rate'])}</li></ul>
+    <div class="controls">
+      <input id="q" type="search" placeholder="키트 검색" aria-label="상품 검색">
+      <div class="chips" role="group" aria-label="세부 필터"><button type="button" data-filter="all" aria-pressed="true">전체</button><button type="button" data-filter="키트" aria-pressed="false">키트</button></div>
+      <select id="sort" aria-label="정렬"><option value="rank">추천순</option><option value="asc">낮은 가격순</option><option value="desc">높은 가격순</option></select>
+    </div>
+  </section>
+  <section class="grid">
+{chr(10).join(cards)}
+  </section>
+  <section class="note">
+    <p><b>환불 정책</b> — 디지털 상품 특성상 단순 변심 환불은 제공하지 않습니다(결제 전 고지). 파일 하자·오류가 있으면 재전송 또는 환불합니다.</p>
+    <p>구매 전 <a href="../samples/AI_Prompt_Kit_Sample.pdf">AI 키트 무료 샘플</a> · <a href="../samples/Outdoor_Planner_Sample.pdf">아웃도어 샘플</a> · <a href="../samples/Finance_FCST_Sample.pdf">FCST 샘플</a>을 먼저 확인하세요.</p>
+  </section>
+</main>
+<footer><div class="wrap"><p>GearPick · <a href="../">전체 카테고리로</a></p><p>{DISCLOSURE}</p></div></footer>
+<script>{JS}</script>
+</body>
+</html>
+"""
+
+
+def main():
+    items = load_catalog()
+    (ROOT / "data/catalog.json").write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
+    for key in CATS:
+        if key == "digital":
+            out = digital_page()
+        else:
+            out = page(key, [i for i in items if i["category"] == key])
+        d = ROOT / key
+        d.mkdir(exist_ok=True)
+        (d / "index.html").write_text(out, encoding="utf-8")
+        n = len([i for i in items if i["category"] == key])
+        print(f"{key}/index.html — {n} items, {len(out):,} bytes")
+    # new-arrivals snippet for the index page
+    new = [i for i in items if not i.get("legacy")]
+    rows = []
+    for n, i in enumerate(new, 1):
+        low = f'다나와 {money(i["marketLow"])}' if i.get("marketLow") else ""
+        rows.append(f"""        <li>
+          <a class="na-main" href="{i['category']}/">
+            <span class="na-no">{n:02d}</span>
+            <span><b>{html.escape(i['title'])}</b><small>{html.escape(i.get('model') or '')} · {html.escape(i['badge'])}</small></span>
+          </a>
+          <span class="na-price"><b>{money(i['coupangPrice'])}</b><small>{low}</small></span>
+          <a class="na-buy" href="{i['link']}" data-affiliate-slot="{i['id']}" data-coupang-price="{i['coupangPrice']}" rel="sponsored nofollow noopener" target="_blank">쿠팡</a>
+        </li>""")
+    snippet = "\n".join(rows)
+    (ROOT / "data/index-newarrivals.html").write_text(snippet, encoding="utf-8")
+    print(f"data/index-newarrivals.html — {len(new)} rows")
+
+
+if __name__ == "__main__":
+    main()

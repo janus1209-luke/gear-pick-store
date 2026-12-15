@@ -1,0 +1,595 @@
+[
+ {
+  "section": "tech",
+  "category": "tech",
+  "title": "Anker Prime Charger 140W · 4 ports",
+  "badge_ko": "Entry pick",
+  "price_note_ko": "다나와 140W급 93,900원 · 12-15 확인 단일 포트 140W PD 3.1, 4포트 동시 — 65,800원. 같은 급 다나와 최저(93,900원)보다 28,100원 쌉니다. 단일 포트 140W — 표기가 아니라 노트북이 요구하는 최대 출력까지 협상합니다 4포트 동시 사용 — 카메라와 폰이 순서를 기다리지 않습니다 같은 앤커 140W급 다나와 최저 93,900원 → 쿠팡 65,800원. 테크 픽 중 차이가 가장 큽니다 해외 셀러(헬로차이나) 상품으로 리뷰가 아직 없고 배송이 하루이틀 더 걸립니다. 18,000원 웰컴백 쿠폰이 붙으면 47,800원까지 내려갑니다 이런 분은 패스",
+  "verdict_ko": "단일 포트 140W PD 3.1, 4포트 동시 — 65,800원. 같은 급 다나와 최저(93,900원)보다 28,100원 쌉니다.",
+  "verdict_en": "140W PD 3.1 on one port, four ports at once — ₩65,800, ₩28,100 under the Danawa low for the same class.",
+  "good_ko": [
+   "단일 포트 140W — 표기가 아니라 노트북이 요구하는 최대 출력까지 협상합니다",
+   "4포트 동시 사용 — 카메라와 폰이 순서를 기다리지 않습니다",
+   "같은 앤커 140W급 다나와 최저 93,900원 → 쿠팡 65,800원. 테크 픽 중 차이가 가장 큽니다"
+  ],
+  "good_en": [
+   "140W on a single port: it negotiates the laptop's full draw, not just the label",
+   "Four ports at once, so the camera and the phone stop taking turns",
+   "₩65,800 against ₩93,900 for the same Anker 140W class — the widest gap among the tech picks"
+  ],
+  "bad_ko": [
+   "해외 셀러(헬로차이나) 상품으로 리뷰가 아직 없고 배송이 하루이틀 더 걸립니다. 18,000원 웰컴백 쿠폰이 붙으면 47,800원까지 내려갑니다"
+  ],
+  "skip_ko": "이런 분은 패스 이미 100W 충전기가 있다면. 여기서 얻는 건 와트가 아니라 포트입니다.",
+  "price_src": "https://prod.danawa.com/info/?cate=12354872&pcode=104223950",
+  "price_src_ko": "가격 출처 — 다나와 · 앤커 150W A1903(최대 140W 출력) 93,900원",
+  "coupang_link": "https://link.coupang.com/a/juNjScbsn6",
+  "slot": "tech-usbc-charger-140w",
+  "coupang_price": 65800
+ },
+ {
+  "section": "tech",
+  "category": "tech",
+  "title": "SONY WH-1000XM6 · 샌드 핑크",
+  "badge_ko": "Audio pick",
+  "price_note_ko": "동일 색상 다나와 최저 · 12-15 확인 출퇴근과 비행기 소음만 없애는 것만으로 하루가 달라집니다. 6세대 QN3 칩, 쿠팡 448,000원 — 같은 색상 다나와 최저 499,000원보다 10% 쌈니다. 이 색상 다나와 최저 499,000원 → 쿠팡 448,000원. 블랙은 448,910원(다나와 467,430원)입니다 다나와 평점 4.9(리뷰 45건) — 평가가 갈리지 않은 모델 국내 정품, A/S 창구도 국내 안경 쓴 사람에게 2시간 착용감은 여전히 변수입니다 이런 분은 패스",
+  "verdict_ko": "출퇴근과 비행기 소음만 없애는 것만으로 하루가 달라집니다. 6세대 QN3 칩, 쿠팡 448,000원 — 같은 색상 다나와 최저 499,000원보다 10% 쌈니다.",
+  "verdict_en": "Silence the commute and the flight. Sixth-generation QN3 chip — ₩448,000 on Coupang, 10% under this colour's Danawa low of ₩499,000.",
+  "good_ko": [
+   "이 색상 다나와 최저 499,000원 → 쿠팡 448,000원. 블랙은 448,910원(다나와 467,430원)입니다",
+   "다나와 평점 4.9(리뷰 45건) — 평가가 갈리지 않은 모델",
+   "국내 정품, A/S 창구도 국내"
+  ],
+  "good_en": [
+   "₩499,000 for this colour at the Danawa low → ₩448,000 on Coupang; black is ₩448,910 against a ₩467,430 low",
+   "4.9 on Danawa across 45 reviews — the rating has not split",
+   "Korean official stock with a Korean service desk"
+  ],
+  "bad_ko": [
+   "안경 쓴 사람에게 2시간 착용감은 여전히 변수입니다"
+  ],
+  "skip_ko": "이런 분은 패스 이어폰으로 충분하거나 예산이 30만원이라면. 헤드폰은 매일 쓰는 사람에게만 값을 합니다.",
+  "price_src": "https://prod.danawa.com/info/?pcode=92622830",
+  "price_src_ko": "가격 출처 — 다나와 · 148개 판매처",
+  "coupang_link": "https://link.coupang.com/a/juM6CbYqMm",
+  "slot": "tech-anc-headphones",
+  "coupang_price": 448000
+ },
+ {
+  "section": "tech",
+  "category": "tech",
+  "title": "SAMSUNG Portable SSD T7 2TB",
+  "badge_ko": "Storage pick",
+  "price_note_ko": "T7 2TB 다나와 최저 · 12-15 확인 4K 원본이 쌓이는 사람에게 — 1,050MB/s, 3년 보증, 그리고 448,000원. 시장 최저 535,000원보다 16% 쌈니다. 2TB가 1TB·4TB보다 리뷰·판매처 모두 많습니다 — 실제 주력 용량 다나와 리뷰 999+건, 3년 보증 — 클라이언트에게 건네기 가장 안전한 2TB USB 3.2 Gen 2 1,050MB/s, 시장 최저 53.5만원 → 쿠팡 44.8만원 T9보다 속도가 절반(1,050 vs 2,000MB/s) — 8K나 대형 프로젝트 파일이면 T9으로 올라가세요 이런 분은 패스",
+  "verdict_ko": "4K 원본이 쌓이는 사람에게 — 1,050MB/s, 3년 보증, 그리고 448,000원. 시장 최저 535,000원보다 16% 쌈니다.",
+  "verdict_en": "For people whose 4K originals pile up — 1,050MB/s, a three-year warranty, and ₩448,000, 16% under the ₩535,000 market low.",
+  "good_ko": [
+   "2TB가 1TB·4TB보다 리뷰·판매처 모두 많습니다 — 실제 주력 용량",
+   "다나와 리뷰 999+건, 3년 보증 — 클라이언트에게 건네기 가장 안전한 2TB",
+   "USB 3.2 Gen 2 1,050MB/s, 시장 최저 53.5만원 → 쿠팡 44.8만원"
+  ],
+  "good_en": [
+   "2TB outsells 1TB and 4TB on reviews and sellers — the volume people actually buy",
+   "T7 is the model with 999+ Danawa reviews and a three-year warranty — the safest 2TB to hand to a client",
+   "USB 3.2 Gen 2 at 1,050MB/s, ₩448,000 against a ₩535,000 market low"
+  ],
+  "bad_ko": [
+   "T9보다 속도가 절반(1,050 vs 2,000MB/s) — 8K나 대형 프로젝트 파일이면 T9으로 올라가세요"
+  ],
+  "skip_ko": "이런 분은 패스 1TB면 충분하거나, 클라우드만 쓴다면.",
+  "price_src": "https://prod.danawa.com/info/?pcode=11367399",
+  "price_src_ko": "가격 출처 — 다나와 · 286개 판매처",
+  "coupang_link": "https://link.coupang.com/a/juNlknUsIC",
+  "slot": "tech-portable-ssd-2tb",
+  "coupang_price": 448000
+ },
+ {
+  "section": "home",
+  "category": "home",
+  "title": "Roborock Qrevo L Pro",
+  "badge_ko": "Cleaning pick",
+  "price_note_ko": "카드할인 464,060원 · 12-14 확인 50만원대에 걸레 온수세척·온풍건조 — 먼지통은 65일간 비울 필요 없습니다. 리뷰 1,429건(4.8) — 최신형이 아니라 Qrevo 라인에서 가장 많이 팔린 모델 같은 라인의 상위 모델은 96만~134만원 — 이 모델이 온수세척의 최저 진입점입니다 옥션·삼성카드로 464,060원 — 결제 수단만 바꿔도 3.5만원 물걸레 리프팅이 10mm — 카펫이 많으면 문턱부터 확인하세요 이런 분은 패스",
+  "verdict_ko": "50만원대에 걸레 온수세척·온풍건조 — 먼지통은 65일간 비울 필요 없습니다.",
+  "verdict_en": "Hot-water mop washing and warm-air drying in the ₩500k bracket — and the dust bin runs 65 days before you touch it.",
+  "good_ko": [
+   "리뷰 1,429건(4.8) — 최신형이 아니라 Qrevo 라인에서 가장 많이 팔린 모델",
+   "같은 라인의 상위 모델은 96만~134만원 — 이 모델이 온수세척의 최저 진입점입니다",
+   "옥션·삼성카드로 464,060원 — 결제 수단만 바꿔도 3.5만원"
+  ],
+  "good_en": [
+   "1,429 reviews at 4.8 — the best-selling model in the Qrevo line, not the newest",
+   "The same line charges ₩960k–1.34M for siblings; here the hot-water wash is the entry ticket",
+   "₩464,060 on Auction with a Samsung card — ₩35k for changing how you pay"
+  ],
+  "bad_ko": [
+   "물걸레 리프팅이 10mm — 카펫이 많으면 문턱부터 확인하세요"
+  ],
+  "skip_ko": "이런 분은 패스 집 전체가 카펫이거나, 로봇이 넘어야 할 문턱이 10mm를 넘는다면.",
+  "price_src": "https://prod.danawa.com/info/?cate=10348806&pcode=124034050",
+  "price_src_ko": "가격 출처 — 다나와 · 66개 판매처",
+  "coupang_link": null,
+  "slot": null,
+  "coupang_price": null
+ },
+ {
+  "section": "home",
+  "category": "home",
+  "title": "위닉스 타워 프라임 APRM833-JWK · 85.8㎡",
+  "badge_ko": "Air pick",
+  "price_note_ko": "다나와 최저 · 12-15 확인 26평 85.8㎡ 1등급 360도 청정 — 정가 51.9만원 → 쿠팡 25.9만원, 시장 최저 267,450원보다 3.2% 쌉니다. 26평(85.8㎡) 1등급 한 대 — 이 가격대 15~19평 모델보다 한 급 위 용량입니다 360도 필터 1개 교체형, 다나와 리뷰 723건(4.7) — 오래 팔려 검증된 모델 다나와 최저 267,450원 → 쿠팡 259,000원 (정가 51.9만원의 반값) 위닉스 자체 앱만 지원 — LG ThinQ·UP가전 같은 확장은 없습니다 이런 분은 패스",
+  "verdict_ko": "26평 85.8㎡ 1등급 360도 청정 — 정가 51.9만원 → 쿠팡 25.9만원, 시장 최저 267,450원보다 3.2% 쌉니다.",
+  "verdict_en": "26 pyeong, 1st-grade efficiency, 360° cleaning: ₩259,000 on Coupang, 3% under the ₩267,450 market low.",
+  "good_ko": [
+   "26평(85.8㎡) 1등급 한 대 — 이 가격대 15~19평 모델보다 한 급 위 용량입니다",
+   "360도 필터 1개 교체형, 다나와 리뷰 723건(4.7) — 오래 팔려 검증된 모델",
+   "다나와 최저 267,450원 → 쿠팡 259,000원 (정가 51.9만원의 반값)"
+  ],
+  "good_en": [
+   "26 pyeong (85.8㎡) on one body, 1st-grade efficiency — a size up from the 15–19 pyeong units at this price",
+   "One 360° filter to replace, and 723 Danawa reviews at 4.7 — the model has been sold long enough to be tested",
+   "₩267,450 at the Danawa low against ₩259,000 on Coupang — the 50% markdown is what makes this the price pick"
+  ],
+  "bad_ko": [
+   "위닉스 자체 앱만 지원 — LG ThinQ·UP가전 같은 확장은 없습니다"
+  ],
+  "skip_ko": "이런 분은 패스 반려동물 털이 많거나 30평 이상 거실이라면. 이 카테고리 반품 1위가 '방 크기 불일치'입니다.",
+  "price_src": "https://prod.danawa.com/info/?cate=10352481&pcode=9925041",
+  "price_src_ko": "가격 출처 — 다나와 · 171개 판매처",
+  "coupang_link": "https://link.coupang.com/a/juNrlVUOA0",
+  "slot": "home-air-purifier",
+  "coupang_price": 259000
+ },
+ {
+  "section": "home",
+  "category": "home",
+  "title": "Philips 1000 Series NA130/00 · 6.2L",
+  "badge_ko": "December kitchen pick",
+  "price_note_ko": "다나와 최저 · 12-15 확인 4인 조리가 되는 6.2L — 쿠팡 76,500원, 시장 최저 89,000원보다 14% 쌉니다. 6.2L — 4인 가구가 한 번에 굽는 용량 (10만원 아래는 대개 4~5L) 다이얼·타이머만 — 앱도 메뉴도 없는 대신 고장날 것이 적습니다 시장 최저 89,000원 → 쿠팡 76,500원. 이번 달 6L급에서 가장 정직한 가격 디지털 표시창·앱이 없습니다 — 자동 메뉴를 원한다면 다른 모델입니다 이런 분은 패스",
+  "verdict_ko": "4인 조리가 되는 6.2L — 쿠팡 76,500원, 시장 최저 89,000원보다 14% 쌉니다.",
+  "verdict_en": "6.2L Rapid Air for a family of four: ₩76,500 on Coupang, 14% under the ₩89,000 market low.",
+  "good_ko": [
+   "6.2L — 4인 가구가 한 번에 굽는 용량 (10만원 아래는 대개 4~5L)",
+   "다이얼·타이머만 — 앱도 메뉴도 없는 대신 고장날 것이 적습니다",
+   "시장 최저 89,000원 → 쿠팡 76,500원. 이번 달 6L급에서 가장 정직한 가격"
+  ],
+  "good_en": [
+   "6.2L fits a family of four — most units under ₩100k stop at 4–5L",
+   "Dial and timer only — no app, no menu, fewer things to break",
+   "₩89,000 at the Danawa low against ₩76,500 on Coupang — the cheapest honest 6L-class pick this month"
+  ],
+  "bad_ko": [
+   "디지털 표시창·앱이 없습니다 — 자동 메뉴를 원한다면 다른 모델입니다"
+  ],
+  "skip_ko": "이런 분은 패스 1~2인 가구라면 (4.1L로 충분하고 예열도 빠릅니다).",
+  "price_src": "https://prod.danawa.com/info/?pcode=67852487",
+  "price_src_ko": "가격 출처 — 다나와 · 23개 판매처",
+  "coupang_link": "https://link.coupang.com/a/juNoagfEY0",
+  "slot": "home-airfryer",
+  "coupang_price": 76500
+ },
+ {
+  "section": "home",
+  "category": "home",
+  "title": "De'Longhi Icona ECO311.BK",
+  "badge_ko": "Morning pick",
+  "price_note_ko": "다나와 최저 · 12-15 확인 15bar 반자동 — 쿠팡 188,760원, 시장 최저 201,130원보다 12,370원 쌉니다. 그라인더 예산도 남습니다. 15bar·1.4L·2잔 동시추출·컵워머 — 데디카가 하는 일을 더 싸게 다나와 평점 4.6(리뷰 73건), 판매처 32곳 — 오래 팔려 검증된 모델 다나와 최저 201,130원 → 쿠팡 188,760원 (정가 30.99만원에서 39% 할인) 우유 스티밍은 수동, 빈티지 바디라 슬림한 데디카보다 부피가 큽니다 데디카 EC685는 쿠팡 229,730원으로 같은 색상 다나와 최저(232,380원) 근처지만 화이트 기준(211,850원)보다 8% 비싸 이 카드에서 빼냈습니다 이런 분은 패스",
+  "verdict_ko": "15bar 반자동 — 쿠팡 188,760원, 시장 최저 201,130원보다 12,370원 쌉니다. 그라인더 예산도 남습니다.",
+  "verdict_en": "A 15-bar semi-automatic for ₩188,760 — ₩12,370 under the ₩201,130 market low, and still money left for the grinder.",
+  "good_ko": [
+   "15bar·1.4L·2잔 동시추출·컵워머 — 데디카가 하는 일을 더 싸게",
+   "다나와 평점 4.6(리뷰 73건), 판매처 32곳 — 오래 팔려 검증된 모델",
+   "다나와 최저 201,130원 → 쿠팡 188,760원 (정가 30.99만원에서 39% 할인)"
+  ],
+  "good_en": [
+   "15 bar, 1.4L, two cups at once, cup warmer — the same job the Dedica does for less",
+   "4.6 on Danawa across 73 reviews, 32 sellers — an old model that never left the shelf",
+   "₩201,130 at the Danawa low against ₩188,760 on Coupang — 6% under, with the 39% markdown doing the work"
+  ],
+  "bad_ko": [
+   "우유 스티밍은 수동, 빈티지 바디라 슬림한 데디카보다 부피가 큽니다",
+   "데디카 EC685는 쿠팡 229,730원으로 같은 색상 다나와 최저(232,380원) 근처지만 화이트 기준(211,850원)보다 8% 비싸 이 카드에서 빼냈습니다"
+  ],
+  "skip_ko": "이런 분은 패스 전자동이나 자동 우유거품을 원한다면. 반자동은 사람이 펌프 노릇을 하는 기계입니다.",
+  "price_src": "https://prod.danawa.com/info/?pcode=6459320",
+  "price_src_ko": "가격 출처 — 다나와 · 32개 판매처",
+  "coupang_link": "https://link.coupang.com/a/juNApnjr6i",
+  "slot": "home-espresso-machine",
+  "coupang_price": 188760
+ },
+ {
+  "section": "home",
+  "category": "home",
+  "title": "Dyson Purifier Humidify+Cool PH2",
+  "badge_ko": "Winter pick",
+  "price_note_ko": "2026-12-15 확인 겨울 건조와 미세먼지를 한 대로 — 가습+청정+선풍, UV 자동세척. 판매처 172곳 (상위 PH04는 19곳) — 실수요가 플래그십이 아니라 이 모델에 있습니다 가습·청정·선풍 3역할을 한 몸체에 12월 가습 수요와 초미세먼지 시즌이 겹치는 유일한 상품 85만원대는 이 카테고리 최고가 — 1% 구간이라 수익보다 신뢰용 픽입니다 이런 분은 패스",
+  "verdict_ko": "겨울 건조와 미세먼지를 한 대로 — 가습+청정+선풍, UV 자동세척.",
+  "verdict_en": "Winter dryness and fine dust in one body — humidify, purify, circulate, with UV self-cleaning.",
+  "good_ko": [
+   "판매처 172곳 (상위 PH04는 19곳) — 실수요가 플래그십이 아니라 이 모델에 있습니다",
+   "가습·청정·선풍 3역할을 한 몸체에",
+   "12월 가습 수요와 초미세먼지 시즌이 겹치는 유일한 상품"
+  ],
+  "good_en": [
+   "172 sellers against 19 for the higher PH04 — real demand sits on this model, not the flagship",
+   "Three jobs in one body: humidifier, purifier, fan",
+   "The only pick here that lands in both the December humidity and the fine-dust season"
+  ],
+  "bad_ko": [
+   "85만원대는 이 카테고리 최고가 — 1% 구간이라 수익보다 신뢰용 픽입니다"
+  ],
+  "skip_ko": "이런 분은 패스 무조건 기화식만 고집하거나 예산이 30만원이라면. 이 픽은 가격에 대한 변명이 없는 유일한 상품입니다.",
+  "price_src": "https://prod.danawa.com/vssearch/?productCodes=68789528",
+  "price_src_ko": "가격 출처 — 다나와 · 172개 판매처",
+  "coupang_link": "https://link.coupang.com/a/juKOxYM8qG",
+  "slot": "home-humidifier",
+  "coupang_price": 843260
+ },
+ {
+  "section": "beauty",
+  "category": "beauty",
+  "title": "Dyson Airwrap i.d. HS08",
+  "badge_ko": "Hair pick · biggest gap",
+  "price_note_ko": "정가 699,000원 · 공식몰 549,000원 · 12-14 확인 정가 69.9만원짜리가 47만원대 — 매일 아침 10분이 달라집니다. 이 카드가 말하는 건 그 32% 차이입니다. 정가 69.9만원 → 47.7만원, 공식몰 54.9만원보다 13% 저렴 블루/코퍼 151곳, 핑크 173곳 — 한 곳에서만 나오는 가격이 아닙니다 드라이와 컬링을 한 기기로 — 아침을 실제로 줄여 주는 유일한 뷰티 가전 색상마다 최저가가 다릅니다 — 색을 정하고 가격을 비교하세요 이런 분은 패스",
+  "verdict_ko": "정가 69.9만원짜리가 47만원대 — 매일 아침 10분이 달라집니다. 이 카드가 말하는 건 그 32% 차이입니다.",
+  "verdict_en": "List ₩699,000, sold at ₩476,940 — ten minutes every morning, differently. The 32% gap is the whole content of this card.",
+  "good_ko": [
+   "정가 69.9만원 → 47.7만원, 공식몰 54.9만원보다 13% 저렴",
+   "블루/코퍼 151곳, 핑크 173곳 — 한 곳에서만 나오는 가격이 아닙니다",
+   "드라이와 컬링을 한 기기로 — 아침을 실제로 줄여 주는 유일한 뷰티 가전"
+  ],
+  "good_en": [
+   "₩699,000 list → ₩476,940, and 13% under the official ₩549,000",
+   "151 sellers on blue/copper, 173 on pink — stock depth, not a one-seller price",
+   "Drying and curling in one tool — the one beauty device that shortens the morning"
+  ],
+  "bad_ko": [
+   "색상마다 최저가가 다릅니다 — 색을 정하고 가격을 비교하세요"
+  ],
+  "skip_ko": "이런 분은 패스 곱슬이 심해 열 스타일링을 포기했거나 예산이 30만원이라면. 스타일러는 잡아 주지 못하는 모발을 고치지 않습니다.",
+  "price_src": "https://prod.danawa.com/info/?cate=10248567&pcode=92187071",
+  "price_src_ko": "가격 출처 — 다나와 · 151개 판매처",
+  "coupang_link": "https://link.coupang.com/a/juKP8iVn52",
+  "slot": "beauty-airwrap",
+  "coupang_price": 463000
+ },
+ {
+  "section": "beauty",
+  "category": "beauty",
+  "title": "Medicube AGE-R Booster Pro",
+  "badge_ko": "Skin pick · most reviews",
+  "price_note_ko": "블랙 189,700원 · 12-14 확인 20만원 이하 홈케어 — 6in1 탄력·모공, 리뷰 1,200건. 리뷰 1,217건(4.6) — 이 카테고리에서 가장 두꺼운 근거 신형 X2는 리뷰 113건에 가격이 더 높습니다 — 가격이 내려온 주력은 이쪽 쿠팡 169,000원 — 시장 최저 173,340원보다 2.5% 쌉니다 (화이트+판다 헤드케이스 구성) 핑크 251곳, 블랙 321곳 — 색상이 보이는 가격을 정합니다 이런 분은 패스",
+  "verdict_ko": "20만원 이하 홈케어 — 6in1 탄력·모공, 리뷰 1,200건.",
+  "verdict_en": "Home care under ₩200k with 1,217 reviews behind it — the deepest proof in this category.",
+  "good_ko": [
+   "리뷰 1,217건(4.6) — 이 카테고리에서 가장 두꺼운 근거",
+   "신형 X2는 리뷰 113건에 가격이 더 높습니다 — 가격이 내려온 주력은 이쪽",
+   "쿠팡 169,000원 — 시장 최저 173,340원보다 2.5% 쌉니다 (화이트+판다 헤드케이스 구성)"
+  ],
+  "good_en": [
+   "1,217 reviews at 4.6 — more proof than any other beauty pick here",
+   "The newer X2 has 113 reviews at a higher price — this is the model whose price has already settled",
+   "₩169,000 on Coupang against a ₩173,340 market low — the white + panda case bundle is the cheapest single unit today"
+  ],
+  "bad_ko": [
+   "핑크 251곳, 블랙 321곳 — 색상이 보이는 가격을 정합니다"
+  ],
+  "skip_ko": "이런 분은 패스 민감성 피부로 미세전류가 걱정되거나, 매주 못 쓸 것을 아는 사람. 이 제품의 성능은 꾸준함입니다.",
+  "price_src": "https://prod.danawa.com/info/?cate=18256856&pcode=108419543",
+  "price_src_ko": "가격 출처 — 다나와 · 251개 판매처",
+  "coupang_link": "https://link.coupang.com/a/juNpATwWYe",
+  "slot": "beauty-medicube",
+  "coupang_price": 169000
+ },
+ {
+  "section": "beauty",
+  "category": "beauty",
+  "title": "InBody Dial H40NWi",
+  "badge_ko": "Body pick · brand does the work",
+  "price_note_ko": "컴퓨존 409,000원 · 12-14 확인 헬스장 그 인바디, 집에서 매일 — 체지방·근육량·내장지방 한 번에. 브랜드가 설명을 대신합니다 — 평점 4.9(29건), 가족에게 설명할 필요가 없습니다 3단 라인업: H20N 219,000원 / H30NWi 379,500원 / 이 모델 — 예산으로 고르면 됩니다 컴퓨존 409,000원(10% 할인) — 결제 채널만 바꿔 3.9만원 판매처 13곳뿐 — 재고와 가격이 함께 움직이고, 1월 대기는 흔합니다 이런 분은 패스",
+  "verdict_ko": "헬스장 그 인바디, 집에서 매일 — 체지방·근육량·내장지방 한 번에.",
+  "verdict_en": "The InBody you stood on at the gym, at home — fat, muscle and visceral fat in one standing.",
+  "good_ko": [
+   "브랜드가 설명을 대신합니다 — 평점 4.9(29건), 가족에게 설명할 필요가 없습니다",
+   "3단 라인업: H20N 219,000원 / H30NWi 379,500원 / 이 모델 — 예산으로 고르면 됩니다",
+   "컴퓨존 409,000원(10% 할인) — 결제 채널만 바꿔 3.9만원"
+  ],
+  "good_en": [
+   "The brand does the convincing — 4.9 across 29 reviews, no explaining needed to family",
+   "Three-step line: H20N ₩219,000 / H30NWi ₩379,500 / this one — pick by budget, not by guess",
+   "₩409,000 at Computyzone (10% off) — ₩39,000 for changing checkout"
+  ],
+  "bad_ko": [
+   "판매처 13곳뿐 — 재고와 가격이 함께 움직이고, 1월 대기는 흔합니다"
+  ],
+  "skip_ko": "이런 분은 패스 체중만 보면 되거나(H20N으로 충분) 예산이 30만원이라면. 운동 계획 없는 근육량은 숫자일 뿐입니다.",
+  "price_src": "https://prod.danawa.com/info/?cate=17327064&pcode=58837166",
+  "price_src_ko": "가격 출처 — 다나와 · 13개 판매처",
+  "coupang_link": null,
+  "slot": null,
+  "coupang_price": null
+ },
+ {
+  "section": "compare",
+  "category": "outdoor",
+  "title": "BLUETTI AC180",
+  "badge_ko": "Value pick · out of stock",
+  "price_note_ko": "1kWh를 넘기는 가장 싼 방법. 1~2박 위주이고 태양광까지는 필요 없다면 여기서 지출을 멈추면 됩니다. 이 표에서 유일하게 1,152Wh, Wh당 최저 단가 1,800W로 전기요·포트·냉장고 동시 사용 가능 앱 없이 본체 버튼으로 바로 사용 16kg, 세 제품 중 가장 무거움 12월 14일 확인 시 Amazon US 리스팅 재고 없음 — $499는 마지막 확인 가격 이런 분은 패스",
+  "verdict_ko": "1kWh를 넘기는 가장 싼 방법. 1~2박 위주이고 태양광까지는 필요 없다면 여기서 지출을 멈추면 됩니다.",
+  "verdict_en": "The cheapest way to get past 1kWh. If your trips are 1–2 nights and you are not chasing solar, this is where the money stops.",
+  "good_ko": [
+   "이 표에서 유일하게 1,152Wh, Wh당 최저 단가",
+   "1,800W로 전기요·포트·냉장고 동시 사용 가능",
+   "앱 없이 본체 버튼으로 바로 사용"
+  ],
+  "good_en": [
+   "1,152Wh at the lowest cost per Wh here",
+   "1,800W runs an electric blanket, kettle and fridge together",
+   "Simple controls, no app required to use it"
+  ],
+  "bad_ko": [
+   "16kg, 세 제품 중 가장 무거움",
+   "12월 14일 확인 시 Amazon US 리스팅 재고 없음 — $499는 마지막 확인 가격"
+  ],
+  "skip_ko": "이런 분은 패스 혼자 다니며 손으로 다 들어야 하거나, 나중에 배터리를 추가할 계획이라면.",
+  "price_src": "",
+  "price_src_ko": "가격 — 미국 정가, 2026-12-14 확인 · 재고 복귀까지 링크 보류",
+  "coupang_link": null,
+  "slot": null,
+  "coupang_price": null
+ },
+ {
+  "section": "compare",
+  "category": "outdoor",
+  "title": "EcoFlow DELTA 3 Plus",
+  "badge_ko": "Long-stay pick",
+  "price_note_ko": "유일하게 확장되는 모델. 태양광 1,000W와 5kWh 상한 덕에 캠핑용 구매가 가정용 비상전원으로 자랍니다. 태양광 1,000W 입력 — 패널로 약 70분 완충 DELTA 3·2 시리즈 배터리로 최대 5kWh 확장 10ms UPS로 데스크톱·NAS 보호 세 제품 중 최고가, Wh당 단가도 가장 높음 확장 배터리 가격이 본체에 맞먹음 이런 분은 패스",
+  "verdict_ko": "유일하게 확장되는 모델. 태양광 1,000W와 5kWh 상한 덕에 캠핑용 구매가 가정용 비상전원으로 자랍니다.",
+  "verdict_en": "The only one that grows. 1,000W of solar and a 5kWh ceiling turn a camping purchase into home backup you can add to.",
+  "good_ko": [
+   "태양광 1,000W 입력 — 패널로 약 70분 완충",
+   "DELTA 3·2 시리즈 배터리로 최대 5kWh 확장",
+   "10ms UPS로 데스크톱·NAS 보호"
+  ],
+  "good_en": [
+   "1,000W solar input — full charge from panels in about 70 min",
+   "Expands to 5kWh with DELTA 3 / 2 series batteries",
+   "10 ms UPS for a desktop or NAS"
+  ],
+  "bad_ko": [
+   "세 제품 중 최고가, Wh당 단가도 가장 높음",
+   "확장 배터리 가격이 본체에 맞먹음"
+  ],
+  "skip_ko": "이런 분은 패스 여름 1박 캠핑만 한다면, 닿지도 않을 상한에 돈을 내는 셈입니다.",
+  "price_src": "",
+  "price_src_ko": "가격 — 미국 정가, 제조사 페이지 기준 · 국내 220V는 아래에 별도",
+  "coupang_link": null,
+  "slot": null,
+  "coupang_price": null
+ },
+ {
+  "section": "compare",
+  "category": "outdoor",
+  "title": "Anker SOLIX C1000 Gen 2",
+  "badge_ko": "Portable pick",
+  "price_note_ko": "11.3kg에 2,000W. 트렁크에 두고 매번 들고 다닌다면 허리가 선택하는 제품입니다. 이 표에서 가장 가볍고, 이전 모델보다 14% 작음 2,000W 연속 — 1,500W 히터도 여유 있게 앱 UltraFast 모드로 49분 완충 확장 포트 없음 (Gen 1에는 있었음) 49분 완충은 배터리 20°C 이상 조건 이런 분은 패스",
+  "verdict_ko": "11.3kg에 2,000W. 트렁크에 두고 매번 들고 다닌다면 허리가 선택하는 제품입니다.",
+  "verdict_en": "2,000W in an 11.3kg box. If the station lives in your trunk and gets carried every trip, this is the one your back votes for.",
+  "good_ko": [
+   "이 표에서 가장 가볍고, 이전 모델보다 14% 작음",
+   "2,000W 연속 — 1,500W 히터도 여유 있게",
+   "앱 UltraFast 모드로 49분 완충"
+  ],
+  "good_en": [
+   "Lightest here, 14% smaller than the outgoing model",
+   "2,000W continuous — runs a 1,500W heater with headroom",
+   "49-minute charge with the app's UltraFast mode"
+  ],
+  "bad_ko": [
+   "확장 포트 없음 (Gen 1에는 있었음)",
+   "49분 완충은 배터리 20°C 이상 조건"
+  ],
+  "skip_ko": "이런 분은 패스 나중에 용량을 늘릴 생각이거나, 영하 캠핑에서 급속충전이 필요하다면.",
+  "price_src": "",
+  "price_src_ko": "가격 — 미국 정가, 제조사 페이지 기준",
+  "coupang_link": null,
+  "slot": null,
+  "coupang_price": null
+ },
+ {
+  "section": "compare",
+  "category": "outdoor",
+  "title": "EcoFlow DELTA 3 Plus + 160W panel ×2 · 한국형 220V",
+  "badge_ko": "Camp power pick",
+  "price_note_ko": "동일 구성 시장가 · 12-15 확인 정전 56분 대비 — 1024Wh LFP 4,000사이클. 160W 패널 2개가 포함된 쿠팡 세트가 1,516,400원, 같은 구성 시장가 2,088,000원보다 27% 쌉니다. 국내 공식 220V — 변압기 없이 그대로, 위 표의 미국 120V 모델과 다른 제품입니다 56분 완충, LFP 4,000사이클, 5년 보증 세트로 사야 싸다: 단품 124만원 + 패널 1개 39.9만원×2 = 시장 204만~214만원 vs 쿠팡 151.6만원 쿠팡에는 본체 단품이 없습니다 — 패널이 이미 있어도 세트로 사야 합니다 본체 가격이 9월 755,600원 → 12월 124만~134만원으로 올랐습니다 (연말 캠핑·정전 대비 수요) 이런 분은 패스",
+  "verdict_ko": "정전 56분 대비 — 1024Wh LFP 4,000사이클. 160W 패널 2개가 포함된 쿠팡 세트가 1,516,400원, 같은 구성 시장가 2,088,000원보다 27% 쌉니다.",
+  "verdict_en": "Ready 56 minutes after the power cuts: 1,024Wh LFP, 4,000 cycles. The Coupang bundle with two 160W panels is ₩1,516,400 — 27% under the ₩2,088,000 those three items cost at market.",
+  "good_ko": [
+   "국내 공식 220V — 변압기 없이 그대로, 위 표의 미국 120V 모델과 다른 제품입니다",
+   "56분 완충, LFP 4,000사이클, 5년 보증",
+   "세트로 사야 싸다: 단품 124만원 + 패널 1개 39.9만원×2 = 시장 204만~214만원 vs 쿠팡 151.6만원"
+  ],
+  "good_en": [
+   "Korean 220V official unit — no transformer, a different product from the US 120V model above",
+   "56-minute recharge, 4,000 LFP cycles, five-year warranty",
+   "The bundle line: body ₩1.24M + two 160W panels at ₩399,000 each = ₩2.04–2.14M at market, versus ₩1,516,400 here"
+  ],
+  "bad_ko": [
+   "쿠팡에는 본체 단품이 없습니다 — 패널이 이미 있어도 세트로 사야 합니다",
+   "본체 가격이 9월 755,600원 → 12월 124만~134만원으로 올랐습니다 (연말 캠핑·정전 대비 수요)"
+  ],
+  "skip_ko": "이런 분은 패스 본체만 필요하거나 급하지 않다면. 9월 본체가는 40% 낮았고, 시즌이 지난 1월이 더 나은 선택입니다.",
+  "price_src": "https://prod.danawa.com/vssearch/?productCodes=19122158",
+  "price_src_ko": "가격 출처 — 다나와 · 본체 124만~134만원, 160W 패널 399,000원×2",
+  "coupang_link": "https://link.coupang.com/a/juKWPOPPfo",
+  "slot": "power-ecoflow-delta3plus-kr",
+  "coupang_price": 1516400
+ },
+ {
+  "section": "compare",
+  "category": "outdoor",
+  "title": "Five checks that decide a Korean power-station purchase국내 파워뱅크 구매를 결정하는 다섯 가지",
+  "badge_ko": "Checklist · before you pay",
+  "price_note_ko": "",
+  "verdict_ko": "",
+  "verdict_en": "",
+  "good_ko": [],
+  "good_en": [],
+  "bad_ko": [],
+  "skip_ko": "",
+  "price_src": "",
+  "price_src_ko": "",
+  "coupang_link": null,
+  "slot": null,
+  "coupang_price": null
+ },
+ {
+  "section": "camping",
+  "category": "outdoor",
+  "title": "Snow Peak Landlock TP-671IV",
+  "badge_ko": "6-person living shell · price caution",
+  "price_note_ko": "정가 1,392,000원 · 국내배송 1곳 · 12-14 확인 625cm 거실형 리빙쉘 — 4인 가족 사계절 차박의 기준. 문제는 텐트가 아니라 국내 가격입니다. 625 × 405 × 205cm — 성인이 서서 다니는 차박 거실 2010년부터 이어온 라인 — 텐트의 10년 차를 결정하는 폴·부품 수급이 안정적 국내배송 1곳, 해외구매 14곳 — 두 경로를 비교할 수 있습니다 1,896,570원 vs 정가 1,392,000원 — 국내 판매처가 1곳뿐이라 정가보다 36% 비쌉니다 무겁고 설치가 느립니다 — 2인 주말 텐트가 아닙니다 이럴 때만 사세요",
+  "verdict_ko": "625cm 거실형 리빙쉘 — 4인 가족 사계절 차박의 기준. 문제는 텐트가 아니라 국내 가격입니다.",
+  "verdict_en": "A 625cm living-room shell — the four-person all-season car-camp benchmark. Our problem is not the tent, it is the Korean price.",
+  "good_ko": [
+   "625 × 405 × 205cm — 성인이 서서 다니는 차박 거실",
+   "2010년부터 이어온 라인 — 텐트의 10년 차를 결정하는 폴·부품 수급이 안정적",
+   "국내배송 1곳, 해외구매 14곳 — 두 경로를 비교할 수 있습니다"
+  ],
+  "good_en": [
+   "625 × 405 × 205cm — a car-camp living room you stand up in",
+   "A line running since 2010: poles and parts stay obtainable, which is what a tent's tenth year depends on",
+   "Domestic and overseas listings both exist: 1 seller in Korea, 14 buying abroad"
+  ],
+  "bad_ko": [
+   "1,896,570원 vs 정가 1,392,000원 — 국내 판매처가 1곳뿐이라 정가보다 36% 비쌉니다",
+   "무겁고 설치가 느립니다 — 2인 주말 텐트가 아닙니다"
+  ],
+  "skip_ko": "이럴 때만 사세요 이번 시즌에 6인 리빙쉘이 꼭 필요하고, 해외구매 14곳과 가격을 비교해 봤다면. 아니라면 아래 체어부터 갖추고, 국내 재고가 돌아오는 봄에 텐트를 정하세요.",
+  "price_src": "https://prod.danawa.com/info/?pcode=71068124",
+  "price_src_ko": "가격 출처 — 다나와 · 국내배송 1곳",
+  "coupang_link": "https://link.coupang.com/a/juKYolaj3A",
+  "slot": "camp-shelter-carcamp-34p",
+  "coupang_price": 1612640
+ },
+ {
+  "section": "camping",
+  "category": "outdoor",
+  "title": "Helinox Chair One",
+  "badge_ko": "Camp entry pick",
+  "price_note_ko": "블랙 79,970원 · 12-11 확인 890g에 145kg — 나머지 장비를 챙길 이유를 만드는 체어. 890~960g, 내하중 145kg — 다른 캠핑 체어가 비교되는 기준 국내배송 27곳, 그중 블랙은 79,970원(10곳). 신형 re는 135,850원(35곳) 테이블과 세트로 사면 따로 사는 것보다 싸고, 가방 하나에 들어갑니다 등받이가 낮습니다 — 식사·정리용이고, 한 시간 눕는 용도가 아닙니다 이런 분은 패스",
+  "verdict_ko": "890g에 145kg — 나머지 장비를 챙길 이유를 만드는 체어.",
+  "verdict_en": "890g carrying 145kg — the chair that makes the rest of the kit worth bringing.",
+  "good_ko": [
+   "890~960g, 내하중 145kg — 다른 캠핑 체어가 비교되는 기준",
+   "국내배송 27곳, 그중 블랙은 79,970원(10곳). 신형 re는 135,850원(35곳)",
+   "테이블과 세트로 사면 따로 사는 것보다 싸고, 가방 하나에 들어갑니다"
+  ],
+  "good_en": [
+   "890–960g with a 145kg load rating — the standard other camp chairs are measured against",
+   "27 domestic sellers, black at ₩79,970 from 10 of them; the newer \"re\" is ₩135,850",
+   "Buy it with the table: the bundle is cheaper than the two separately and packs into one bag"
+  ],
+  "bad_ko": [
+   "등받이가 낮습니다 — 식사·정리용이고, 한 시간 눕는 용도가 아닙니다"
+  ],
+  "skip_ko": "이런 분은 패스 높은 등받이 릴렉스 체어를 원하거나, 장비를 직접 들지 않는다면. 그때는 무게가 장점이 아니게 됩니다.",
+  "price_src": "https://prod.danawa.com/info/?pcode=21549044",
+  "price_src_ko": "가격 출처 — 다나와 · 국내배송 27곳",
+  "coupang_link": "https://link.coupang.com/a/juKZXB4JGK",
+  "slot": "camp-chair-helinox",
+  "coupang_price": 90000
+ },
+ {
+  "section": "mtb",
+  "category": "outdoor",
+  "title": "Garmin Edge 540",
+  "badge_ko": "MTB pick · stable price",
+  "price_note_ko": "2026-12-15 확인 · 24곳 42시간 배터리·IPX7 — 내비와 심박을 한 화면에, 비를 맞아도. 42시간 — 200km 라이딩도 충전 없이, 주중 라이딩까지 남습니다 IPX7 — 비와 진흙은 예외가 아니라 기본 조건입니다 다나와·에누리 모두 519,000원, 판매처 24곳, 별점 4.7 — 타이밍 싸움이 없습니다 1040급은 화면이 크고 배터리가 더 깁니다 — 파워미터로 레이스를 뛴다면 그쪽 이런 분은 패스",
+  "verdict_ko": "42시간 배터리·IPX7 — 내비와 심박을 한 화면에, 비를 맞아도.",
+  "verdict_en": "42-hour battery and IPX7 — navigation, heart rate and power on one screen that survives the rain.",
+  "good_ko": [
+   "42시간 — 200km 라이딩도 충전 없이, 주중 라이딩까지 남습니다",
+   "IPX7 — 비와 진흙은 예외가 아니라 기본 조건입니다",
+   "다나와·에누리 모두 519,000원, 판매처 24곳, 별점 4.7 — 타이밍 싸움이 없습니다"
+  ],
+  "good_en": [
+   "42 hours — a 200km ride without charging, and still battery left for the week",
+   "IPX7 — rain and mud are the normal condition, not the exception",
+   "The same ₩519,000 at Danawa and Enuri, 24 sellers, 4.7 stars — no timing game"
+  ],
+  "bad_ko": [
+   "1040급은 화면이 크고 배터리가 더 깁니다 — 파워미터로 레이스를 뛴다면 그쪽"
+  ],
+  "skip_ko": "이런 분은 패스 폰 앱으로 충분하다면. 속도계는 폰 배터리가 문제가 되는 거리를 타는 사람의 물건입니다.",
+  "price_src": "https://price.enuri.com/catalog/102574407",
+  "price_src_ko": "가격 출처 — 에누리 · 24곳",
+  "coupang_link": "https://link.coupang.com/a/juK082mjZc",
+  "slot": "mtb-computer-gps",
+  "coupang_price": 519000
+ },
+ {
+  "section": "mtb",
+  "category": "outdoor",
+  "title": "Hydraulic disc brakes: what makes one fit your bike유압 디스크 브레이크, 무엇이 '내 자전거에 맞는지'를 정하나",
+  "badge_ko": "Checklist · before you upgrade",
+  "price_note_ko": "",
+  "verdict_ko": "",
+  "verdict_en": "",
+  "good_ko": [],
+  "good_en": [],
+  "bad_ko": [],
+  "skip_ko": "",
+  "price_src": "",
+  "price_src_ko": "",
+  "coupang_link": null,
+  "slot": null,
+  "coupang_price": null
+ },
+ {
+  "section": "golf",
+  "category": "outdoor",
+  "title": "Bushnell Tour V6 SHIFT",
+  "badge_ko": "Golf pick · slope switch",
+  "price_note_ko": "동일 모델 다나와 정품 최저 · 12-15 확인 스코어 라운드에서는 끄면 되는 경사 보정 — 1m 오차, 핀 진동, 쿠팡 339,960원. 시장 정품 최저 490,860원보다 31% 쌉니다. 경사 보정 ON/OFF 스위치 — 연습은 켜고, 대회는 끄면 됩니다 339,960원은 해외구매 최저(355,950원)보다도 낮습니다 — 오늘 시장에서 가장 싼 정품 V6 SHIFT 1m 오차·핀시커 졸트·6배율 — 논슬로프 V6와 같은 광학에 스위치가 더해진 모델 리뷰가 없는 판매처에 재고 2개, 반품 배송비 6만원 — 재고가 사라지면 이 가격도 사라집니다 이전에 걸었던 논슬로프 V6은 쿠팡 519,400원으로 시장 최저(414,690원)보다 25% 비싸 교체했습니다 이런 분은 패스",
+  "verdict_ko": "스코어 라운드에서는 끄면 되는 경사 보정 — 1m 오차, 핀 진동, 쿠팡 339,960원. 시장 정품 최저 490,860원보다 31% 쌉니다.",
+  "verdict_en": "Slope you can switch off for a scoring round: 1m accuracy, pin vibration, ₩339,960 on Coupang against a ₩490,860 market low — 31% under.",
+  "good_ko": [
+   "경사 보정 ON/OFF 스위치 — 연습은 켜고, 대회는 끄면 됩니다",
+   "339,960원은 해외구매 최저(355,950원)보다도 낮습니다 — 오늘 시장에서 가장 싼 정품 V6 SHIFT",
+   "1m 오차·핀시커 졸트·6배율 — 논슬로프 V6와 같은 광학에 스위치가 더해진 모델"
+  ],
+  "good_en": [
+   "The slope switch is the point: ON for practice, OFF for competition, one lever",
+   "₩339,960 is under even the grey-import floor (₩355,950) — the cheapest real V6 SHIFT on the market today",
+   "1m accuracy, pin seeker with jolt, 6x — the same optics as the non-slope V6, plus the switch"
+  ],
+  "bad_ko": [
+   "리뷰가 없는 판매처에 재고 2개, 반품 배송비 6만원 — 재고가 사라지면 이 가격도 사라집니다",
+   "이전에 걸었던 논슬로프 V6은 쿠팡 519,400원으로 시장 최저(414,690원)보다 25% 비싸 교체했습니다"
+  ],
+  "skip_ko": "이런 분은 패스 경사 보정이 아예 없는 고정 모델을 원하거나, 국내 A/S 창구가 확실한 정품만 사는 편이라면(이 매물은 마켓 판매처입니다).",
+  "price_src": "https://prod.danawa.com/info/?pcode=19879616",
+  "price_src_ko": "가격 출처 — 다나와 · V6 SHIFT 정품 114곳",
+  "coupang_link": "https://link.coupang.com/a/juNmY8Y9cG",
+  "slot": "golf-rangefinder-mid",
+  "coupang_price": 339960
+ },
+ {
+  "section": "golf",
+  "category": "outdoor",
+  "title": "Entry, mid or flagship — decided by your course, not your handicap입문·중급·플래그십 — 핸디캡이 아니라 코스가 정합니다",
+  "badge_ko": "How to choose a tier",
+  "price_note_ko": "",
+  "verdict_ko": "",
+  "verdict_en": "",
+  "good_ko": [],
+  "good_en": [],
+  "bad_ko": [],
+  "skip_ko": "",
+  "price_src": "",
+  "price_src_ko": "",
+  "coupang_link": null,
+  "slot": null,
+  "coupang_price": null
+ }
+]

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>아웃도어·스포츠 최저가 큐레이션 — GearPick</title>
+<meta name="description" content="캠핑·MTB·골프 — 장비는 한 번에 제대로 — 6종. 쿠팡 판매가가 다나와 국내 정품 최저가 이하인 상품만 실었습니다. 가격 확인 2026-12-15.">
+<link rel="canonical" href="https://janus1209-luke.github.io/gear-pick-store/outdoor/">
+<style>
+:root{--bg:#f7f6f1;--surface:#fff;--surface2:#efeee6;--ink:#111614;--soft:#59605b;--line:#dedbd0;--accent:#14603f;--accent-soft:#e2f1e9;--gold:#9a5b05;--gold-soft:#fdf0d0;--radius:16px;--max:1120px}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0f0d;--surface:#141a17;--surface2:#1c2420;--ink:#eef2ef;--soft:#9aa69f;--line:#2a342f;--accent:#45d39a;--accent-soft:#0f2a20;--gold:#f0b64a;--gold-soft:#2c2109}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+img{max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;gap:18px;height:60px}
+.brand{font-weight:800;letter-spacing:-.02em;text-decoration:none;color:var(--ink);font-size:17px}
+.brand b{color:var(--accent)}
+.bar nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.bar nav a{font-size:13px;padding:6px 10px;border-radius:999px;text-decoration:none;color:var(--soft)}
+.bar nav a[aria-current]{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.head{padding:42px 0 18px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 10px}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.2;letter-spacing:-.03em;margin:0 0 14px}
+.lede{color:var(--soft);max-width:70ch;margin:0 0 18px}
+.facts{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:0 0 22px}
+.facts li{font-size:12.5px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--soft)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.controls input,.controls select{font:inherit;font-size:14px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.controls input{flex:1 1 200px;min-width:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{font:inherit;font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+@media (prefers-color-scheme:dark){.chips button[aria-pressed="true"]{color:#06130d}}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));padding:22px 0 8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:12px}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.badge{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--gold);background:var(--gold-soft);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.card h2{font-size:19px;line-height:1.3;margin:0;letter-spacing:-.02em}
+.model{font-size:12.5px;color:var(--soft);margin:-6px 0 0}
+.verdict{margin:0;font-size:14.5px}
+.specs{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.specs li{font-size:12px;font-family:ui-monospace,Menlo,monospace;background:var(--surface2);border-radius:6px;padding:3px 7px;color:var(--soft)}
+.good{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:13.5px}
+.good li{position:relative;padding-left:18px}
+.good li::before{content:"→";position:absolute;left:0;color:var(--accent);font-weight:700}
+.bad{list-style:none;padding:0;margin:0;display:grid;gap:5px;font-size:13px;color:var(--soft)}
+.bad li{position:relative;padding-left:16px}
+.bad li::before{content:"·";position:absolute;left:2px}
+.skip{font-size:13px;background:var(--surface2);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:9px 12px;color:var(--soft)}
+.skip b{color:var(--ink)}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:4px;border-top:1px dashed var(--line)}
+.price .now{font-size:24px;font-weight:800;letter-spacing:-.03em}
+.price .low{font-size:12.5px;color:var(--soft)}
+.price .gap{font-size:12px;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:999px}
+.price .gap.parity{color:var(--gold);background:var(--gold-soft)}
+.src{font-size:11.5px;color:var(--soft)}
+.src a{color:var(--soft)}
+.cta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;background:var(--accent);color:#fff;font-weight:800;font-size:14px;padding:11px 16px;border-radius:10px}
+@media (prefers-color-scheme:dark){.btn{color:#06130d}}
+.btn:hover{filter:brightness(1.07)}
+.cta small{font-size:11.5px;color:var(--soft)}
+.note{margin:34px 0 0;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);font-size:13.5px;color:var(--soft)}
+.note b{color:var(--ink)}
+.note ol{margin:8px 0 0;padding-left:20px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 40px;font-size:13px;color:var(--soft)}
+footer a{color:var(--soft)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap bar-in">
+  <a class="brand" href="../">Gear<b>Pick</b></a>
+  <nav aria-label="카테고리"><a href="../tech/" >테크·장비</a><a href="../home/" >홈·리빙</a><a href="../beauty/" >뷰티·건강</a><a href="../outdoor/" aria-current=page>아웃도어·스포츠</a><a href="../digital/" >디지털 키트</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="head">
+    <p class="kicker">카테고리 04 · Outdoor &amp; sports</p>
+    <h1>캠핑·MTB·골프 — 장비는 한 번에 제대로</h1>
+    <p class="lede">주말에 실제로 쓰는 장비만 담았습니다. 파워스테이션, 텐트, 체어, 자전거 컴퓨터, 골프 거리측정기 — 겨울에 사두면 가장 싼 시즌 상품이 많습니다.</p>
+    <ul class="facts">
+      <li>실물 6종</li>
+      <li>가격 확인 2026-12-15</li>
+      <li>쿠팡가 ≤ 다나와 국내 정품 최저가</li>
+      <li>쿠팡 파트너스 요율 구간 최대 3%(스포츠·레저)</li>
+    </ul>
+    <div class="controls">
+      <input id="q" type="search" placeholder="상품명·브랜드 검색" aria-label="상품 검색">
+      <div class="chips" role="group" aria-label="세부 필터"><button type="button" data-filter="all" aria-pressed="true">전체</button><button type="button" data-filter="MTB" aria-pressed="false">MTB</button><button type="button" data-filter="골프" aria-pressed="false">골프</button><button type="button" data-filter="캠핑" aria-pressed="false">캠핑</button><button type="button" data-filter="파워" aria-pressed="false">파워</button></div>
+      <select id="sort" aria-label="정렬">
+        <option value="rank">추천순</option>
+        <option value="asc">낮은 가격순</option>
+        <option value="desc">높은 가격순</option>
+      </select>
+    </div>
+  </section>
+  <section class="grid">
+      <article class="card" data-sub="파워" data-price="1516400" data-rank="0" data-name="ecoflow delta 3 plus + 160w panel ×2 · 한국형 220v ">
+        <div class="card-top"><span class="badge">Camp power pick</span></div>
+        <h2>EcoFlow DELTA 3 Plus + 160W panel ×2 · 한국형 220V</h2>
+        
+        <p class="verdict">정전 56분 대비 — 1024Wh LFP 4,000사이클. 160W 패널 2개가 포함된 쿠팡 세트가 1,516,400원, 같은 구성 시장가 2,088,000원보다 27% 쌉니다.</p>
+        
+        <ul class="good"><li>국내 공식 220V — 변압기 없이 그대로, 위 표의 미국 120V 모델과 다른 제품입니다</li><li>56분 완충, LFP 4,000사이클, 5년 보증</li><li>세트로 사야 싸다: 단품 124만원 + 패널 1개 39.9만원×2 = 시장 204만~214만원 vs 쿠팡 151.6만원</li></ul>
+        <ul class="bad"><li>쿠팡에는 본체 단품이 없습니다 — 패널이 이미 있어도 세트로 사야 합니다</li><li>본체 가격이 9월 755,600원 → 12월 124만~134만원으로 올랐습니다 (연말 캠핑·정전 대비 수요)</li></ul>
+        <div class="skip"><b>이럴 땐 패스</b> 이런 분은 패스 본체만 필요하거나 급하지 않다면. 9월 본체가는 40% 낮았고, 시즌이 지난 1월이 더 나은 선택입니다.</div>
+        
+        <div class="price"><span class="now">1,516,400원</span><span class="low">다나와 국내 정품 최저 2,088,000원</span><span class="gap">다나와 최저가 대비 27% 낮음</span></div>
+        <p class="src">가격 출처 — <a href="https://prod.danawa.com/vssearch/?productCodes=19122158" rel="nofollow noopener" target="_blank">다나와 · 본체 124만~134만원, 160W 패널 399,000원×2</a> · 확인 2026-12-15</p>
+        <div class="cta">
+          <a class="btn" href="https://link.coupang.com/a/juKWPOPPfo" data-affiliate-slot="power-ecoflow-delta3plus-kr" data-coupang-price="1516400" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 1,516,400원에 보기</a>
+          <small>제휴 링크 · 구매자 가격은 같습니다</small>
+        </div>
+      </article>
+      <article class="card" data-sub="캠핑" data-price="1612640" data-rank="1" data-name="snow peak landlock tp-671iv ">
+        <div class="card-top"><span class="badge">6-person living shell · price caution</span></div>
+        <h2>Snow Peak Landlock TP-671IV</h2>
+        
+        <p class="verdict">625cm 거실형 리빙쉘 — 4인 가족 사계절 차박의 기준. 문제는 텐트가 아니라 국내 가격입니다.</p>
+        
+        <ul class="good"><li>625 × 405 × 205cm — 성인이 서서 다니는 차박 거실</li><li>2010년부터 이어온 라인 — 텐트의 10년 차를 결정하는 폴·부품 수급이 안정적</li><li>국내배송 1곳, 해외구매 14곳 — 두 경로를 비교할 수 있습니다</li></ul>
+        <ul class="bad"><li>1,896,570원 vs 정가 1,392,000원 — 국내 판매처가 1곳뿐이라 정가보다 36% 비쌉니다</li><li>무겁고 설치가 느립니다 — 2인 주말 텐트가 아닙니다</li></ul>
+        <div class="skip"><b>이럴 땐 패스</b> 이럴 때만 사세요 이번 시즌에 6인 리빙쉘이 꼭 필요하고, 해외구매 14곳과 가격을 비교해 봤다면. 아니라면 아래 체어부터 갖추고, 국내 재고가 돌아오는 봄에 텐트를 정하세요.</div>
+        
+        <div class="price"><span class="now">1,612,640원</span><span class="low">다나와 국내 정품 최저 1,896,570원</span><span class="gap">다나와 최저가 대비 15% 낮음</span></div>
+        <p class="src">가격 출처 — <a href="https://prod.danawa.com/info/?pcode=71068124" rel="nofollow noopener" target="_blank">다나와 · 국내배송 1곳</a> · 확인 2026-12-15</p>
+        <div class="cta">
+          <a class="btn" href="https://link.coupang.com/a/juKYolaj3A" data-affiliate-slot="camp-shelter-carcamp-34p" data-coupang-price="1612640" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 1,612,640원에 보기</a>
+          <small>제휴 링크 · 구매자 가격은 같습니다</small>
+        </div>
+      </article>
+      <article class="card" data-sub="캠핑" data-price="90000" data-rank="2" data-name="helinox chair one ">
+        <div class="card-top"><span class="badge">Camp entry pick</span></div>
+        <h2>Helinox Chair One</h2>
+        
+        <p class="verdict">890g에 145kg — 나머지 장비를 챙길 이유를 만드는 체어.</p>
+        
+        <ul class="good"><li>890~960g, 내하중 145kg — 다른 캠핑 체어가 비교되는 기준</li><li>국내배송 27곳, 그중 블랙은 79,970원(10곳). 신형 re는 135,850원(35곳)</li><li>테이블과 세트로 사면 따로 사는 것보다 싸고, 가방 하나에 들어갑니다</li></ul>
+        <ul class="bad"><li>등받이가 낮습니다 — 식사·정리용이고, 한 시간 눕는 용도가 아닙니다</li></ul>
+        <div class="skip"><b>이럴 땐 패스</b> 이런 분은 패스 높은 등받이 릴렉스 체어를 원하거나, 장비를 직접 들지 않는다면. 그때는 무게가 장점이 아니게 됩니다.</div>
+        
+        <div class="price"><span class="now">90,000원</span><span class="low">다나와 국내 정품 최저 111,290원</span><span class="gap">다나와 최저가 대비 19% 낮음</span></div>
+        <p class="src">가격 출처 — <a href="https://prod.danawa.com/info/?pcode=21549044" rel="nofollow noopener" target="_blank">다나와 · 국내배송 27곳</a> · 확인 2026-12-15</p>
+        <div class="cta">
+          <a class="btn" href="https://link.coupang.com/a/juKZXB4JGK" data-affiliate-slot="camp-chair-helinox" data-coupang-price="90000" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 90,000원에 보기</a>
+          <small>제휴 링크 · 구매자 가격은 같습니다</small>
+        </div>
+      </article>
+      <article class="card" data-sub="MTB" data-price="519000" data-rank="3" data-name="garmin edge 540 ">
+        <div class="card-top"><span class="badge">MTB pick · stable price</span></div>
+        <h2>Garmin Edge 540</h2>
+        
+        <p class="verdict">42시간 배터리·IPX7 — 내비와 심박을 한 화면에, 비를 맞아도.</p>
+        
+        <ul class="good"><li>42시간 — 200km 라이딩도 충전 없이, 주중 라이딩까지 남습니다</li><li>IPX7 — 비와 진흙은 예외가 아니라 기본 조건입니다</li><li>다나와·에누리 모두 519,000원, 판매처 24곳, 별점 4.7 — 타이밍 싸움이 없습니다</li></ul>
+        <ul class="bad"><li>1040급은 화면이 크고 배터리가 더 깁니다 — 파워미터로 레이스를 뛴다면 그쪽</li></ul>
+        <div class="skip"><b>이럴 땐 패스</b> 이런 분은 패스 폰 앱으로 충분하다면. 속도계는 폰 배터리가 문제가 되는 거리를 타는 사람의 물건입니다.</div>
+        
+        <div class="price"><span class="now">519,000원</span><span class="low">다나와 국내 정품 최저 519,000원</span><span class="gap parity">다나와 최저가와 동일</span></div>
+        <p class="src">가격 출처 — <a href="https://price.enuri.com/catalog/102574407" rel="nofollow noopener" target="_blank">에누리 · 24곳</a> · 확인 2026-12-15</p>
+        <div class="cta">
+          <a class="btn" href="https://link.coupang.com/a/juK082mjZc" data-affiliate-slot="mtb-computer-gps" data-coupang-price="519000" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 519,000원에 보기</a>
+          <small>제휴 링크 · 구매자 가격은 같습니다</small>
+        </div>
+      </article>
+      <article class="card" data-sub="골프" data-price="339960" data-rank="4" data-name="bushnell tour v6 shift ">
+        <div class="card-top"><span class="badge">Golf pick · slope switch</span></div>
+        <h2>Bushnell Tour V6 SHIFT</h2>
+        
+        <p class="verdict">스코어 라운드에서는 끄면 되는 경사 보정 — 1m 오차, 핀 진동, 쿠팡 339,960원. 시장 정품 최저 490,860원보다 31% 쌉니다.</p>
+        
+        <ul class="good"><li>경사 보정 ON/OFF 스위치 — 연습은 켜고, 대회는 끄면 됩니다</li><li>339,960원은 해외구매 최저(355,950원)보다도 낮습니다 — 오늘 시장에서 가장 싼 정품 V6 SHIFT</li><li>1m 오차·핀시커 졸트·6배율 — 논슬로프 V6와 같은 광학에 스위치가 더해진 모델</li></ul>
+        <ul class="bad"><li>리뷰가 없는 판매처에 재고 2개, 반품 배송비 6만원 — 재고가 사라지면 이 가격도 사라집니다</li><li>이전에 걸었던 논슬로프 V6은 쿠팡 519,400원으로 시장 최저(414,690원)보다 25% 비싸 교체했습니다</li></ul>
+        <div class="skip"><b>이럴 땐 패스</b> 이런 분은 패스 경사 보정이 아예 없는 고정 모델을 원하거나, 국내 A/S 창구가 확실한 정품만 사는 편이라면(이 매물은 마켓 판매처입니다).</div>
+        
+        <div class="price"><span class="now">339,960원</span><span class="low">다나와 국내 정품 최저 490,860원</span><span class="gap">다나와 최저가 대비 31% 낮음</span></div>
+        <p class="src">가격 출처 — <a href="https://prod.danawa.com/info/?pcode=19879616" rel="nofollow noopener" target="_blank">다나와 · V6 SHIFT 정품 114곳</a> · 확인 2026-12-15</p>
+        <div class="cta">
+          <a class="btn" href="https://link.coupang.com/a/juNmY8Y9cG" data-affiliate-slot="golf-rangefinder-mid" data-coupang-price="339960" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 339,960원에 보기</a>
+          <small>제휴 링크 · 구매자 가격은 같습니다</small>
+        </div>
+      </article>
+      <article class="card" data-sub="골프" data-price="129000" data-rank="5" data-name="골프버디 gb 레이저 2s pro 거리측정기 gb 2s pro · 블랙">
+        <div class="card-top"><span class="badge">골프 신규</span></div>
+        <h2>골프버디 GB 레이저 2S PRO 거리측정기</h2>
+        <p class="model">GB 2S PRO · 블랙</p>
+        <p class="verdict">라운드에서 필요한 건 결국 &#x27;핀까지 몇 미터&#x27;와 &#x27;앞뒤가 얼마나 높은가&#x27; 두 가지입니다. 2S PRO는 그 두 가지를 1m 오차로, 161g 무게로 해냅니다. 300만원대 플래그십과 결정적 차이는 배율·부가기능뿐입니다.</p>
+        <ul class="specs"><li>6배율 · 측정 1,000m · 오차 1m</li><li>핀시커 · 졸트 진동</li><li>경사 보정 ON/OFF</li><li>자석 부착 · 생활방수 · 161g</li></ul>
+        <ul class="good"><li>핀시커 + 졸트: 핀에 맞으면 진동으로 알려줘 확인 시간이 줄어듭니다</li><li>경사 보정 ON/OFF — 연습 라운드와 대회 규정을 같은 기기로</li><li>자석 부착: 카트 프레임에 붙여두고 내리면 끝</li><li>다나와 최저가 대비 -22%</li></ul>
+        
+        <div class="skip"><b>이럴 땐 패스</b> 음성으로 거리·그린 앞뒤를 안내받고 싶다면 보이스 3S+(18만9천원대)가 맞습니다. 이 제품은 레이저 전용입니다.</div>
+        <p class="verdict"><b>왜 지금:</b> 정가 32만원에서 59% 내려온 12만9천원. 다나와 최저가 165,000원보다 36,000원(22%) 쌉니다. 골프는 시즌 상품이라 12월에 사두는 것이 가장 싼 구간입니다.</p>
+        <div class="price"><span class="now">129,000원</span><span class="low">다나와 국내 정품 최저 165,000원</span><span class="gap">다나와 최저가 대비 22% 낮음</span></div>
+        <p class="src">가격 출처 — <a href="https://prod.danawa.com/info/?pcode=123538721" rel="nofollow noopener" target="_blank">다나와 · 골프버디 GB 레이저 2S PRO</a> · 확인 2026-12-15</p>
+        <div class="cta">
+          <a class="btn" href="https://link.coupang.com/a/juRjZs4JBQ" data-affiliate-slot="golf-golfbuddy-2s-pro" data-coupang-price="129000" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 129,000원에 보기</a>
+          <small>제휴 링크 · 구매자 가격은 같습니다</small>
+        </div>
+      </article>
+  </section>
+  <section class="note">
+    <p><b>가격 비교 기준</b> — 쿠팡 파트너스 콘솔이 반환한 판매가와 다나와 국내 정품 최저가를 같은 날(2026-12-15) 대조했습니다. 해외구매·리퍼·병행 상품은 기준에서 제외하고, 쿠팡 가격이 다나와 최저가보다 비싼 상품은 이 페이지에 넣지 않았습니다. 다나와 최저가와 같거나 낮은 상품만 남겼습니다.</p>
+    <p><b>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b></p>
+    <p>가격은 실시간으로 바뀝니다. 결제 전 쿠팡 상품 페이지에서 최종 가격과 옵션을 확인하세요. 재고는 보유하지 않으며, 배송·교환·반품은 모두 쿠팡이 처리합니다.</p>
+  </section>
+</main>
+<footer><div class="wrap">
+  <p>GearPick · <a href="../">전체 카테고리로 돌아가기</a> · 무료 샘플과 디지털 키트는 <a href="../digital/">디지털 키트</a></p>
+  <p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+</div></footer>
+<script>
+const q=document.getElementById('q'), chips=[...document.querySelectorAll('[data-filter]')], cards=[...document.querySelectorAll('.card')], sort=document.getElementById('sort');
+let sub='all';
+function apply(){
+  const t=(q.value||'').trim().toLowerCase();
+  cards.forEach(c=>{
+    const okSub = sub==='all' || c.dataset.sub===sub;
+    const okText = !t || c.dataset.name.includes(t);
+    c.classList.toggle('hide', !(okSub&&okText));
+  });
+}
+chips.forEach(b=>b.addEventListener('click',()=>{sub=b.dataset.filter;chips.forEach(o=>o.setAttribute('aria-pressed',String(o===b)));apply();}));
+q.addEventListener('input',apply);
+sort.addEventListener('change',()=>{
+  const g=document.querySelector('.grid');
+  const arr=[...cards].sort((a,b)=>{
+    if(sort.value==='asc') return +a.dataset.price - +b.dataset.price;
+    if(sort.value==='desc') return +b.dataset.price - +a.dataset.price;
+    return +a.dataset.rank - +b.dataset.rank;
+  });
+  arr.forEach(c=>g.appendChild(c));
+});
+</script>
+</body>
+</html>

@@ -5,3 +5,6 @@ products/
 
 # OS / editor noise
 .DS_Store
+
+# Internal working notes (prices + rejected candidates) — not part of the site.
+research-*.md
