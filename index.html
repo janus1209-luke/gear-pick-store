@@ -280,6 +280,8 @@
   .checklist li{font-size:13.5px; padding-left:24px; position:relative; color:var(--ink)}
   .checklist li::before{content:"□"; position:absolute; left:0; top:-2px; color:var(--accent); font-weight:800; font-size:15px}
   @media (min-width:700px){ .checklist{grid-template-columns:1fr 1fr; column-gap:24px} }
+  /* a checklist inside a card is half-width: keep it in one column there */
+  .card .checklist{grid-template-columns:1fr}
 
   /* ---------- digital ---------- */
   .digital-grid{display:grid; gap:16px; margin-top:24px}
