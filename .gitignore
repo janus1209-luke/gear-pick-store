@@ -1,0 +1,7 @@
+# Paid product files must never reach the public repository.
+# They live here only as working copies; the storefront serves the free samples
+# from samples/ and the paid files are delivered by Gumroad after payment.
+products/
+
+# OS / editor noise
+.DS_Store
