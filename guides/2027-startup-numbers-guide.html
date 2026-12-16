@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- our own visits: open any page with ?noga=1 once. It sticks in localStorage and turns GA off on every page. -->
+<script>
+  try {
+    if (new URLSearchParams(location.search).get('noga') === '1') localStorage.setItem('noga', '1');
+    if (localStorage.getItem('noga') === '1') window['ga-disable-G-XSVJ68ZNSJ'] = true;
+  } catch (e) {}
+</script>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XSVJ68ZNSJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XSVJ68ZNSJ');
+</script>
+<!-- click events: buy_click · sample_open · coupang_click (same names as the free calculator) -->
+<script>
+  window.GP_PLACE = 'guide-2027-startup';
+  (function () {
+    function track(name, params) {
+      try { if (typeof gtag === 'function') gtag('event', name, params); } catch (e) {}
+    }
+    window.gpTrack = track;
+    function gumroadItem(href) {
+      var tail = String(href).split('/l/')[1] || '';
+      return tail.split('?')[0].split('/')[0] || String(href);
+    }
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (href.indexOf('gumroad.com') > -1) {
+        track('buy_click', { item: gumroadItem(href), place: window.GP_PLACE });
+        return;
+      }
+      if (/samples\/[^/]+\.pdf/i.test(href)) {
+        track('sample_open', { item: href.split('/').pop().split('?')[0], place: window.GP_PLACE });
+        return;
+      }
+      if (a.hasAttribute('data-affiliate-slot') || href.indexOf('link.coupang.com') > -1) {
+        track('coupang_click', { item: a.getAttribute('data-affiliate-slot') || 'coupang', place: window.GP_PLACE });
+      }
+    }, true);
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2027년에 가게를 연다면, 지원사업에 내기 전에 이 숫자 3개부터 — GearPick 가이드</title>
+<meta name="description" content="2027년 가게 창업 준비. 하루 손님 수·월세·버틸 수 있는 달 수 세 숫자를 내 값으로 만드는 법과 계산 예시, 그리고 2026-12-16 기준 실제 공고가 나온 지원사업의 원문 링크·마감일. 공고를 읽는 순서와 확인된 부가세 신고 기한까지.">
+<link rel="canonical" href="https://janus1209-luke.github.io/gear-pick-store/guides/2027-startup-numbers-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="2027년에 가게를 연다면, 지원사업에 내기 전에 이 숫자 3개부터">
+<meta property="og:description" content="하루 손님 수, 월세, 버틸 수 있는 달 수. 이 세 숫자가 없으면 지원사업 신청서의 매출·비용 칸을 남의 숫자로 채우게 됩니다. 계산 예시와 공고 원문 링크.">
+<meta property="og:url" content="https://janus1209-luke.github.io/gear-pick-store/guides/2027-startup-numbers-guide.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"2027년에 가게를 연다면, 지원사업에 내기 전에 이 숫자 3개부터","description":"하루 손님 수·월세·버틸 수 있는 달 수를 내 값으로 계산하는 법과 계산 예시, 2026-12-16 기준 확정된 소상공인 지원사업 공고의 원문 링크와 마감일, 공고를 읽는 순서.","datePublished":"2026-12-16","dateModified":"2026-12-16","inLanguage":"ko","author":{"@type":"Organization","name":"GearPick"},"publisher":{"@type":"Organization","name":"GearPick"},"mainEntityOfPage":"https://janus1209-luke.github.io/gear-pick-store/guides/2027-startup-numbers-guide.html"}</script>
+<style>
+:root{--bg:#f7f6f1;--surface:#fff;--surface2:#efeee6;--ink:#111614;--soft:#59605b;--line:#dedbd0;--accent:#14603f;--accent-soft:#e2f1e9;--gold:#9a5b05;--gold-soft:#fdf0d0;--radius:16px;--max:1120px}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0f0d;--surface:#141a17;--surface2:#1c2420;--ink:#eef2ef;--soft:#9aa69f;--line:#2a342f;--accent:#45d39a;--accent-soft:#0f2a20;--gold:#f0b64a;--gold-soft:#2c2109}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;gap:18px;height:60px}
+.brand{font-weight:800;letter-spacing:-.02em;text-decoration:none;color:var(--ink);font-size:17px}
+.brand b{color:var(--accent)}
+.bar nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.bar nav a{font-size:13px;padding:6px 10px;border-radius:999px;text-decoration:none;color:var(--soft)}
+.bar nav a[aria-current]{background:var(--accent-soft);color:var(--accent);font-weight:700}
+article{max-width:760px;margin:0 auto;padding:36px 0 60px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 10px}
+h1{font-size:clamp(26px,4.2vw,38px);line-height:1.24;letter-spacing:-.03em;margin:0 0 14px}
+.lede{color:var(--soft);font-size:16.5px;margin:0 0 16px}
+.byline{font-size:12.5px;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:18px;margin:0 0 26px}
+h2{font-size:clamp(20px,2.6vw,25px);line-height:1.32;letter-spacing:-.02em;margin:38px 0 12px}
+h3{font-size:17px;margin:24px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:20px}
+li{margin:0 0 6px}
+.formula{background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0;font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.9;overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-size:13px;font-weight:700}
+td.num{text-align:right;font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:20px 0}
+.card h3{margin-top:0}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;background:var(--accent);color:#fff}
+.btn.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+@media (prefers-color-scheme:dark){.btn{color:#06130d}.btn.alt{color:var(--accent)}}
+.warn{border-left:3px solid var(--gold);background:var(--gold-soft);padding:12px 16px;border-radius:0 10px 10px 0;font-size:14px;margin:16px 0}
+.small{font-size:12.5px;color:var(--soft)}
+.src{font-size:12.5px;color:var(--soft);margin:-8px 0 20px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:12.5px;color:var(--soft)}
+footer a{color:var(--soft)}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap bar-in">
+  <a class="brand" href="../">Gear<b>Pick</b></a>
+  <nav aria-label="카테고리"><a href="../tech/">테크·장비</a><a href="../home/">홈·리빙</a><a href="../beauty/">뷰티·건강</a><a href="../outdoor/">아웃도어·스포츠</a><a href="../digital/">디지털 키트</a><a href="../guides/" aria-current=page>가이드</a></nav>
+</div></header>
+<main class="wrap">
+<article>
+  <p class="kicker">가이드 03 · 2027 창업 준비</p>
+  <h1>2027년에 가게를 연다면, 지원사업에 내기 전에 이 숫자 3개부터</h1>
+  <p class="lede">1월이 되면 지원사업 공고가 쏟아지고, 신청서에는 매출과 비용을 적는 칸이 있습니다. 그 칸을 채우는 사람은 심사위원이 아니라 사장님입니다. 12월에 할 일은 공고를 뒤지는 것이 아니라 <b>세 숫자를 내 숫자로 만드는 것</b>입니다 — 하루 손님 수, 월세, 버틸 수 있는 달 수.</p>
+  <p class="byline">GearPick 가이드 · 작성 2026-12-16 · 지원사업 공고 확인 2026-12-16 · 약 9분</p>
+
+  <h2>왜 지원사업보다 숫자가 먼저인가</h2>
+  <p>지원사업을 먼저 찾는 이유는 보통 돈이 없어서입니다. 그런데 지원사업은 돈이 <b>언제</b> 오는지가 정해져 있지 않고, 오더라도 쓰임이 정해져 있습니다. 반면 가게를 열려면 공고 주기와 상관없이 매달 나가는 돈이 있습니다. 세 가지가 겹치면, 선정되고도 문을 못 여는 일이 생깁니다.</p>
+  <ol>
+    <li><b>신청서에 숫자를 써야 합니다.</b> 매출·비용·자금 계획을 적는 칸이 있는 공고가 많습니다. 내 숫자가 없으면 비슷한 가게의 숫자나 희망을 적게 되고, 그 계획서대로 돈을 빌리거나 받으면 첫 3개월에 계획이 무너집니다.</li>
+    <li><b>지원금은 늦게 옵니다.</b> 공고 → 접수 → 선정 → 협약 → 지급·정산 순서이고, 단계마다 시간이 걸립니다. 그 사이 월세와 인건비는 그대로 나갑니다.</li>
+    <li><b>지원사업은 없는 계획을 만들어 주지 않습니다.</b> 자금은 내 계획에 붙는 것이지, 계획을 대신해 주는 것이 아닙니다. 그래서 지원사업을 알아보기 전에 세 숫자부터 정합니다.</li>
+  </ol>
+  <div class="warn"><b>지원사업 총액이 내 가게에 오는 돈은 아닙니다.</b> 공고마다 대상(업력·매출·업종·지역)이 먼저 정해져 있습니다. 예를 들어 아래에 적은 소상공인 경영안정 바우처는 사업자당 25만원 한도이고, 대상이 "'25년 연 매출 0원 초과 1억 400만원 미만이며 영업 중인 소상공인"으로 못 박혀 있습니다(2026-12-15 수정 공고). 조건을 읽기 전에 금액부터 보면 헛수고가 됩니다.</div>
+
+  <h2>세 숫자 한눈에</h2>
+  <table>
+    <tr><th>숫자</th><th>무엇에 답하나</th><th>어디서 구하나</th><th>틀리면 무슨 일이 나나</th></tr>
+    <tr><td><b>① 하루 손님 수</b></td><td>이 자리에서 하루에 몇 명이 올 수 있는가</td><td>상권 유동인구, 좌석·회전, 채널별 주문 예상</td><td>매출 계획이 통째로 어긋나고, 인력·재고가 남는다</td></tr>
+    <tr><td><b>② 월세</b></td><td>손님이 0명이어도 매달 나가는 자리값</td><td>임대차계약서, 관리비 고지서, 권리금·보증금 조건</td><td>손익분기 손님 수가 실제보다 낮게 잡힌다</td></tr>
+    <tr><td><b>③ 버틸 수 있는 달 수</b></td><td>매출이 계획보다 적을 때 몇 달을 견디는가</td><td>초기 투자 후 남은 현금, 월 고정비와 변동비</td><td>선정·개점 후 자금이 끊겨 6개월 만에 문을 닫는다</td></tr>
+  </table>
+  <p>아래 예시 숫자는 <b>계산 방법을 보여 주기 위한 가정값</b>입니다. 실제 가게의 값이 아니고, 시장 평균도 아닙니다. 글 끝의 무료 계산기에 사장님 숫자를 넣으면 같은 계산이 바로 나옵니다.</p>
+
+  <h2>① 하루 손님 수 — 세 방법으로 구하고 가장 낮은 것을 쓴다</h2>
+  <p>이 숫자 하나가 매출 계획 전체를 정합니다. 그런데 대부분 "잘 되면 하루 100명"처럼 목표를 적고 그 값을 계획으로 씁니다. 목표와 추정은 다릅니다. 추정은 <b>이 자리에서 실제로 지나가는 사람과 앉을 자리</b>에서 나와야 합니다.</p>
+
+  <h3>방법 A — 유동인구 × 포착률</h3>
+  <p>소상공인시장진흥공단이 운영하는 <a href="https://sg.sbiz.or.kr/" rel="noopener" target="_blank">상권정보시스템</a>에서 업종과 상권을 고르면 유동인구·업소 수·추정매출·임대시세를 무료로 볼 수 있습니다. 여기서 평일 하루 유동인구를 가져와, 그중 몇 %가 들어올지(포착률)를 곱합니다.</p>
+  <p class="formula">추정 객수 = 하루 유동인구 × 포착률</p>
+  <p>포착률은 업종·상권·가게 모양에 따라 달라서 공개된 표준값이 없습니다. 그래서 이 계산은 <b>혼자 쓰지 않습니다.</b> 아래 B·C와 교차 확인하고, 셋 중 가장 낮은 값을 계획에 씁니다. 유동인구는 지나가는 사람 수이고 내 가게에 들어오는 사람 수가 아니라는 점도 기억해 두세요.</p>
+
+  <h3>방법 B — 좌석 × 회전</h3>
+  <p>앉아서 먹고 마시는 가게라면 자리 수가 상한을 만듭니다.</p>
+  <p class="formula">하루 최대 객수 = 좌석 수 × 회전수<br>회전수 = 영업시간 ÷ 손님 한 팀이 머무는 시간</p>
+  <p>예: 좌석 20석, 영업 10시간, 한 팀이 1시간 머물면 회전 10회가 이론상 최대입니다. 실제로는 손님이 몰리는 시간과 비는 시간이 갈리고, 혼자 오는 손님이 4인 테이블을 쓰기도 합니다. 그래서 이론값을 그대로 쓰지 말고 <b>같은 업종 가게를 3번, 다른 요일에 직접 앉아서 세어 보세요.</b> 30분에 몇 팀이 들어오고 나가는지 세면 그 가게의 실제 회전이 보입니다.</p>
+
+  <h3>방법 C — 채널별로 나눠 세기</h3>
+  <p>요즘 가게의 손님은 매장에만 오지 않습니다. 매장·포장·배달·예약을 따로 적습니다.</p>
+  <table>
+    <tr><th>채널</th><th>어떻게 추정하나</th></tr>
+    <tr><td>매장</td><td>방법 A·B의 값</td></tr>
+    <tr><td>포장</td><td>피크 시간대 유동인구 중 걸어가며 사 먹는 비중 (직접 세어 보기)</td></tr>
+    <tr><td>배달</td><td>같은 동네 같은 업종 3곳의 리뷰 증가 속도·배달 반경 (리뷰 수는 주문의 대리 지표일 뿐, 정확한 주문 수가 아닙니다)</td></tr>
+    <tr><td>예약·단체</td><td>주 1~2건처럼 건수로 잡고, 매출은 객단가가 아니라 건당 금액으로</td></tr>
+  </table>
+
+  <h3>예시로 계산해 보기</h3>
+  <table>
+    <tr><th>방법</th><th>계산</th><th>하루 객수</th></tr>
+    <tr><td>A 유동인구 1,200명 × 포착률 2%</td><td class="num">1,200 × 0.02</td><td class="num">24명</td></tr>
+    <tr><td>B 좌석 20석 × 회전 2.5회</td><td class="num">20 × 2.5</td><td class="num">50명</td></tr>
+    <tr><td>C 매장 20 + 포장 4 + 배달 0</td><td class="num">20 + 4</td><td class="num">24명</td></tr>
+    <tr><th colspan="2">계획에 쓰는 값 (가장 낮은 값)</th><th class="num">24명</th></tr>
+  </table>
+  <p>이 가게는 하루 24명 × 26일 = 월 624명을 계획으로 잡습니다. 이 값이 손익분기보다 낮다면, 가게를 열기 전에 메뉴·가격·영업시간·입지 중 하나를 바꿔야 합니다. 손익분기 객수를 구하는 계산은 <a href="store-break-even-guide.html">가이드 01 — 고정비·손익분기점 3칸</a>에 정리했습니다.</p>
+
+  <h2>② 월세 — 계약서의 숫자가 전부가 아니다</h2>
+  <p>월세는 매출과 무관하게 나가는 돈이라, 조금만 착각해도 손익분기가 크게 틀어집니다. 계약서에 적힌 임대료만 보지 말고 <b>매달 실제로 나가는 임차 관련 돈</b>을 다 모읍니다.</p>
+  <table>
+    <tr><th>항목</th><th>무엇을 확인하나</th><th>예시(가정)</th></tr>
+    <tr><td>임대료</td><td>계약서 금액, 부가세 포함인지 별도인지</td><td class="num">2,000,000원</td></tr>
+    <tr><td>관리비</td><td>고지서 실액. 겨울·여름 냉난방비가 붙는지</td><td class="num">300,000원</td></tr>
+    <tr><td>보증금 기회비용</td><td>보증금 × 연 이율 ÷ 12 (돈이 묶여 있는 동안의 비용, 가정 연 3%)</td><td class="num">50,000원</td></tr>
+    <tr><td>권리금 상각</td><td>권리금 ÷ 계약 개월 수 (예: 1,000만 원 ÷ 60개월)</td><td class="num">166,667원</td></tr>
+    <tr><td>원상복구 적립</td><td>나갈 때 드는 비용 ÷ 계약 개월 수</td><td class="num">41,667원</td></tr>
+    <tr><th colspan="2">자리값 월 합계</th><th class="num">2,558,334원</th></tr>
+  </table>
+  <p class="src">보증금 이율 3%는 계산을 보여 주기 위한 가정값입니다. 권리금·원상복구 범위는 계약서와 건물주 협의로 정해지므로 계약 전에 서면으로 확인하세요.</p>
+
+  <h3>손님 한 명이 내는 '자리값'으로 바꿔 보기</h3>
+  <p>월세를 손님 수로 나누면, 손님 한 명이 내는 돈에서 자리가 얼마를 가져가는지 보입니다.</p>
+  <p class="formula">하루 자리값 = 월 자리값 ÷ 영업일수<br>손님 1명당 자리값 = 하루 자리값 ÷ 하루 손님 수</p>
+  <table>
+    <tr><th>계산</th><th>값</th></tr>
+    <tr><td>하루 자리값 (2,558,334 ÷ 26일)</td><td class="num">98,397원</td></tr>
+    <tr><td>손님 1명당 자리값 (÷ 24명)</td><td class="num">4,100원</td></tr>
+    <tr><td>객단가 12,000원 중 자리값 비중</td><td class="num">34%</td></tr>
+  </table>
+  <p>손님이 내는 12,000원 중 4,100원이 자리값입니다. 남은 7,900원에서 재료(변동비 35%면 4,200원)를 빼면 <b>3,700원</b>이 남습니다. 이 3,700원으로 인건비·내 생활비·이익을 다 대야 합니다. 하루 손님이 24명에서 12명으로 줄면 같은 자리값을 12명이 나눠 내므로 손님 1명당 자리값은 8,200원이 됩니다. <b>손님이 적을수록 자리값이 비싸지는 구조</b>라는 뜻입니다.</p>
+  <p>참고로 월세는 이미 월 고정비 안에 들어 있습니다. 위 자리값 계산은 같은 돈을 손님 한 명 기준으로 다시 본 것이고, 고정비 표에 넣을 때는 임대료·관리비를 한 번만 넣습니다.</p>
+
+  <h2>③ 버틸 수 있는 달 수 — 지원금이 오기 전에 견디는 힘</h2>
+  <p>세 번째 숫자가 가장 자주 빠지고, 가장 자주 가게를 닫게 만듭니다. 손익분기는 "0원이 되는 선"이고, 버틸 수 있는 달 수는 <b>그 선에 닿기 전에 현금이 바닥나는 시간</b>입니다.</p>
+  <p class="formula">월 순현금유출 = 월 고정비 + 월 변동비 − 월 매출<br>버틸 수 있는 달 수 = (보유 현금 − 예비비) ÷ 월 순현금유출</p>
+  <p>월 매출이 비용보다 크면 순현금유출은 0입니다. 그때는 버티는 문제가 아니라 버는 문제이니, 아래처럼 <b>매출이 계획보다 적은 경우</b>로 계산합니다.</p>
+  <table>
+    <tr><th>상황</th><th>월 매출</th><th>월 비용</th><th>월 순유출</th><th>버틸 수 있는 달</th></tr>
+    <tr><td>하루 0명 (공사·휴업)</td><td class="num">0원</td><td class="num">3,000,000원</td><td class="num">3,000,000원</td><td class="num">4.0개월</td></tr>
+    <tr><td>하루 10명</td><td class="num">3,120,000원</td><td class="num">4,092,000원</td><td class="num">972,000원</td><td class="num">12.3개월</td></tr>
+    <tr><td>하루 15명</td><td class="num">4,680,000원</td><td class="num">4,638,000원</td><td class="num">흑자 42,000원</td><td class="num">현금 유지</td></tr>
+    <tr><td>하루 24명 (계획)</td><td class="num">7,488,000원</td><td class="num">5,620,800원</td><td class="num">흑자 1,867,200원</td><td class="num">현금 증가</td></tr>
+  </table>
+  <p class="src">가정: 객단가 12,000원, 변동비율 35%, 월 고정비 3,000,000원(대표 급여 포함), 영업일 26일, 초기 투자 후 남은 운전자금 15,000,000원, 예비비 3,000,000원 → 계산에 쓰는 현금 12,000,000원.</p>
+  <p>하루 10명이면 12개월을 견디고, 손님이 아예 없으면 4개월입니다. 이 숫자는 <b>가게를 여는 순간 정해지고, 나중에 늘리기 어렵습니다.</b> 그래서 계약 전에 두 가지를 확인합니다.</p>
+  <ul>
+    <li><b>나쁜 시나리오에서도 초기 투자가 돌아올 수 있는가.</b> 위 예시는 하루 10명으로 12개월을 견디지만, 그동안 인테리어·집기 3,000만 원은 한 푼도 돌아오지 않습니다. 하루 15명(손익분기)에서도 월 42,000원이 남을 뿐이라 회수는 사실상 불가능합니다. 회수는 손익분기가 아니라 그 위에서 일어납니다.</li>
+    <li><b>지원금은 이 현금에 넣지 않았는가.</b> 선정·지급 시점과 조건은 공고마다 다릅니다. 버틸 수 있는 달 수는 <b>지원금 없이</b> 계산합니다. 지원금이 오면 그만큼 여유가 생기는 것이지, 계획의 전제가 될 수는 없습니다.</li>
+  </ul>
+
+  <h2>무료 계산기로 세 숫자 확인하기</h2>
+  <div class="card">
+    <h3>가게 종류와 세 칸을 넣으면 하루 필요 손님 수와 36개월 잔액이 나옵니다</h3>
+    <p>고정비·객단가·변동비율을 넣으면 하루 필요 손님 수가, 매출을 바꿔 넣으면 36개월 통장 잔액이 계산됩니다. 위 세 숫자를 실제 값으로 넣고, 하루 손님 수를 계획값과 나쁜 값으로 각각 돌려 보세요. 설치·회원가입·결제 없이 브라우저에서 바로 씁니다.</p>
+    <div class="cta">
+      <a class="btn" href="https://janus1209-luke.github.io/store-calculator/" rel="noopener" target="_blank">무료 손익분기 계산기 열기</a>
+      <a class="btn alt" href="store-break-even-guide.html">3칸 계산법 먼저 읽기</a>
+    </div>
+    <p class="small" style="margin:12px 0 0">계산기는 무료입니다. 값은 내 브라우저에서만 계산되고 서버에 저장되지 않습니다.</p>
+  </div>
+
+  <h2>지원사업 공고, 이 순서로 읽습니다</h2>
+  <p>공고문은 길고 비슷한 말이 반복됩니다. 아래 다섯 줄만 먼저 찾으면, 내가 낼 수 있는 공고인지 5분 안에 판단할 수 있습니다.</p>
+  <ol>
+    <li><b>지원대상</b> — 업력, 매출 구간, 업종 제외, 지역, 사업자등록 여부. 예비창업자인지 기존 사업자인지가 여기서 갈립니다.</li>
+    <li><b>신청기간과 마감 시각</b> — 날짜만 보지 말고 시·분까지 봅니다. 마감일에는 접속이 몰립니다.</li>
+    <li><b>제출서류</b> — 사업자등록증명, 매출 증빙, 임대차계약서, 계획서 양식. 12월에 미리 떼어 둘 수 있는 서류가 무엇인지 확인합니다.</li>
+    <li><b>지원 내용과 자부담</b> — 총 지원금이 아니라 내가 쓰는 항목과 내가 대는 돈. 현금이 아니라 바우처·포인트로 주는 경우도 있습니다.</li>
+    <li><b>문의처</b> — 기관 콜센터·담당 부서. 애매한 자격은 공고문 해석보다 전화 한 통이 정확합니다.</li>
+  </ol>
+  <div class="warn"><b>예상 일정은 쓰지 않습니다.</b> "12월 말 공고 예정", "1월 초 접수" 같은 말은 기관이 공고문에 적기 전까지는 사실이 아닙니다. 아래 표는 <b>2026-12-16에 실제 공고문을 확인한 것</b>만 적었고, 확인된 공고가 없는 사업은 마감일을 비워 두었습니다. 합격을 보장하는 말도 쓰지 않습니다 — 선정은 기관의 평가로 정해집니다.</div>
+
+  <h3>2026-12-16 기준, 원문이 확인되는 소상공인 공고</h3>
+  <table>
+    <tr><th>공고</th><th>대상</th><th>신청기간·마감</th><th>원문</th></tr>
+    <tr>
+      <td>소상공인 경영안정 바우처 지원사업 시행 수정 공고<br><span class="small">중소벤처기업부 공고 제2026-673호 · 2026-12-15 · 사업자당 25만원 한도, 사용기한 2027-02-26</span></td>
+      <td>'25년 연 매출 0원 초과 1억 400만 원 미만이며 <b>영업 중인</b> 소상공인</td>
+      <td>예산 소진 시까지<br><b>접수 마감 2026-12-31(목) 18:00</b></td>
+      <td><a href="https://bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128398" rel="noopener" target="_blank">기업마당</a></td>
+    </tr>
+    <tr>
+      <td>2026년 소상공인 온라인쇼핑몰 판매지원 참여기업 추가 모집 공고<br><span class="small">2026-12-08 · 한국중소벤처기업유통원</span></td>
+      <td>「소상공인기본법」 제2조에 따른 소상공인</td>
+      <td>2026-12-04 ~ <b>2026-12-18</b></td>
+      <td><a href="https://bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128295" rel="noopener" target="_blank">기업마당</a></td>
+    </tr>
+    <tr>
+      <td>2026년 중소벤처기업부 소상공인 지원사업 통합 공고<br><span class="small">공고 제2025-652호 · 2025-12-29 · 7개 분야 26개 사업 1조 3,410억 원 규모, 세부사업은 추후 공고</span></td>
+      <td>예비창업자·소상공인·소공인·폐업 소상공인 (사업별 상이)</td>
+      <td>세부사업별 상이</td>
+      <td><a href="https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1064353&cbIdx=310" rel="noopener" target="_blank">중소벤처기업부</a></td>
+    </tr>
+  </table>
+  <p>표의 첫 두 공고는 <b>이미 사업자등록이 있고 영업 중인 가게</b>가 대상입니다. 2027년에 문을 열 예정이라면 지금은 낼 수 없습니다. 이 사실이 12월에 해야 할 일을 정해 줍니다 — 신청이 아니라 준비입니다.</p>
+
+  <h3>2027년 것을 기다리는 사업 (공고 전)</h3>
+  <table>
+    <tr><th>사업</th><th>2026-12-16에 확인한 상태</th><th>확인하는 곳</th></tr>
+    <tr>
+      <td>소상공인 정책자금 융자<br><span class="small">소상공인시장진흥공단</span></td>
+      <td>2027년 융자 공급 규모는 <b>4조 5,500억 원</b>으로 확정(2026-12-02 국회 의결, 중기부 보도자료). 다만 <b>자금별 금리·한도·접수일은 2027년 융자계획 공고에서 정해지며, 이 공고는 2026-12-16 기준 아직 게시되지 않았습니다.</b> 참고로 2026년 계획 공고는 2025년 12월 말에 기업마당에 올라왔습니다.</td>
+      <td><a href="https://www.bizinfo.go.kr/" rel="noopener" target="_blank">기업마당</a> · <a href="https://ols.semas.or.kr/" rel="noopener" target="_blank">소상공인정책자금</a></td>
+    </tr>
+    <tr>
+      <td>모두의 창업 프로젝트 (옛 신사업창업사관학교) 로컬 트랙<br><span class="small">예비창업자 대상 · 소상공인시장진흥공단</span></td>
+      <td>2026년 2차 모집은 2026-08-20 ~ <b>2026-09-17 16:00</b>에 끝났습니다(공고 제2026-511호). <b>2027년 모집 공고는 확인한 범위에서 아직 없습니다</b> — 일정·자격·지원금 모두 미정입니다.</td>
+      <td><a href="https://www.sbiz24.kr/" rel="noopener" target="_blank">소상공인24</a> · <a href="https://www.modoo.or.kr/" rel="noopener" target="_blank">모두의 창업</a></td>
+    </tr>
+  </table>
+  <p class="src">확인 방법: 기업마당 지원사업 공고 검색(2026-12-16)에서 2027년 항목을 등록일 순으로 확인, 중기부 공고 원문 확인. 공고는 수시로 추가·수정되니 신청 전 원문을 다시 여세요. 신청은 기관 누리집에서 직접 합니다. 수수료를 받고 대신 신청해 준다는 곳은 공고문의 문의처와 다릅니다.</p>
+
+  <h2>세금은 날짜만 적습니다</h2>
+  <div class="card">
+    <h3>부가가치세 신고·납부 기간 (국세청 기준)</h3>
+    <ul>
+      <li><b>개인 일반과세자</b> — 제1기(1.1~6.30) 7.1~7.25 / 제2기(7.1~12.31) 다음 해 1.1~1.25</li>
+      <li><b>간이과세자</b> — 1.1~12.31, 다음 해 1.1~1.25</li>
+    </ul>
+    <p class="small" style="margin:0">출처: <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7694&mi=2402" rel="noopener" target="_blank">국세청 신고납부기한</a> (2026-12-16 확인). 이 글은 세금 조언을 하지 않습니다. 과세 유형, 간이과세 해당 여부, 신고 방법은 사업장 관할 세무서나 세무사에게 확인하세요.</p>
+  </div>
+
+  <h2>계산기로 부족할 때 — 사업계획 파일</h2>
+  <p>무료 계산기는 <b>한 시점의 계산</b>에 강합니다. 그런데 지원사업·은행에 낼 계획서가 필요하거나, 세 숫자를 36개월 표로 늘려야 하거나, 보수·기본·상향 시나리오를 나란히 비교해야 한다면 엑셀 모델이 편합니다.</p>
+  <p><a href="../digital/">디지털 키트</a>의 <b>가게 사업계획 계산기(shop-planner, $29 / 약 39,000원)</b>는 이 세 숫자를 넣으면 36개월 현금흐름, 손익분기·회수기간, 1페이지 계획서 초안(한국어·영어)까지 한 파일로 나옵니다. HTML 파일 1개 + 사용법 PDF, 결제 후 즉시 다운로드입니다.</p>
+  <div class="cta" style="margin:6px 0 16px">
+    <a class="btn" href="https://janusphere2.gumroad.com/l/shop-planner?utm_source=guide_2027_startup&amp;utm_medium=store&amp;utm_campaign=2027_plan" rel="noopener" target="_blank">shop-planner 구매 — $29</a>
+    <a class="btn alt" href="../digital/">화면·구성 먼저 보기</a>
+  </div>
+  <p class="small">무료 계산기와 이 글만으로 충분하다면 사지 않으셔도 됩니다. 제출용 문서나 36개월 표가 필요할 때만 값어치가 있습니다. 사기 전에 <a href="../digital/">구성과 화면 미리보기</a>를 먼저 보세요. 이 파일은 지원사업 선정이나 대출을 보장하지 않습니다 — 계획을 숫자로 만드는 도구입니다.</p>
+
+  <h2>이 글의 기준과 한계</h2>
+  <ul>
+    <li>이 글은 일반적인 계산 방법과 공고 확인 결과를 정리한 정보이며, 세무·법률·투자 조언이 아닙니다.</li>
+    <li>지원사업 공고는 <b>2026-12-16에 확인한 원문</b>만 적었습니다. 이후 추가·수정·마감될 수 있으니 신청 전 원문을 다시 확인하세요.</li>
+    <li>확인된 공고가 없는 사업은 마감일을 적지 않았습니다. <b>예상 일정이나 합격 보장 문구는 넣지 않았습니다.</b></li>
+    <li>본문의 모든 금액(객단가·월세·보증금 이율·권리금·현금 보유액)은 계산을 보여 주기 위한 <b>가정값</b>이며 실제 시장 가격이 아닙니다.</li>
+    <li>업종 평균 객단가·평균 임대료처럼 <b>출처와 확인일이 없는 수치</b>는 넣지 않았습니다. 그런 숫자는 지역과 시점에 따라 크게 달라집니다.</li>
+  </ul>
+
+  <div class="card">
+    <h3>English summary</h3>
+    <p class="small" style="margin:0">Opening a shop in 2027? Fix three numbers before you apply for any government support program: (1) <b>customers per day</b> — estimate from foot traffic × a capture rate, seat count × turnover, and each sales channel, then plan on the lowest of the three; (2) <b>rent</b> — count rent, maintenance, the opportunity cost of the deposit, key-money amortisation and restoration reserve, then divide by trading days and customers to see the "rent per customer" inside your average spend; (3) <b>months of runway</b> — (cash − reserve) ÷ monthly net cash burn, computed <b>without</b> counting any grant, and compared against the payback period. A worked example on illustrative numbers: 12,000 KRW spend, 35% variable ratio, 3,000,000 KRW monthly fixed cost → break-even at about 15 customers a day over 26 trading days; rent per customer 4,100 KRW; 12 million KRW of cash lasts about 12 months at 10 customers a day and 4 months with no customers at all. Support programs: only announcements verified on 2026-12-16 are listed with source links and deadlines — the small-business stability voucher (deadline 2026-12-31 18:00, existing businesses only), an online-marketplace sales support intake (2026-12-18), and the 2026 integrated small-business program notice. No 2027 policy-fund lending notice and no 2027 "modoo startup" intake had been published as of that date, so no dates are given for them. VAT filing windows are quoted from the National Tax Service and nothing else on tax is offered. A free calculator is at <a href="https://janus1209-luke.github.io/store-calculator/" rel="noopener" target="_blank">store-calculator</a>.</p>
+  </div>
+
+  <p class="small">마지막 확인 2026-12-16 · GearPick 가이드 · <a href="index.html">가이드 목록</a> · <a href="../digital/">디지털 키트</a></p>
+</article>
+</main>
+<footer><div class="wrap">
+  <p>GearPick · <a href="../">전체 카테고리로</a> · <a href="../guides/">가이드</a> · <a href="../digital/">디지털 키트</a> · <a href="../#disclosure">제휴 고지</a></p>
+  <p>이 글에는 제휴 링크가 없습니다. 링크한 지원사업 공고는 각 기관의 공식 페이지입니다. 방문 통계를 위해 Google 애널리틱스를 사용합니다.</p>
+</div></footer>
+</body>
+</html>
