@@ -29,7 +29,11 @@
       "bad": [
         "캡슐 전용이라 원두를 직접 갈 수 없고, 잔당 캡슐값이 결국 커피값이 됩니다 — 원두 머신을 원하면 패스"
       ],
-      "whyNow": "다나와 최저가와의 차이가 3%대로 좁아졌습니다(8차 확인 때는 12%였습니다). 그래도 같은 색상 기준으로 쿠팡이 가장 낮고, 이 가격대에서 '한 버튼'은 카누 정도가 남았습니다."
+      "whyNow": "다나와 최저가와의 차이가 3%대로 좁아졌습니다(8차 확인 때는 12%였습니다). 그래도 같은 색상 기준으로 쿠팡이 가장 낮고, 이 가격대에서 '한 버튼'은 카누 정도가 남았습니다.",
+      "fitLink": {
+        "href": "../guides/heavy-food-to-door.html",
+        "label": "이 머신에 맞는 캡슐 보기"
+      }
     },
     "home-humidifier": {
       "verdict": "가습기 물통 씻고, 청정기 필터 갈고, 선풍기 꺼내는 일을 한 대로 줄입니다 — 가습·청정·선풍 3역할에 UV 자동세척, 쿠팡 843,260원. 다나와 최저 852,900원(172몰)보다 9,640원 낮습니다.",
@@ -117,7 +121,11 @@
     "home-roborock-s8-pro": {
       "bad": [
         "도크가 먼지비움 전용이라 걸레는 손으로 빨아 말려야 하고, 도크가 차지하는 자리도 따로 필요합니다"
-      ]
+      ],
+      "fitLink": {
+        "href": "../guides/right-refill-for-your-machine.html",
+        "label": "맞는 소모품 보기"
+      }
     },
     "home-xiaomi-h50-pro": {
       "bad": [
@@ -132,7 +140,11 @@
     "beauty-oralb-io3": {
       "bad": [
         "모드가 2가지뿐이고 완충에 16시간이 걸립니다 — 모드를 자주 바꾸거나 짧은 충전을 원하면 패스"
-      ]
+      ],
+      "fitLink": {
+        "href": "../guides/right-refill-for-your-machine.html",
+        "label": "맞는 소모품 보기"
+      }
     },
     "home-ninja-nj1001kr": {
       "bad": [
@@ -157,7 +169,11 @@
     "beauty-oralb-io5": {
       "bad": [
         "앱을 켜고 2분을 채워야 구역인식이 값을 합니다 — 앱을 안 켜는 사람에게는 iO3와 같아지고, 그 4천원이 남는 지출이 됩니다"
-      ]
+      ],
+      "fitLink": {
+        "href": "../guides/right-refill-for-your-machine.html",
+        "label": "맞는 소모품 보기"
+      }
     },
     "golf-golfbuddy-2s-pro": {
       "bad": [
@@ -198,7 +214,11 @@
     "beauty-oralb-io6": {
       "bad": [
         "같은 모터의 iO5보다 12만원 비쌉니다 — 모드 4개와 12일 사용이 그 차이를 정당화하는지부터 따져보세요. 완충도 16시간으로 느립니다"
-      ]
+      ],
+      "fitLink": {
+        "href": "../guides/right-refill-for-your-machine.html",
+        "label": "맞는 소모품 보기"
+      }
     },
     "camp-kovea-retro-mini": {
       "bad": [
@@ -230,12 +250,20 @@
     "home-dreame-l40s-pro-ultra": {
       "bad": [
         "스테이션이 자리를 차지하고 19,000Pa는 25,000Pa급보다 낮습니다 — 카펫이 많거나 집이 좁으면 패스"
-      ]
+      ],
+      "fitLink": {
+        "href": "../guides/right-refill-for-your-machine.html",
+        "label": "맞는 소모품 보기"
+      }
     },
     "home-dolce-gusto-genio-s": {
       "bad": [
         "우유 거품 기능이 없고(지니오S 터치부터) 캡슐은 네스카페 전용입니다 — 라떼를 기계로 만들려면 패스"
-      ]
+      ],
+      "fitLink": {
+        "href": "../guides/heavy-food-to-door.html",
+        "label": "이 머신에 맞는 캡슐 보기"
+      }
     },
     "tech-anc-headphones": {
       "coupangPrice": 448910,
@@ -261,7 +289,11 @@
         "소비전력 47W · 에너지효율 1등급",
         "390×390×750mm · 8.5kg · 필터 6~12개월",
         "보증: 소비자분쟁해결규정 · A/S 1544-5081"
-      ]
+      ],
+      "fitLink": {
+        "href": "../guides/right-refill-for-your-machine.html",
+        "label": "맞는 소모품 보기"
+      }
     },
     "power-ecoflow-delta3plus-kr": {
       "specs": [

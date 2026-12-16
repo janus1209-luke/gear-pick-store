@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- our own visits: open any page with ?noga=1 once. It sticks in localStorage and turns GA off on every page. -->
+<script>
+  try {
+    if (new URLSearchParams(location.search).get('noga') === '1') localStorage.setItem('noga', '1');
+    if (localStorage.getItem('noga') === '1') window['ga-disable-G-XSVJ68ZNSJ'] = true;
+  } catch (e) {}
+</script>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XSVJ68ZNSJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XSVJ68ZNSJ');
+</script>
+<!-- click events: buy_click · sample_open · coupang_click (same names as the free calculator) -->
+<script>
+  window.GP_PLACE = 'guide-seol-gift';
+  (function () {
+    function track(name, params) {
+      try { if (typeof gtag === 'function') gtag('event', name, params); } catch (e) {}
+    }
+    window.gpTrack = track;
+    function gumroadItem(href) {
+      var tail = String(href).split('/l/')[1] || '';
+      return tail.split('?')[0].split('/')[0] || String(href);
+    }
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (href.indexOf('gumroad.com') > -1) {
+        track('buy_click', { item: gumroadItem(href), place: window.GP_PLACE });
+        return;
+      }
+      if (/samples\/[^/]+\.pdf/i.test(href)) {
+        track('sample_open', { item: href.split('/').pop().split('?')[0], place: window.GP_PLACE });
+        return;
+      }
+      if (a.hasAttribute('data-affiliate-slot') || href.indexOf('link.coupang.com') > -1) {
+        track('coupang_click', { item: a.getAttribute('data-affiliate-slot') || 'coupang', place: window.GP_PLACE });
+      }
+    }, true);
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>5만 원 안쪽 설 선물, 고르는 시간 3분 — GearPick 가이드</title>
+<meta name="description" content="2027년 설 선물을 5만 원 안에서 고르는 법. 참치·햄 통조림 선물세트 2종 중 누구에게 무엇이 맞는지와 사지 말아야 할 경우를 적었습니다. 2027년 설날은 2월 7일. 가격 확인 2026-12-16.">
+<link rel="canonical" href="https://janus1209-luke.github.io/gear-pick-store/guides/seol-gift-under-50000.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="5만 원 안쪽 설 선물, 고르는 시간 3분">
+<meta property="og:description" content="2027년 설 선물을 5만 원 안에서 고르는 법. 통조림 선물세트 2종과 받는 분별 선택, 사지 말아야 할 경우. 가격 확인 2026-12-16.">
+<meta property="og:url" content="https://janus1209-luke.github.io/gear-pick-store/guides/seol-gift-under-50000.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"5만 원 안쪽 설 선물, 고르는 시간 3분","description":"2027년 설 선물을 5만 원 안에서 고르는 법. 참치·햄 통조림 선물세트 2종.","datePublished":"2026-12-16","dateModified":"2026-12-16","inLanguage":"ko","author":{"@type":"Organization","name":"GearPick"},"publisher":{"@type":"Organization","name":"GearPick"},"mainEntityOfPage":"https://janus1209-luke.github.io/gear-pick-store/guides/seol-gift-under-50000.html"}</script>
+<style>
+:root{--bg:#f7f6f1;--surface:#fff;--surface2:#efeee6;--ink:#111614;--soft:#59605b;--line:#dedbd0;--accent:#14603f;--accent-soft:#e2f1e9;--gold:#9a5b05;--gold-soft:#fdf0d0;--radius:16px;--max:1120px}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0f0d;--surface:#141a17;--surface2:#1c2420;--ink:#eef2ef;--soft:#9aa69f;--line:#2a342f;--accent:#45d39a;--accent-soft:#0f2a20;--gold:#f0b64a;--gold-soft:#2c2109}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;gap:18px;height:60px}
+.brand{font-weight:800;letter-spacing:-.02em;text-decoration:none;color:var(--ink);font-size:17px}
+.brand b{color:var(--accent)}
+.bar nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.bar nav a{font-size:13px;padding:6px 10px;border-radius:999px;text-decoration:none;color:var(--soft)}
+.bar nav a[aria-current]{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.top-disclosure{background:var(--gold-soft);border-bottom:1px solid color-mix(in srgb,var(--gold) 38%,transparent);font-size:12.5px;line-height:1.5;color:var(--ink)}
+.top-disclosure .wrap{padding-top:10px;padding-bottom:10px}
+.top-disclosure p{margin:0}
+article{max-width:780px;margin:0 auto;padding:36px 0 60px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 10px}
+h1{font-size:clamp(26px,4.2vw,38px);line-height:1.24;letter-spacing:-.03em;margin:0 0 14px}
+.lede{color:var(--soft);font-size:16.5px;margin:0 0 16px}
+.byline{font-size:12.5px;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:18px;margin:0 0 26px}
+h2{font-size:clamp(20px,2.6vw,25px);line-height:1.32;letter-spacing:-.02em;margin:38px 0 12px}
+h3{font-size:17px;margin:24px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:20px}
+li{margin:0 0 6px}
+.formula{background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0;font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.9;overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-size:13px;font-weight:700}
+td.num{text-align:right;font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+.tablewrap{overflow-x:auto;margin:16px 0 20px}
+.tablewrap table{margin:0;min-width:620px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:20px 0}
+.card h3{margin-top:0}
+.card .priceline{font-size:13.5px;color:var(--soft);margin:0 0 10px;border-bottom:1px dashed var(--line);padding-bottom:10px}
+.card .priceline b{color:var(--ink);font-size:16px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;background:var(--accent);color:#fff}
+.btn.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+@media (prefers-color-scheme:dark){.btn{color:#06130d}.btn.alt{color:var(--accent)}}
+.warn{border-left:3px solid var(--gold);background:var(--gold-soft);padding:12px 16px;border-radius:0 10px 10px 0;font-size:14px;margin:16px 0}
+.small{font-size:12.5px;color:var(--soft)}
+.yes{color:var(--accent);font-weight:700}
+.no{color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:12.5px;color:var(--soft)}
+footer a{color:var(--soft)}
+
+.prodnote{font-size:13px;color:var(--soft);margin:0 0 10px}
+.tagline{display:inline-block;font-size:11.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:999px;margin-left:6px}
+.cmp{font-size:12.5px;color:var(--soft);margin:0 0 8px}
+.disclosure-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:26px 0 0;font-size:13.5px;color:var(--soft)}
+.disclosure-box h3{margin:0 0 8px;font-size:15px;color:var(--ink)}
+.disclosure-box p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<div class="top-disclosure" role="note" aria-label="제휴 고지"><div class="wrap"><p><b>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b></p></div></div>
+<header class="bar"><div class="wrap bar-in">
+  <a class="brand" href="../">Gear<b>Pick</b></a>
+  <nav aria-label="카테고리"><a href="../tech/">테크·장비</a><a href="../home/">홈·리빙</a><a href="../beauty/">뷰티·건강</a><a href="../outdoor/">아웃도어·스포츠</a><a href="../digital/">디지털 키트</a><a href="../guides/">가이드</a></nav>
+</div></header>
+<main class="wrap">
+<article>
+  <p class="kicker">가이드 04 · 설 선물</p>
+  <h1>5만 원 안쪽 설 선물, 고르는 시간 3분</h1>
+  <p class="lede">2027년 설 선물을 5만 원 안에서 고르는 법입니다. 통조림 선물세트 <b>2종</b>만 남겼습니다. 모두 실온에 두는 음식이고, 로켓배송이며, 2027년 설날(2월 7일)부터 6개월 넘게 소비기한이 남은 것만 골랐습니다. 가격은 2026-12-16 확인값입니다.</p>
+  <p class="byline">GearPick 가이드 · 작성 2026-12-16 · 가격 확인 2026-12-16 · 약 3분 · 선물세트 2종</p>
+
+  <h2>받는 사람으로 고르세요</h2>
+  <table>
+    <tr><th>받는 분</th><th>고를 것</th><th>이유</th></tr>
+    <tr><td>밥을 해 드시는 집</td><td>참치·햄 통조림 세트</td><td>바로 반찬이 되고 오래 둘 수 있습니다</td></tr>
+    <tr><td>회사에서 나눠 주는 선물</td><td>2만 원대 동원참치 세트</td><td>받는 사람마다 차이가 나지 않습니다</td></tr>
+    <tr><td>부모님 댁·처가·시댁</td><td>3만 원대 스팸 세트</td><td>익숙한 햄 12캔이라 부담이 없습니다</td></tr>
+  </table>
+
+  <h2>1. 2만 원대 — 동원참치 M18호 + 부직포백 세트</h2>
+  <div class="card">
+    <h3>동원참치 M18호 + 부직포백 세트 <span class="tagline">85g × 18캔 · 1.53kg</span></h3>
+    <p class="priceline">쿠팡 <b>29,280원</b> · 2026-12-16 확인 · 로켓배송 · 후기 1,245 · 소비기한 2028-01-01 이후</p>
+    <p>여러 명에게 돌릴 때 부담이 적습니다. 같은 날 동원몰 표시가 42,900원보다 32% 낮습니다.</p>
+    <p class="small"><b>이럴 땐 사지 마세요</b> — 한 분께만 드리는 선물이라면 3만 원대가 덜 아쉽습니다.</p>
+    <p class="small">알레르기 — 포장의 성분 표시를 확인하세요(어류·대두).</p>
+    <div class="cta">
+      <a class="btn" href="https://link.coupang.com/a/jwrhLNg32X" data-affiliate-slot="seol-tuna-m18" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 29,280원에 보기 (2026-12-16)</a>
+    </div>
+  </div>
+
+  <h2>2. 3만 원대 — 스팸 6C호 선물세트</h2>
+  <div class="card">
+    <h3>스팸 6C호 선물세트 <span class="tagline">200g × 12캔 · 2.4kg</span></h3>
+    <p class="priceline">쿠팡 <b>34,280원</b> · 2026-12-16 확인 · 로켓배송 · 후기 3,444 · 소비기한 2029-03-01 이후</p>
+    <p>부모님 댁이나 처가·시댁에 들고 가기 무난합니다. 같은 날 에누리 최저 55,000원보다 20,720원 쌉니다.</p>
+    <p class="small"><b>이럴 땐 사지 마세요</b> — 짠 음식을 줄이는 분께는 양념하지 않은 참치 세트가 낫습니다.</p>
+    <p class="small">알레르기 — 포장의 성분 표시를 확인하세요(돼지고기·대두·밀·우유).</p>
+    <div class="cta">
+      <a class="btn" href="https://link.coupang.com/a/jwrjFg30N2" data-affiliate-slot="seol-spam-6c" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 34,280원에 보기 (2026-12-16)</a>
+    </div>
+  </div>
+
+  <h2>사기 전에 세 가지만 보세요</h2>
+  <ol>
+    <li><b>소비기한</b> — 설날부터 6개월 넘게 남았는지 봅니다. 이 글의 두 상품은 2028-01-01 이후, 2029-03-01 이후입니다.</li>
+    <li><b>도착 날짜</b> — 받는 분 집으로 바로 보낸다면 늦어도 1월 말에는 주문하세요. 설 직전에는 배송이 밀릴 수 있습니다.</li>
+    <li><b>여러 개 살 때</b> — 1개 값을 나눠 계산하세요. 5개 묶음이 항상 싸지는 않습니다.</li>
+  </ol>
+
+  <p>마트가 더 쌀 수도 있습니다. 이마트와 롯데마트는 12월 17일부터 설 선물 예약을 받습니다(예약 기간·할인은 각 마트 공지 확인). 10개 넘게 산다면 마트 예약 가격부터 비교하세요.</p>
+
+  <h2>이 글의 기준과 한계</h2>
+  <ul>
+    <li>가격은 <b>2026-12-16에 확인한 쿠팡 판매가</b>입니다. 쿠팡 상품 페이지는 이 작업 환경에서 차단(HTTP 403)되어 상품 정보 고시·가격추적 사이트·쿠팡 파트너스 콘솔 값으로 대조했습니다.</li>
+    <li>후기 수와 소비기한은 쿠팡 상품 정보 고시와 검색 색인·가격추적 사이트 수집본 기준입니다. 소비기한의 &ldquo;이후&rdquo; 표기는 입고 시점에 따라 달라질 수 있으니 주문 전 상품 정보에서 확인하세요.</li>
+    <li>실온 식품만 실었습니다. 냉장·냉동·신선식품, 술, 유리병 제품은 넣지 않았습니다. 효능 표현도 쓰지 않았습니다.</li>
+    <li><b>광천김 세트는 뺐습니다.</b> 캔당 가격이 다른 곳보다 16~27% 비싸서 실지 않았습니다. 더 싼 김을 찾으면 나중에 더합니다.</li>
+    <li>가격은 바뀝니다. 결제 전 쿠팡 상품 페이지에서 최종 가격과 소비기한을 확인하세요.</li>
+  </ul>
+
+  <div class="card">
+    <h3>English summary</h3>
+    <p class="small" style="margin:0">Two Lunar New Year (2027-02-07) gift sets under 50,000 KRW, both shelf-stable and delivered by Coupang Rocket: Dongwon tuna M18 set + non-woven bag (85 g × 18 cans, 1.53 kg) at 29,280 KRW, best-before 2028-01-01 or later; and Spam 6C gift set (200 g × 12 cans, 2.4 kg) at 34,280 KRW, best-before 2029-03-01 or later. Prices checked 2026-12-16. A dried-laverbased gift set was excluded because its per-can price was 16–27% higher than elsewhere. Allergy information: check the package label.</p>
+  </div>
+
+  <p class="small">함께 보기: <a href="heavy-food-to-door.html">무거운 건 문 앞까지 — 들고 오기 싫은 먹거리 4가지</a> · <a href="../daily/">생필품, 하나씩만 골랐습니다</a> · <a href="index.html">가이드 목록</a></p>
+  <div class="disclosure-box" id="disclosure">
+    <h3>제휴 고지</h3>
+    <p><b>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b></p>
+    <p>이 페이지의 상품 링크는 쿠팡 파트너스 제휴 링크입니다. 구매하시면 GearPick에 일정액의 수수료가 지급되며, 구매 가격은 달라지지 않습니다. 가격·후기·소비기한은 2026-12-16에 확인한 값이고, 가격은 바뀔 수 있습니다. 결제 전 쿠팡 상품 페이지에서 최종 가격과 옵션을 확인하세요.</p>
+  </div>
+
+</article>
+
+</main>
+<footer><div class="wrap">
+  <p>GearPick · <a href="../">전체 카테고리로</a> · <a href="../guides/">가이드</a> · <a href="../digital/">디지털 키트</a> · <a href="#disclosure">제휴 고지</a></p>
+  <p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  <p>방문 통계를 위해 Google 애널리틱스를 사용합니다.</p>
+</div></footer>
+</body>
+</html>

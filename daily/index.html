@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- our own visits: open any page with ?noga=1 once. It sticks in localStorage and turns GA off on every page. -->
+<script>
+  try {
+    if (new URLSearchParams(location.search).get('noga') === '1') localStorage.setItem('noga', '1');
+    if (localStorage.getItem('noga') === '1') window['ga-disable-G-XSVJ68ZNSJ'] = true;
+  } catch (e) {}
+</script>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XSVJ68ZNSJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XSVJ68ZNSJ');
+</script>
+<!-- click events: buy_click · sample_open · coupang_click (same names as the free calculator) -->
+<script>
+  window.GP_PLACE = 'daily';
+  (function () {
+    function track(name, params) {
+      try { if (typeof gtag === 'function') gtag('event', name, params); } catch (e) {}
+    }
+    window.gpTrack = track;
+    function gumroadItem(href) {
+      var tail = String(href).split('/l/')[1] || '';
+      return tail.split('?')[0].split('/')[0] || String(href);
+    }
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (href.indexOf('gumroad.com') > -1) {
+        track('buy_click', { item: gumroadItem(href), place: window.GP_PLACE });
+        return;
+      }
+      if (/samples\/[^/]+\.pdf/i.test(href)) {
+        track('sample_open', { item: href.split('/').pop().split('?')[0], place: window.GP_PLACE });
+        return;
+      }
+      if (a.hasAttribute('data-affiliate-slot') || href.indexOf('link.coupang.com') > -1) {
+        track('coupang_click', { item: a.getAttribute('data-affiliate-slot') || 'coupang', place: window.GP_PLACE });
+      }
+    }, true);
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>생필품, 하나씩만 골랐습니다 — GearPick</title>
+<meta name="description" content="휴지, 물티슈, 세제, 건전지까지 생필품을 종류마다 하나씩만 골랐습니다. 고른 기준과 1개 값, 확인한 날짜를 적었습니다. 가격 확인 2026-12-16.">
+<link rel="canonical" href="https://janus1209-luke.github.io/gear-pick-store/daily/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="생필품, 하나씩만 골랐습니다">
+<meta property="og:description" content="휴지·물티슈·세제·건전지까지 생필품을 종류마다 하나씩만. 고른 기준과 1개 값, 확인한 날짜. 가격 확인 2026-12-16.">
+<meta property="og:url" content="https://janus1209-luke.github.io/gear-pick-store/daily/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"생필품, 하나씩만 골랐습니다","description":"생필품을 종류마다 하나씩만 골라 1개 값과 확인 날짜를 적었습니다.","datePublished":"2026-12-16","dateModified":"2026-12-16","inLanguage":"ko","author":{"@type":"Organization","name":"GearPick"},"publisher":{"@type":"Organization","name":"GearPick"},"mainEntityOfPage":"https://janus1209-luke.github.io/gear-pick-store/daily/"}</script>
+<style>
+:root{--bg:#f7f6f1;--surface:#fff;--surface2:#efeee6;--ink:#111614;--soft:#59605b;--line:#dedbd0;--accent:#14603f;--accent-soft:#e2f1e9;--gold:#9a5b05;--gold-soft:#fdf0d0;--radius:16px;--max:1120px}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0f0d;--surface:#141a17;--surface2:#1c2420;--ink:#eef2ef;--soft:#9aa69f;--line:#2a342f;--accent:#45d39a;--accent-soft:#0f2a20;--gold:#f0b64a;--gold-soft:#2c2109}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;gap:18px;height:60px}
+.brand{font-weight:800;letter-spacing:-.02em;text-decoration:none;color:var(--ink);font-size:17px}
+.brand b{color:var(--accent)}
+.bar nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.bar nav a{font-size:13px;padding:6px 10px;border-radius:999px;text-decoration:none;color:var(--soft)}
+.bar nav a[aria-current]{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.top-disclosure{background:var(--gold-soft);border-bottom:1px solid color-mix(in srgb,var(--gold) 38%,transparent);font-size:12.5px;line-height:1.5;color:var(--ink)}
+.top-disclosure .wrap{padding-top:10px;padding-bottom:10px}
+.top-disclosure p{margin:0}
+article{max-width:780px;margin:0 auto;padding:36px 0 60px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 10px}
+h1{font-size:clamp(26px,4.2vw,38px);line-height:1.24;letter-spacing:-.03em;margin:0 0 14px}
+.lede{color:var(--soft);font-size:16.5px;margin:0 0 16px}
+.byline{font-size:12.5px;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:18px;margin:0 0 26px}
+h2{font-size:clamp(20px,2.6vw,25px);line-height:1.32;letter-spacing:-.02em;margin:38px 0 12px}
+h3{font-size:17px;margin:24px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:20px}
+li{margin:0 0 6px}
+.formula{background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0;font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.9;overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-size:13px;font-weight:700}
+td.num{text-align:right;font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+.tablewrap{overflow-x:auto;margin:16px 0 20px}
+.tablewrap table{margin:0;min-width:620px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:20px 0}
+.card h3{margin-top:0}
+.card .priceline{font-size:13.5px;color:var(--soft);margin:0 0 10px;border-bottom:1px dashed var(--line);padding-bottom:10px}
+.card .priceline b{color:var(--ink);font-size:16px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;background:var(--accent);color:#fff}
+.btn.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+@media (prefers-color-scheme:dark){.btn{color:#06130d}.btn.alt{color:var(--accent)}}
+.warn{border-left:3px solid var(--gold);background:var(--gold-soft);padding:12px 16px;border-radius:0 10px 10px 0;font-size:14px;margin:16px 0}
+.small{font-size:12.5px;color:var(--soft)}
+.yes{color:var(--accent);font-weight:700}
+.no{color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:12.5px;color:var(--soft)}
+footer a{color:var(--soft)}
+
+.prodnote{font-size:13px;color:var(--soft);margin:0 0 10px}
+.tagline{display:inline-block;font-size:11.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:999px;margin-left:6px}
+.cmp{font-size:12.5px;color:var(--soft);margin:0 0 8px}
+.disclosure-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:26px 0 0;font-size:13.5px;color:var(--soft)}
+.disclosure-box h3{margin:0 0 8px;font-size:15px;color:var(--ink)}
+.disclosure-box p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<div class="top-disclosure" role="note" aria-label="제휴 고지"><div class="wrap"><p><b>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b></p></div></div>
+<header class="bar"><div class="wrap bar-in">
+  <a class="brand" href="../">Gear<b>Pick</b></a>
+  <nav aria-label="카테고리"><a href="../tech/">테크·장비</a><a href="../home/">홈·리빙</a><a href="../beauty/">뷰티·건강</a><a href="../outdoor/">아웃도어·스포츠</a><a href="../digital/">디지털 키트</a><a href="../guides/">가이드</a></nav>
+</div></header>
+<main class="wrap">
+<article>
+  <p class="kicker">생필품 · Daily</p>
+  <h1>생필품, 하나씩만 골랐습니다</h1>
+  <p class="lede">물티슈 하나 사려고 30분 비교하지 마세요. 종류마다 하나만 골라 두었습니다. 기준은 세 가지입니다. 로켓배송이 되고, 후기가 많고, 1개 값이 쌉니다. 떨어진 것만 찾아서 시키세요.</p>
+  <p class="byline">GearPick · 작성 2026-12-16 · 가격 확인 2026-12-16 · 가격은 일주일에 한 번(월요일) 다시 확인합니다</p>
+
+  <div class="warn">
+    <b>고르는 기준</b> — 쿠팡 로켓배송 · 후기 1,000개 이상·별점 4.5 이상(없으면 300개까지) · 다른 곳 1곳 이상과 가격 비교 · 세제류는 식약처 표시(위생용품 세척제 또는 초록누리 신고 &lsquo;유효&rsquo;) 확인. 조건을 못 맞춘 종류는 억지로 채우지 않고 비워 두었습니다.
+  </div>
+
+  <h2>먼저 고른 생필품</h2>
+      <article class="card" data-kind="tissue">
+        <h3>가치생활 물에 잘 녹는 천연펄프 3겹 고급 롤화장지 <span class="tagline">40m × 30롤</span></h3>
+        <p class="priceline">쿠팡 <b>23,500원</b> · 1m 19.6원 · 2026-12-16 확인 · 로켓배송 · 후기 4.5 · 820</p>
+        <p>들고 오기 가장 번거로운 물건. 둘 곳이 좁으면 12롤로.</p>
+        <p class="cmp"><b>다른 곳과 비교</b> — 다른 곳에서 같은 상품을 찾지 못했습니다.</p>
+        <p class="prodnote">가치생활은 쿠팡 자체 상표(PB)라 다른 곳에서 같은 상품을 찾지 못했습니다. 소비기한·유통기한이 없는 품목입니다.</p>
+        <div class="cta"><a class="btn" href="https://link.coupang.com/a/jwsa6OtYRM" data-affiliate-slot="daily-tissue" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 23,500원에 보기 (2026-12-16)</a></div>
+      </article>
+      <article class="card" data-kind="wipes">
+        <h3>코멧 시그니처 아기물티슈 엠보싱 캡형 <span class="tagline">100매 × 10팩</span></h3>
+        <p class="priceline">쿠팡 <b>11,690원</b> · 1매 11.7원 (와우 9,990원 · 10.0원) · 2026-12-16 확인 · 로켓배송 · 후기 5.0 · 301,406</p>
+        <p>뚜껑 있는 것으로. 끝까지 마르지 않습니다.</p>
+        <p class="cmp"><b>다른 곳과 비교</b> — 다른 곳에서 같은 상품을 찾지 못했습니다.</p>
+        <p class="prodnote">코멧은 쿠팡 자체 상표(PB)라 다른 곳에서 같은 상품을 찾지 못했습니다. 피부에 좋다는 말은 쓰지 않습니다.</p>
+        <div class="cta"><a class="btn" href="https://link.coupang.com/a/jwsckjE7zM" data-affiliate-slot="daily-wipes" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 11,690원에 보기 (2026-12-16)</a></div>
+      </article>
+      <article class="card" data-kind="kitchen-towel">
+        <h3>코멧 깨끗한 천연펄프 2겹 키친타월 <span class="tagline">150매 × 8롤</span></h3>
+        <p class="priceline">쿠팡 <b>6,870원</b> · 1장 5.7원 · 2026-12-16 확인 · 로켓배송 · 후기 5.0 · 9,999+</p>
+        <p>걸이가 있으면 롤형, 없으면 뽑아 쓰는 형태.</p>
+        <p class="cmp"><b>다른 곳과 비교</b> — 다른 곳에서 같은 상품을 찾지 못했습니다.</p>
+        <p class="prodnote">코멧은 쿠팡 자체 상표(PB)라 다른 곳에서 같은 상품을 찾지 못했습니다.</p>
+        <div class="cta"><a class="btn" href="https://link.coupang.com/a/jwsdt8ZnYO" data-affiliate-slot="daily-kitchen-towel" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 6,870원에 보기 (2026-12-16)</a></div>
+      </article>
+      <article class="card" data-kind="dish-soap">
+        <h3>살림백서 구연산 담은 주방세제 알로에베라향 <span class="tagline">4L × 2개</span></h3>
+        <p class="priceline">쿠팡 <b>16,650원</b> · 100ml 208원 · 2026-12-16 확인 · 로켓배송 · 후기 4.7 · 6,420</p>
+        <p>큰 통을 사서 작은 병에 덜어 쓰면 한동안 안 사도 됩니다.</p>
+        <p class="cmp"><b>다른 곳과 비교</b> — 다른 곳에서 같은 구성(4L×2)을 찾지 못했습니다.</p>
+        <p class="prodnote">위생용품(식약처 위생용품 품목제조보고: 과일·채소용 세척제 = 1종, 제조 제이엔케이코스, 2025-09-03) 확인. 쿠팡 상품정보 고시 인증/허가 항목도 &ldquo;위생용품&rdquo;입니다.</p>
+        <div class="cta"><a class="btn" href="https://link.coupang.com/a/jwsjXWb0iO" data-affiliate-slot="daily-dish-soap" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 16,650원에 보기 (2026-12-16)</a></div>
+      </article>
+      <article class="card" data-kind="dishwasher-tablet">
+        <h3>피니시 파워큐브 식기세척기용 세제 <span class="tagline">52정 · 260g</span></h3>
+        <p class="priceline">쿠팡 <b>7,620원</b> · 1정 146.5원 · 2026-12-16 확인 · 로켓배송 · 후기 1,603</p>
+        <p>한 알이면 끝. 아이 손이 닿지 않는 곳에 두세요. 일반 주방세제를 대신 넣으면 거품이 넘칩니다.</p>
+        <p class="cmp"><b>다른 곳과 비교</b> — 에누리 최저 16,400원(피니시 60정 기준, 1정 273원)보다 1정 값이 쌉니다.</p>
+        <p class="prodnote">위생용품(식약처 표시: 식품용 기구·용기용 세척제 = 2종) 확인. 표준 사용량은 소형 탁상용 1정, 표준형 2~3정입니다(제품 표시). 초록누리 생활화학제품 신고번호는 이 제품에 쓰지 않습니다.</p>
+        <div class="cta"><a class="btn" href="https://link.coupang.com/a/jwsQyZaOOa" data-affiliate-slot="daily-dishwasher-tablet" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 7,620원에 보기 (2026-12-16)</a></div>
+      </article>
+      <article class="card" data-kind="recycling-bag">
+        <h3>탐사 분리수거 쓰레기봉투 평판 투명 <span class="tagline">20L × 200매</span></h3>
+        <p class="priceline">쿠팡 <b>7,560원</b> · 1매 37.8원 · 2026-12-16 확인 · 로켓배송 · 후기 8,229</p>
+        <p>종량제 봉투가 아닙니다. 재활용품을 모을 때 씁니다.</p>
+        <p class="cmp"><b>다른 곳과 비교</b> — 에누리 최저 14,200원(동일 20L·200매)보다 47% 저렴합니다.</p>
+        <p class="prodnote">탐사는 쿠팡 자체 상표(PB)입니다.</p>
+        <div class="cta"><a class="btn" href="https://link.coupang.com/a/jwsewtrzWu" data-affiliate-slot="daily-recycling-bag" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 7,560원에 보기 (2026-12-16)</a></div>
+      </article>
+      <article class="card" data-kind="battery">
+        <h3>벡셀 베이직 알카라인 AA 24 + AAA 24 콤보팩 <span class="tagline">48개</span></h3>
+        <p class="priceline">쿠팡 <b>18,490원</b> · 1개 385원 · 2026-12-16 확인 · 로켓배송 · 후기 5.0 · 20,349</p>
+        <p>리모컨은 대개 AAA, 시계와 장난감은 AA. 뚜껑을 먼저 열어 보세요.</p>
+        <p class="cmp"><b>다른 곳과 비교</b> — 에누리 최저 20,600원(동일 콤보)보다 2,110원 저렴합니다.</p>
+        <p class="prodnote">일회용 알카라인 건전지입니다. 충전지는 싣지 않았습니다.</p>
+        <div class="cta"><a class="btn" href="https://link.coupang.com/a/jwsfuAXwKy" data-affiliate-slot="daily-battery" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 18,490원에 보기 (2026-12-16)</a></div>
+      </article>
+
+  <h2>이어서 고른 생필품</h2>
+      <article class="card" data-kind="softener">
+        <h3>피죤 레귤러 섬유유연제 핑크로즈 본품 <span class="tagline">3L</span></h3>
+        <p class="priceline">쿠팡 <b>5,120원</b> · 100ml 171원 · 2026-12-16 확인 · 로켓배송 · 후기 5.0 · 233,062</p>
+        <p>수건에는 적게 쓰세요. 물을 덜 빨아들입니다.</p>
+        <p class="cmp"><b>다른 곳과 비교</b> — 옥션 3,710원 + 배송 3,000원 = 6,710원(다나와 기준)보다 1,590원 저렴합니다.</p>
+        <p class="prodnote">초록누리 신고 EB23-05-0071(&ldquo;피죤 강력탈취 섬유유연제 핑크로즈&rdquo;) &lsquo;유효&rsquo;, 유효기간 2029-05-25. 쿠팡 상품정보 고시가 리뉴얼 전(피죤 핑크로즈_에이·EB22-05-0079)과 리뉴얼 후(강력탈취 섬유유연제 핑크로즈·EB23-05-0071)를 같은 제품으로 안내합니다.</p>
+        <div class="cta"><a class="btn" href="https://link.coupang.com/a/jwsl8PxIZg" data-affiliate-slot="daily-softener" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 5,120원에 보기 (2026-12-16)</a></div>
+      </article>
+      <article class="card" data-kind="handwash">
+        <h3>도브 포밍 핸드워시 딥 모이스처 리필 <span class="tagline">430ml × 2</span></h3>
+        <p class="priceline">쿠팡 <b>8,220원</b> · 100ml 956원 · 2026-12-16 확인 · 로켓배송 · 후기 1,037</p>
+        <p>쓰던 통과 같은 제품의 리필로.</p>
+        <p class="cmp"><b>다른 곳과 비교</b> — 같은 라인(딥 모이스처)은 8,020원 + 배송 3,000원 = 11,020원(위드롬)보다 2,800원 저렴합니다. 다른 라인(딥너리싱) 무료배송 최저 8,060원과는 160원 차이입니다.</p>
+        <p class="prodnote">피부에 좋다는 말은 쓰지 않습니다.</p>
+        <div class="cta"><a class="btn" href="https://link.coupang.com/a/jwsojX1DlA" data-affiliate-slot="daily-handwash" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 8,220원에 보기 (2026-12-16)</a></div>
+      </article>
+      <article class="card" data-kind="scrubber">
+        <h3>코멧 양면 버블 스펀지 수세미 핑크 <span class="tagline">10개입 · 1개</span></h3>
+        <p class="priceline">쿠팡 <b>4,290원</b> · 1개 429원 · 2026-12-16 확인 · 로켓배송 · 후기 4.5 · 16,922</p>
+        <p>한 달에 한 번 바꾼다고 생각하고 묶음으로.</p>
+        <p class="cmp"><b>다른 곳과 비교</b> — 다른 곳에서 같은 상품을 찾지 못했습니다.</p>
+        <p class="prodnote">코멧은 쿠팡 자체 상표(PB)라 다른 곳에서 같은 상품을 찾지 못했습니다.</p>
+        <div class="cta"><a class="btn" href="https://link.coupang.com/a/jwso6xM7cy" data-affiliate-slot="daily-scrubber" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 4,290원에 보기 (2026-12-16)</a></div>
+      </article>
+      <article class="card" data-kind="gloves">
+        <h3>코멧 손이 편한 위생장갑 <span class="tagline">500매</span></h3>
+        <p class="priceline">쿠팡 <b>4,990원</b> · 1매 10.0원 · 2026-12-16 확인 · 로켓배송 · 후기 4.5 · 9,999+</p>
+        <p>비닐이 손에서 겉돌면 라텍스나 니트릴로. 라텍스 알레르기가 있으면 니트릴로.</p>
+        <p class="cmp"><b>다른 곳과 비교</b> — 다른 곳에서 같은 상품을 찾지 못했습니다.</p>
+        <p class="prodnote">코멧은 쿠팡 자체 상표(PB)라 다른 곳에서 같은 상품을 찾지 못했습니다.</p>
+        <div class="cta"><a class="btn" href="https://link.coupang.com/a/jwsqgglrNc" data-affiliate-slot="daily-gloves" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 4,990원에 보기 (2026-12-16)</a></div>
+      </article>
+      <article class="card" data-kind="drain-strainer">
+        <h3>올데이키친 싱크대 거름망 <span class="tagline">500개</span></h3>
+        <p class="priceline">쿠팡 <b>5,000원</b> · 1개 10원 · 2026-12-16 확인 · 로켓배송 · 후기 4.6 · 4,095~5,150</p>
+        <p>우리 집 배수구 지름부터 재 보세요.</p>
+        <p class="cmp"><b>다른 곳과 비교</b> — 다른 곳에서 같은 상품을 찾지 못했습니다.</p>
+        <p class="prodnote">다른 곳에서 같은 상품을 찾지 못했습니다.</p>
+        <div class="cta"><a class="btn" href="https://link.coupang.com/a/jwsr3JlCY8" data-affiliate-slot="daily-drain-strainer" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 5,000원에 보기 (2026-12-16)</a></div>
+      </article>
+      <article class="card" data-kind="dust-cloth">
+        <h3>크린아이 먼지종결자 정전기청소포 표준형 <span class="tagline">60매 × 4</span></h3>
+        <p class="priceline">쿠팡 <b>12,490원</b> · 1장 52원 · 2026-12-16 확인 · 로켓배송 · 후기 4.5 · 582</p>
+        <p>쓰던 밀대에 맞는 크기인지 확인하세요.</p>
+        <p class="cmp"><b>다른 곳과 비교</b> — 에누리 8,455원 + 배송 3,000원 = 11,455원(180매, 1장 63.6원)보다 1장 값이 쌉니다.</p>
+        <p class="prodnote">60매×4 구성 기준입니다.</p>
+        <div class="cta"><a class="btn" href="https://link.coupang.com/a/jwstfQBkqq" data-affiliate-slot="daily-dust-cloth" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 12,490원에 보기 (2026-12-16)</a></div>
+      </article>
+      <article class="card" data-kind="dehumidifier">
+        <h3>물먹는하마 습기제거제 옷장용 <span class="tagline">300g × 16</span></h3>
+        <p class="priceline">쿠팡 <b>21,840원</b> · 1개 1,365원 · 2026-12-16 확인 · 로켓배송 · 후기 5.0 · 90,980</p>
+        <p>물이 차면 바꿀 때입니다. 쏟아지면 옷감이 상하니 세워 두세요.</p>
+        <p class="cmp"><b>다른 곳과 비교</b> — 옥션 19,790원 + 배송 3,000원 = 22,790원(다나와 기준)보다 약 950원 저렴합니다.</p>
+        <p class="prodnote">옷장용 제습제입니다.</p>
+        <div class="cta"><a class="btn" href="https://link.coupang.com/a/jwsyfG6lIi" data-affiliate-slot="daily-dehumidifier" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 21,840원에 보기 (2026-12-16)</a></div>
+      </article>
+
+  <h2>이번에 비워 둔 자리</h2>
+  <ul>
+    <li><b>액체 세탁세제</b> — 허글리 초고농축 액상 세탁세제 코튼캔디 3L×3은 초록누리 신고(FB21-03-0840) 유효를 확인했지만, 같은 구성이 G마켓에서 27,710원으로 쿠팡(27,900원)보다 190원 쌉니다. 다른 곳보다 비싸면 싣지 않습니다.</li>
+    <li><b>핫팩</b> — 히트템 바루는 쿠팡에서 파는 곳이 판매자배송(로켓배송 아님)이라 싣지 않았습니다.</li>
+    <li><b>갑티슈</b> — 예비 후보 티슈공방 소프트 미용티슈(10,900원·로켓배송)는 후기 수를 확인하지 못해 보류했습니다.</li>
+    <li><b>지퍼백</b> — 쉐프 대형 지퍼백은 쿠팡 상품 번호를 확인하지 못해 시험하지 못했습니다.</li>
+  </ul>
+
+  <p>여기서 고른 것이 맞지 않으면 쿠팡 상품 페이지의 후기를 낮은 별점부터 보세요. 우리 설명보다 정확합니다.</p>
+
+  <h2>이 페이지의 기준과 한계</h2>
+  <ul>
+    <li>가격·후기·로켓 여부는 <b>2026-12-16에 확인한 값</b>입니다. 쿠팡 상품 페이지는 이 작업 환경에서 차단(HTTP 403)되어 상품 정보 고시·가격추적 사이트·쿠팡 파트너스 콘솔 값으로 대조했습니다.</li>
+    <li>가격은 <b>일주일에 한 번(월요일)</b> 다시 확인합니다. 확인한 날짜는 모든 가격 옆에 적었습니다. 가격은 바뀔 수 있고, 결제 전 쿠팡 상품 페이지가 기준입니다.</li>
+    <li>코멧·탐사·가치생활처럼 쿠팡 자체 상표(PB)라 다른 곳에서 같은 상품을 찾지 못한 것은 &ldquo;최저가&rdquo;라고 쓰지 않고 <b>&ldquo;다른 곳에서 같은 상품을 찾지 못했습니다&rdquo;</b>라고 적었습니다.</li>
+    <li>세제류는 식약처 표시를 확인했습니다. 주방세제·식기세척기 세제는 <b>위생용품(세척제)</b>이고, 초록누리(안전확인대상 생활화학제품) 조회 대상이 아닙니다.</li>
+    <li>&ldquo;99.9% 살균&rdquo;, &ldquo;무독성&rdquo;, &ldquo;친환경&rdquo;, &ldquo;피부에 좋다&rdquo; 같은 말은 쓰지 않았습니다.</li>
+  </ul>
+
+  <div class="card">
+    <h3>English summary</h3>
+    <p class="small" style="margin:0">One pick per household category — tissues, kitchen towels, dish soap, dishwasher tablets, recycling bags, batteries, fabric softener, hand-wash refill, scrubbers, gloves, drain strainers, dust cloths and dehumidifier packs. Every price shows the date checked (2026-12-16); Rocket delivery and review counts are noted; where the product is Coupang&rsquo;s own brand and no other seller carries the same item, the page says so instead of claiming a lowest price. Dish soap and dishwasher tablets are listed as sanitary products (detergent) under Korea&rsquo;s food-safety labelling, not as registered household chemical products. Empty slots (liquid laundry detergent, hand warmers, box tissues, zipper bags) are left unpublished rather than filled with a weaker pick.</p>
+  </div>
+
+  <p class="small">함께 보기: <a href="../guides/heavy-food-to-door.html">무거운 건 문 앞까지 — 문 앞 식품 4가지</a> · <a href="../guides/right-refill-for-your-machine.html">내 기계에 맞는 소모품</a> · <a href="../guides/">가이드 목록</a></p>
+  <div class="disclosure-box" id="disclosure">
+    <h3>제휴 고지</h3>
+    <p><b>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b></p>
+    <p>이 페이지의 상품 링크는 쿠팡 파트너스 제휴 링크입니다. 구매하시면 GearPick에 일정액의 수수료가 지급되며, 구매 가격은 달라지지 않습니다. 가격·후기·소비기한은 2026-12-16에 확인한 값이고, 가격은 바뀔 수 있습니다. 결제 전 쿠팡 상품 페이지에서 최종 가격과 옵션을 확인하세요.</p>
+  </div>
+
+</article>
+
+</main>
+<footer><div class="wrap">
+  <p>GearPick · <a href="../">전체 카테고리로</a> · <a href="../guides/">가이드</a> · <a href="../digital/">디지털 키트</a> · <a href="./#disclosure">제휴 고지</a></p>
+  <p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  <p>방문 통계를 위해 Google 애널리틱스를 사용합니다.</p>
+</div></footer>
+</body>
+</html>

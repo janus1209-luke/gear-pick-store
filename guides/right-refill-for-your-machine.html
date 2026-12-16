@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- our own visits: open any page with ?noga=1 once. It sticks in localStorage and turns GA off on every page. -->
+<script>
+  try {
+    if (new URLSearchParams(location.search).get('noga') === '1') localStorage.setItem('noga', '1');
+    if (localStorage.getItem('noga') === '1') window['ga-disable-G-XSVJ68ZNSJ'] = true;
+  } catch (e) {}
+</script>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XSVJ68ZNSJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XSVJ68ZNSJ');
+</script>
+<!-- click events: buy_click · sample_open · coupang_click (same names as the free calculator) -->
+<script>
+  window.GP_PLACE = 'guide-refill-consumables';
+  (function () {
+    function track(name, params) {
+      try { if (typeof gtag === 'function') gtag('event', name, params); } catch (e) {}
+    }
+    window.gpTrack = track;
+    function gumroadItem(href) {
+      var tail = String(href).split('/l/')[1] || '';
+      return tail.split('?')[0].split('/')[0] || String(href);
+    }
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (href.indexOf('gumroad.com') > -1) {
+        track('buy_click', { item: gumroadItem(href), place: window.GP_PLACE });
+        return;
+      }
+      if (/samples\/[^/]+\.pdf/i.test(href)) {
+        track('sample_open', { item: href.split('/').pop().split('?')[0], place: window.GP_PLACE });
+        return;
+      }
+      if (a.hasAttribute('data-affiliate-slot') || href.indexOf('link.coupang.com') > -1) {
+        track('coupang_click', { item: a.getAttribute('data-affiliate-slot') || 'coupang', place: window.GP_PLACE });
+      }
+    }, true);
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>내 기계에 맞는 소모품, 다시 찾지 않게 — 오랄비 iO 칫솔모·카누 바리스타 캡슐 — GearPick 가이드</title>
+<meta name="description" content="오랄비 iO3·iO5·iO6 칫솔모와 카누 바리스타 머신 전용 캡슐 2종. 모델을 확인한 소모품만 가격·확인일과 함께 모았습니다. 가격 확인 2026-12-16.">
+<link rel="canonical" href="https://janus1209-luke.github.io/gear-pick-store/guides/right-refill-for-your-machine.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="내 기계에 맞는 소모품, 다시 찾지 않게">
+<meta property="og:description" content="오랄비 iO 칫솔모, 카누 바리스타 머신 전용 캡슐 2종. 모델 번호를 확인한 소모품만. 가격 확인 2026-12-16.">
+<meta property="og:url" content="https://janus1209-luke.github.io/gear-pick-store/guides/right-refill-for-your-machine.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"내 기계에 맞는 소모품, 다시 찾지 않게","description":"오랄비 iO 칫솔모와 카누 바리스타 머신 전용 캡슐 2종, 모델을 확인한 소모품만.","datePublished":"2026-12-16","dateModified":"2026-12-16","inLanguage":"ko","author":{"@type":"Organization","name":"GearPick"},"publisher":{"@type":"Organization","name":"GearPick"},"mainEntityOfPage":"https://janus1209-luke.github.io/gear-pick-store/guides/right-refill-for-your-machine.html"}</script>
+<style>
+:root{--bg:#f7f6f1;--surface:#fff;--surface2:#efeee6;--ink:#111614;--soft:#59605b;--line:#dedbd0;--accent:#14603f;--accent-soft:#e2f1e9;--gold:#9a5b05;--gold-soft:#fdf0d0;--radius:16px;--max:1120px}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0f0d;--surface:#141a17;--surface2:#1c2420;--ink:#eef2ef;--soft:#9aa69f;--line:#2a342f;--accent:#45d39a;--accent-soft:#0f2a20;--gold:#f0b64a;--gold-soft:#2c2109}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;gap:18px;height:60px}
+.brand{font-weight:800;letter-spacing:-.02em;text-decoration:none;color:var(--ink);font-size:17px}
+.brand b{color:var(--accent)}
+.bar nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.bar nav a{font-size:13px;padding:6px 10px;border-radius:999px;text-decoration:none;color:var(--soft)}
+.bar nav a[aria-current]{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.top-disclosure{background:var(--gold-soft);border-bottom:1px solid color-mix(in srgb,var(--gold) 38%,transparent);font-size:12.5px;line-height:1.5;color:var(--ink)}
+.top-disclosure .wrap{padding-top:10px;padding-bottom:10px}
+.top-disclosure p{margin:0}
+article{max-width:780px;margin:0 auto;padding:36px 0 60px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 10px}
+h1{font-size:clamp(26px,4.2vw,38px);line-height:1.24;letter-spacing:-.03em;margin:0 0 14px}
+.lede{color:var(--soft);font-size:16.5px;margin:0 0 16px}
+.byline{font-size:12.5px;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:18px;margin:0 0 26px}
+h2{font-size:clamp(20px,2.6vw,25px);line-height:1.32;letter-spacing:-.02em;margin:38px 0 12px}
+h3{font-size:17px;margin:24px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:20px}
+li{margin:0 0 6px}
+.formula{background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0;font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.9;overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-size:13px;font-weight:700}
+td.num{text-align:right;font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+.tablewrap{overflow-x:auto;margin:16px 0 20px}
+.tablewrap table{margin:0;min-width:620px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:20px 0}
+.card h3{margin-top:0}
+.card .priceline{font-size:13.5px;color:var(--soft);margin:0 0 10px;border-bottom:1px dashed var(--line);padding-bottom:10px}
+.card .priceline b{color:var(--ink);font-size:16px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;background:var(--accent);color:#fff}
+.btn.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+@media (prefers-color-scheme:dark){.btn{color:#06130d}.btn.alt{color:var(--accent)}}
+.warn{border-left:3px solid var(--gold);background:var(--gold-soft);padding:12px 16px;border-radius:0 10px 10px 0;font-size:14px;margin:16px 0}
+.small{font-size:12.5px;color:var(--soft)}
+.yes{color:var(--accent);font-weight:700}
+.no{color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:12.5px;color:var(--soft)}
+footer a{color:var(--soft)}
+
+.prodnote{font-size:13px;color:var(--soft);margin:0 0 10px}
+.tagline{display:inline-block;font-size:11.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:999px;margin-left:6px}
+.cmp{font-size:12.5px;color:var(--soft);margin:0 0 8px}
+.disclosure-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:26px 0 0;font-size:13.5px;color:var(--soft)}
+.disclosure-box h3{margin:0 0 8px;font-size:15px;color:var(--ink)}
+.disclosure-box p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<div class="top-disclosure" role="note" aria-label="제휴 고지"><div class="wrap"><p><b>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b></p></div></div>
+<header class="bar"><div class="wrap bar-in">
+  <a class="brand" href="../">Gear<b>Pick</b></a>
+  <nav aria-label="카테고리"><a href="../tech/">테크·장비</a><a href="../home/">홈·리빙</a><a href="../beauty/">뷰티·건강</a><a href="../outdoor/">아웃도어·스포츠</a><a href="../digital/">디지털 키트</a><a href="../guides/">가이드</a></nav>
+</div></header>
+<main class="wrap">
+<article>
+  <p class="kicker">가이드 06 · 내 기계에 맞는 소모품</p>
+  <h1>내 기계에 맞는 소모품, 다시 찾지 않게</h1>
+  <p class="lede">소모품은 싼 것을 찾다가 안 맞는 것을 사는 일이 가장 아깝습니다. 이 글에는 모델을 확인한 <b>오랄비 iO 칫솔모</b>와 <b>카누 바리스타 머신 전용 캡슐 2종</b>만 실었습니다. 즐겨찾기에 두고 떨어질 때 다시 열어 보세요. 가격은 2026-12-16 확인값입니다.</p>
+  <p class="byline">GearPick 가이드 · 작성 2026-12-16 · 가격 확인 2026-12-16 · 약 5분 · 소모품 3종</p>
+
+  <h2>먼저 모델 번호를 보세요</h2>
+  <table>
+    <tr><th>기계</th><th>모델 번호가 있는 곳</th></tr>
+    <tr><td>전동칫솔</td><td>손잡이 바닥이나 충전기 바닥</td></tr>
+    <tr><td>로봇청소기</td><td>본체를 뒤집은 바닥 스티커, 또는 앱의 기기 정보</td></tr>
+    <tr><td>공기청정기</td><td>뒷면이나 필터 덮개 안쪽 스티커</td></tr>
+    <tr><td>캡슐커피머신</td><td>본체 앞면의 제품 이름. &ldquo;카누 바리스타&rdquo;인지 &ldquo;돌체구스토&rdquo;인지 확인</td></tr>
+  </table>
+
+  <h2>1. 오랄비 iO 칫솔모 4개</h2>
+  <div class="card">
+    <h3>오랄비 정품 iO 얼티밋클린 전동칫솔 리필모 블랙 4개 <span class="tagline">iO3 · iO5 · iO6용</span></h3>
+    <p class="priceline">쿠팡 <b>33,830원</b> · 1개 8,458원 · 2026-12-16 확인 · 로켓배송 · 후기 5.0 · 1,081~2,249개</p>
+    <p>iO3·iO5·iO6 손잡이에 맞는 오랄비 정품 리필모입니다(제조사 안내 확인). 에누리 최저 43,270원(4개입)보다 21.8% 쌉니다.</p>
+    <p class="small">iO 손잡이에는 iO 칫솔모만 들어갑니다. 예전 오랄비 동그란 칫솔모는 맞지 않습니다.</p>
+    <p class="small"><b>이럴 땐 사지 마세요</b> — 손잡이에 iO라고 적혀 있지 않다면 다른 칫솔모를 골라야 합니다.</p>
+    <div class="cta"><a class="btn" href="https://link.coupang.com/a/jwszj7t8lU" data-affiliate-slot="refill-oralb-io" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 33,830원에 보기 (2026-12-16)</a></div>
+  </div>
+
+  <h2>2. 카누 바리스타 머신 전용 캡슐 — 딥포레스트 20캡슐</h2>
+  <div class="card">
+    <h3>카누 바리스타 머신 전용 캡슐커피 딥포레스트 9.5g×10입×2 <span class="tagline">20캡슐</span></h3>
+    <p class="priceline">쿠팡 <b>14,720원</b> · 1캡슐 736원 · 2026-12-16 확인 · 로켓배송 · 후기 9,613</p>
+    <p>카누 바리스타 머신 전용 캡슐입니다. 에누리 기준 롯데ON 20캡슐 18,900원보다 22% 쌉니다.</p>
+    <p class="small"><b>이럴 땐 사지 마세요</b> — 머신이 카누 바리스타가 아니면 들어가지 않습니다. &ldquo;돌체구스토 호환&rdquo;, &ldquo;네스프레소 호환&rdquo; 캡슐은 다른 머신용입니다.</p>
+    <p class="small"><b>소비기한은 주문 전 상품 정보에서 확인하세요.</b></p>
+    <div class="cta"><a class="btn" href="https://link.coupang.com/a/jwsBft5VBY" data-affiliate-slot="refill-kanu-deepforest" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 14,720원에 보기 (2026-12-16)</a></div>
+  </div>
+
+  <h2>3. 카누 바리스타 머신 전용 캡슐 — 프라우드오션 40캡슐</h2>
+  <div class="card">
+    <h3>카누 바리스타 머신 전용 캡슐커피 프라우드오션 9.5g×10입×4 <span class="tagline">40캡슐 · 380g</span></h3>
+    <p class="priceline">쿠팡 <b>27,940원</b> · 1캡슐 699원 · 2026-12-16 확인 · 로켓배송 · 후기 6,598</p>
+    <p>진한 맛 하나로 40잔입니다. 다나와 최저 30,090원(167몰)보다 쌉니다.</p>
+    <p class="small"><b>이럴 땐 사지 마세요</b> — 여러 맛을 번갈아 마시고 싶다면 딥포레스트 20캡슐이나 다른 구성을 고르세요.</p>
+    <p class="small"><b>소비기한은 주문 전 상품 정보에서 확인하세요.</b></p>
+    <div class="cta"><a class="btn" href="https://link.coupang.com/a/jwrBBLHOa4" data-affiliate-slot="refill-kanu-brista" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 27,940원에 보기 (2026-12-16)</a></div>
+  </div>
+
+  <h2>지금은 비워 둔 자리</h2>
+  <div class="warn">
+    정품 번호를 확인하지 못한 세 자리는 <b>싣지 않았습니다</b>: ① 위닉스 타워 프라임 APRM833 필터(정품 CAF-N0S4) ② 로보락 S8 Pro 먼지봉투 ③ 드리미 L40s Pro Ultra 먼지봉투. 쿠팡에서 정품 상품 페이지를 확인한 뒤 이 글에 더합니다. 호환 필터·비정품은 싣지 않습니다.
+  </div>
+
+  <h2>값을 비교할 때</h2>
+  <p>상자 값이 아니라 <b>1장, 1개, 1캡슐 값</b>으로 보세요. 같은 이름이어도 몇 개가 들었는지가 다릅니다. 위 가격은 모두 2026-12-16에 확인한 쿠팡 판매가이고, 쿠팡 상품 페이지는 이 작업 환경에서 차단(HTTP 403)되어 가격추적 사이트·쿠팡 파트너스 콘솔 값으로 대조했습니다.</p>
+
+  <div class="card">
+    <h3>English summary</h3>
+    <p class="small" style="margin:0">Machine-specific consumables verified on 2026-12-16: Oral-B genuine iO Ultimate Clean replacement brush heads, 4-pack, 33,830 KRW (fits iO3, iO5 and iO6 handles; 8,458 KRW each), and two Kanu Barista machine-only capsule options — Deep Forest 9.5 g × 10 × 2 at 14,720 KRW (736 KRW per capsule) and Proud Ocean 9.5 g × 10 × 4 at 27,940 KRW (699 KRW per capsule). Dolce Gusto and Nespresso compatible capsules do not fit a Kanu Barista machine. Winix APRM833 filter (genuine CAF-N0S4) and Roborock S8 Pro / Dreame L40s Pro Ultra dust bags are left empty until the genuine product pages are confirmed.</p>
+  </div>
+
+  <p class="small">함께 보기: <a href="robot-vacuum-maintenance-guide.html">로봇청소기·청소기 5종의 소모품·유지비</a> · <a href="heavy-food-to-door.html">무거운 건 문 앞까지 — 문 앞 식품 4가지</a> · <a href="index.html">가이드 목록</a></p>
+  <div class="disclosure-box" id="disclosure">
+    <h3>제휴 고지</h3>
+    <p><b>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b></p>
+    <p>이 페이지의 상품 링크는 쿠팡 파트너스 제휴 링크입니다. 구매하시면 GearPick에 일정액의 수수료가 지급되며, 구매 가격은 달라지지 않습니다. 가격·후기·소비기한은 2026-12-16에 확인한 값이고, 가격은 바뀔 수 있습니다. 결제 전 쿠팡 상품 페이지에서 최종 가격과 옵션을 확인하세요.</p>
+  </div>
+
+</article>
+
+</main>
+<footer><div class="wrap">
+  <p>GearPick · <a href="../">전체 카테고리로</a> · <a href="../guides/">가이드</a> · <a href="../digital/">디지털 키트</a> · <a href="#disclosure">제휴 고지</a></p>
+  <p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  <p>방문 통계를 위해 Google 애널리틱스를 사용합니다.</p>
+</div></footer>
+</body>
+</html>

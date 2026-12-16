@@ -65,6 +65,10 @@
   "whyNow": "",
   "checked": "2026-12-16",
   "legacy": true,
+  "fitLink": {
+   "href": "../guides/right-refill-for-your-machine.html",
+   "label": "맞는 소모품 보기"
+  },
   "rocket": true
  },
  {
@@ -410,6 +414,10 @@
   "whyNow": "다나와 국내 정품 최저가(449,000원·11몰)와 같은 가격이라, 지금 사도 '더 싼 곳'이 없습니다. 신형이 나온 뒤 구형 프리미엄이 가장 합리적인 구간에 들어왔습니다.",
   "checked": "2026-12-16",
   "legacy": false,
+  "fitLink": {
+   "href": "../guides/right-refill-for-your-machine.html",
+   "label": "맞는 소모품 보기"
+  },
   "rocket": true
  },
  {
@@ -662,6 +670,10 @@
   "whyNow": "다나와 최저가 157,030원(51몰)보다 8,030원(5%) 쌉니다. iO3(145,210원)와 4천원 차이인데 구역인식·앱코칭이 붙어, 이 4천원이 가장 남는 지출입니다.",
   "checked": "2026-12-16",
   "legacy": false,
+  "fitLink": {
+   "href": "../guides/right-refill-for-your-machine.html",
+   "label": "맞는 소모품 보기"
+  },
   "rocket": true
  },
  {
@@ -698,6 +710,10 @@
   "whyNow": "다나와 최저가 168,480원(21몰)보다 23,270원(14%) 쌉니다. iO 계열에서 색상·모델별 가격 차가 가장 크게 벌어진 자리입니다.",
   "checked": "2026-12-16",
   "legacy": false,
+  "fitLink": {
+   "href": "../guides/right-refill-for-your-machine.html",
+   "label": "맞는 소모품 보기"
+  },
   "rocket": true
  },
  {
@@ -914,6 +930,10 @@
   "whyNow": "iO7(다나와 265,000원)과 실제 가격 차이가 거의 없어졌습니다. 그래도 iO6 화이트가 274,680원으로 iO7 최저보다 9,680원 비싼 대신, 압력센서·4모드 구성은 동일합니다 — 색과 충전 속도만 다릅니다.",
   "checked": "2026-12-16",
   "legacy": false,
+  "fitLink": {
+   "href": "../guides/right-refill-for-your-machine.html",
+   "label": "맞는 소모품 보기"
+  },
   "rocket": true
  },
  {
@@ -1130,6 +1150,10 @@
   "whyNow": "신형이 나오면서 구형 플래그십이 정가의 절반 아래로 내려왔고, 지금 쿠팡 가격이 다나와 최저가와 같습니다. 이 가격에 '손대지 않는' 올인원은 흔치 않습니다.",
   "checked": "2026-12-16",
   "legacy": false,
+  "fitLink": {
+   "href": "../guides/right-refill-for-your-machine.html",
+   "label": "맞는 소모품 보기"
+  },
   "rocket": true
  },
  {
@@ -1166,6 +1190,10 @@
   "whyNow": "다나와 최저가와의 차이가 3%대로 좁아졌습니다(8차 확인 때는 12%였습니다). 그래도 같은 색상 기준으로 쿠팡이 가장 낮고, 이 가격대에서 '한 버튼'은 카누 정도가 남았습니다.",
   "checked": "2026-12-16",
   "legacy": false,
+  "fitLink": {
+   "href": "../guides/heavy-food-to-door.html",
+   "label": "이 머신에 맞는 캡슐 보기"
+  },
   "rocket": false
  },
  {
@@ -1202,6 +1230,10 @@
   "whyNow": "다나와 최저가와 차이가 1%대라 '지금이라서 싸다'고는 말하지 않습니다. 대신 배송이 가장 빠르고 후기가 가장 많은 쪽이라, 고민을 줄이는 선택입니다.",
   "checked": "2026-12-16",
   "legacy": false,
+  "fitLink": {
+   "href": "../guides/heavy-food-to-door.html",
+   "label": "이 머신에 맞는 캡슐 보기"
+  },
   "rocket": true
  },
  {

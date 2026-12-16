@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- our own visits: open any page with ?noga=1 once. It sticks in localStorage and turns GA off on every page. -->
+<script>
+  try {
+    if (new URLSearchParams(location.search).get('noga') === '1') localStorage.setItem('noga', '1');
+    if (localStorage.getItem('noga') === '1') window['ga-disable-G-XSVJ68ZNSJ'] = true;
+  } catch (e) {}
+</script>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XSVJ68ZNSJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XSVJ68ZNSJ');
+</script>
+<!-- click events: buy_click · sample_open · coupang_click (same names as the free calculator) -->
+<script>
+  window.GP_PLACE = 'guide-heavy-food';
+  (function () {
+    function track(name, params) {
+      try { if (typeof gtag === 'function') gtag('event', name, params); } catch (e) {}
+    }
+    window.gpTrack = track;
+    function gumroadItem(href) {
+      var tail = String(href).split('/l/')[1] || '';
+      return tail.split('?')[0].split('/')[0] || String(href);
+    }
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (href.indexOf('gumroad.com') > -1) {
+        track('buy_click', { item: gumroadItem(href), place: window.GP_PLACE });
+        return;
+      }
+      if (/samples\/[^/]+\.pdf/i.test(href)) {
+        track('sample_open', { item: href.split('/').pop().split('?')[0], place: window.GP_PLACE });
+        return;
+      }
+      if (a.hasAttribute('data-affiliate-slot') || href.indexOf('link.coupang.com') > -1) {
+        track('coupang_click', { item: a.getAttribute('data-affiliate-slot') || 'coupang', place: window.GP_PLACE });
+      }
+    }, true);
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>무거운 건 문 앞까지: 들고 오기 싫은 먹거리 4가지 — GearPick 가이드</title>
+<meta name="description" content="참치캔, 탄산음료, 커피 캡슐. 마트에서 들고 오면 무거운 것만 골라 1개 값과 사지 말아야 할 경우를 적었습니다. 가격 확인 2026-12-16.">
+<link rel="canonical" href="https://janus1209-luke.github.io/gear-pick-store/guides/heavy-food-to-door.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="무거운 건 문 앞까지: 들고 오기 싫은 먹거리 4가지">
+<meta property="og:description" content="참치캔·탄산음료·커피 캡슐. 11.8kg이 넘는 장바구니를 문 앞으로. 1개 값과 사지 말아야 할 경우, 가격 확인 2026-12-16.">
+<meta property="og:url" content="https://janus1209-luke.github.io/gear-pick-store/guides/heavy-food-to-door.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"무거운 건 문 앞까지: 들고 오기 싫은 먹거리 4가지","description":"참치캔, 탄산음료, 커피 캡슐 4종의 1개 값과 사지 말아야 할 경우.","datePublished":"2026-12-16","dateModified":"2026-12-16","inLanguage":"ko","author":{"@type":"Organization","name":"GearPick"},"publisher":{"@type":"Organization","name":"GearPick"},"mainEntityOfPage":"https://janus1209-luke.github.io/gear-pick-store/guides/heavy-food-to-door.html"}</script>
+<style>
+:root{--bg:#f7f6f1;--surface:#fff;--surface2:#efeee6;--ink:#111614;--soft:#59605b;--line:#dedbd0;--accent:#14603f;--accent-soft:#e2f1e9;--gold:#9a5b05;--gold-soft:#fdf0d0;--radius:16px;--max:1120px}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0f0d;--surface:#141a17;--surface2:#1c2420;--ink:#eef2ef;--soft:#9aa69f;--line:#2a342f;--accent:#45d39a;--accent-soft:#0f2a20;--gold:#f0b64a;--gold-soft:#2c2109}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;gap:18px;height:60px}
+.brand{font-weight:800;letter-spacing:-.02em;text-decoration:none;color:var(--ink);font-size:17px}
+.brand b{color:var(--accent)}
+.bar nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.bar nav a{font-size:13px;padding:6px 10px;border-radius:999px;text-decoration:none;color:var(--soft)}
+.bar nav a[aria-current]{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.top-disclosure{background:var(--gold-soft);border-bottom:1px solid color-mix(in srgb,var(--gold) 38%,transparent);font-size:12.5px;line-height:1.5;color:var(--ink)}
+.top-disclosure .wrap{padding-top:10px;padding-bottom:10px}
+.top-disclosure p{margin:0}
+article{max-width:780px;margin:0 auto;padding:36px 0 60px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 10px}
+h1{font-size:clamp(26px,4.2vw,38px);line-height:1.24;letter-spacing:-.03em;margin:0 0 14px}
+.lede{color:var(--soft);font-size:16.5px;margin:0 0 16px}
+.byline{font-size:12.5px;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:18px;margin:0 0 26px}
+h2{font-size:clamp(20px,2.6vw,25px);line-height:1.32;letter-spacing:-.02em;margin:38px 0 12px}
+h3{font-size:17px;margin:24px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:20px}
+li{margin:0 0 6px}
+.formula{background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0;font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.9;overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-size:13px;font-weight:700}
+td.num{text-align:right;font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+.tablewrap{overflow-x:auto;margin:16px 0 20px}
+.tablewrap table{margin:0;min-width:620px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:20px 0}
+.card h3{margin-top:0}
+.card .priceline{font-size:13.5px;color:var(--soft);margin:0 0 10px;border-bottom:1px dashed var(--line);padding-bottom:10px}
+.card .priceline b{color:var(--ink);font-size:16px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;background:var(--accent);color:#fff}
+.btn.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+@media (prefers-color-scheme:dark){.btn{color:#06130d}.btn.alt{color:var(--accent)}}
+.warn{border-left:3px solid var(--gold);background:var(--gold-soft);padding:12px 16px;border-radius:0 10px 10px 0;font-size:14px;margin:16px 0}
+.small{font-size:12.5px;color:var(--soft)}
+.yes{color:var(--accent);font-weight:700}
+.no{color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:12.5px;color:var(--soft)}
+footer a{color:var(--soft)}
+
+.prodnote{font-size:13px;color:var(--soft);margin:0 0 10px}
+.tagline{display:inline-block;font-size:11.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:999px;margin-left:6px}
+.cmp{font-size:12.5px;color:var(--soft);margin:0 0 8px}
+.disclosure-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:26px 0 0;font-size:13.5px;color:var(--soft)}
+.disclosure-box h3{margin:0 0 8px;font-size:15px;color:var(--ink)}
+.disclosure-box p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<div class="top-disclosure" role="note" aria-label="제휴 고지"><div class="wrap"><p><b>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b></p></div></div>
+<header class="bar"><div class="wrap bar-in">
+  <a class="brand" href="../">Gear<b>Pick</b></a>
+  <nav aria-label="카테고리"><a href="../tech/">테크·장비</a><a href="../home/">홈·리빙</a><a href="../beauty/">뷰티·건강</a><a href="../outdoor/">아웃도어·스포츠</a><a href="../digital/">디지털 키트</a><a href="../guides/">가이드</a></nav>
+</div></header>
+<main class="wrap">
+<article>
+  <p class="kicker">가이드 05 · 문 앞까지</p>
+  <h1>무거운 건 문 앞까지: 들고 오기 싫은 먹거리 4가지</h1>
+  <p class="lede">참치캔, 탄산음료, 커피 캡슐. 마트에서 들고 오면 무거운 것만 골라 1개 값과 사지 말아야 할 경우를 적었습니다. 가격은 2026-12-16 확인값입니다.</p>
+  <p class="byline">GearPick 가이드 · 작성 2026-12-16 · 가격 확인 2026-12-16 · 약 6분 · 실온 식품 4종</p>
+
+  <p>트레비 500ml 20병이면 내용물만 <b>10kg</b>입니다. 사조참치 150g 12캔은 <b>1.8kg</b>. 둘을 함께 사면 <b>11.8kg</b>입니다. 장바구니에 넣지 말고 문 앞으로 시키는 편이 낫습니다.</p>
+
+  <h2>한눈에 — 4종</h2>
+  <table>
+    <tr><th>자리</th><th>상품</th><th>가격 (2026-12-16)</th><th>소비기한</th></tr>
+    <tr><td>참치캔</td><td>사조참치 살코기 안심따개 150g×12</td><td class="num">23,720원</td><td>2030-09-12 이후</td></tr>
+    <tr><td>탄산음료</td><td>트레비 레몬 500ml×20 (10L, 유라벨)</td><td class="num">14,770원</td><td>2027-03-11 이후</td></tr>
+    <tr><td>돌체구스토 머신</td><td>카누 볼드 다크로스트 돌체구스토 호환 16입×3세트(48캡슐)</td><td class="num">27,460원</td><td>주문 전 상품 정보에서 확인</td></tr>
+    <tr><td>카누 바리스타 머신</td><td>카누 바리스타 머신 전용 프라우드오션 9.5g×10입×4 (40캡슐)</td><td class="num">27,940원</td><td>주문 전 상품 정보에서 확인</td></tr>
+  </table>
+
+  <h2>1. 참치캔 — 사조참치 살코기 안심따개 150g×12</h2>
+  <div class="card">
+    <h3>사조참치 살코기 안심따개 150g×12 <span class="tagline">150g × 4캔 × 3개 · 1.8kg</span></h3>
+    <p class="priceline">쿠팡 <b>23,720원</b> · 1캔 1,977원 · 2026-12-16 확인 · 로켓배송 · 후기 241,593 · 소비기한 2030-09-12 이후</p>
+    <p>반찬 없는 날 밥에 얹으면 끝납니다. 에누리 배송비 포함 최저 24,820원보다 1,100원 쌉니다.</p>
+    <p class="small"><b>이럴 땐 사지 마세요</b> — 한 달에 두세 캔 먹는다면 4캔 묶음으로 충분합니다.</p>
+    <p class="small">알레르기 — 포장의 성분 표시를 확인하세요(어류).</p>
+    <div class="cta"><a class="btn" href="https://link.coupang.com/a/jwtjmnheTY" data-affiliate-slot="heavy-sajo-tuna" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 23,720원에 보기 (2026-12-16)</a></div>
+  </div>
+
+  <h2>2. 탄산음료 — 트레비 레몬 500ml×20</h2>
+  <div class="card">
+    <h3>트레비 레몬 탄산음료 500ml×20 <span class="tagline">10L · 유라벨</span></h3>
+    <p class="priceline">쿠팡 <b>14,770원</b> · 1병 738원 · 2026-12-16 확인 · 로켓배송 · 후기 46,767 · <b>소비기한 2027-03-11 이후</b></p>
+    <p>무라벨(유라벨)이라 버릴 때 라벨을 떼지 않아도 됩니다. 에누리 최저 16,490원보다 쌉니다.</p>
+    <p class="small"><b>소비기한</b> — 쿠팡 상품정보 고시 기준 <b>2027-03-11 이후</b>입니다(2026-12-14 색인). 3개월 기준에 5일 못 미치는 경계라, 한두 달 안에 드실 만큼만 사세요.</p>
+    <p class="small"><b>이럴 땐 사지 마세요</b> — 한겨울에 택배를 밤새 밖에 두는 집이라면 조심하세요. 얼면 용기가 부풀거나 터질 수 있습니다.</p>
+    <p class="small">알레르기 — 포장의 성분 표시를 확인하세요. &ldquo;제로&rdquo; 음료가 아니고 당류가 들어 있습니다.</p>
+    <div class="cta"><a class="btn" href="https://link.coupang.com/a/jwtMLXTQv6" data-affiliate-slot="heavy-trebvi-lemon" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 14,770원에 보기 (2026-12-16)</a></div>
+  </div>
+
+  <h2>3. 돌체구스토 머신을 쓴다면 — 카누 볼드 다크로스트 돌체구스토 호환 48캡슐</h2>
+  <div class="card">
+    <h3>카누 볼드 다크로스트 <b>돌체구스토 호환</b> 캡슐커피 7g×16입×3세트 <span class="tagline">48캡슐 · 336g</span></h3>
+    <p class="priceline">쿠팡 <b>27,460원</b> · 캡슐당 572원 · 2026-12-16 확인 · 로켓배송 · 후기 1,809 · 48캡슐</p>
+    <p>하루 한 잔이면 48일입니다. 마켓컬리 1세트 9,490원 + 배송 3,000원 기준 3세트 상당 31,470원보다 쌉니다.</p>
+    <p class="small"><b>소비기한은 주문 전 상품 정보에서 확인하세요.</b> 쿠팡 고시는 확인하지 못했고, 같은 상품 마켓컬리 고시는 &ldquo;2027-08-15 이후 상품 발송&rdquo;이었습니다.</p>
+    <p class="small"><b>이럴 땐 사지 마세요</b> — 처음 마셔 보는 맛이라면 작은 상자부터 사세요.</p>
+    <p class="small"><b>꼭 확인하세요</b> — 이 제품은 &ldquo;돌체구스토 호환&rdquo;입니다. <b>카누 바리스타 머신에는 들어가지 않습니다.</b></p>
+    <p class="small">알레르기 — 포장의 성분 표시를 확인하세요(커피).</p>
+    <div class="cta"><a class="btn" href="https://link.coupang.com/a/jwtOwWmlRk" data-affiliate-slot="heavy-kanu-dolce" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 27,460원에 보기 (2026-12-16)</a></div>
+  </div>
+
+  <h2>4. 카누 바리스타 머신을 쓴다면 — 카누 바리스타 머신 전용 프라우드오션 40캡슐</h2>
+  <div class="card">
+    <h3>카누 바리스타 <b>머신 전용</b> 캡슐커피 프라우드오션 9.5g×10입×4 <span class="tagline">40캡슐 · 380g</span></h3>
+    <p class="priceline">쿠팡 <b>27,940원</b> · 캡슐당 699원 · 2026-12-16 확인 · 로켓배송 · 후기 6,598 · 40캡슐</p>
+    <p>진한 맛 하나로 40잔입니다. 다나와 최저 30,090원(167몰)보다 쌉니다.</p>
+    <p class="small"><b>소비기한은 주문 전 상품 정보에서 확인하세요.</b> 쿠팡 고시는 확인하지 못했고, 제조사(동서식품) 캡슐 유통기한은 18개월로 안내되어 있습니다.</p>
+    <p class="small"><b>이럴 땐 사지 마세요</b> — 여러 맛을 번갈아 마시고 싶다면 다른 구성을 찾으세요.</p>
+    <p class="small"><b>꼭 확인하세요</b> — 상품 이름에 &ldquo;카누 바리스타 머신 전용&rdquo;이라고 적혀 있어야 합니다. &ldquo;돌체구스토 호환&rdquo;, &ldquo;네스프레소 호환&rdquo;은 카누에서 나온 것이라도 이 머신에 들어가지 않습니다.</p>
+    <p class="small">알레르기 — 포장의 성분 표시를 확인하세요(커피).</p>
+    <div class="cta"><a class="btn" href="https://link.coupang.com/a/jwrBBLHOa4" data-affiliate-slot="heavy-kanu-brista" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 27,940원에 보기 (2026-12-16)</a></div>
+  </div>
+
+  <h2>언제 시키면 되나요?</h2>
+  <p>캡슐이 10개 남았을 때 시키면 떨어질 일이 거의 없습니다. 참치캔과 탄산음료는 한 상자가 다 떨어질 때 사면 됩니다.</p>
+
+  <h2>이 페이지의 생필품은 여기로</h2>
+  <p>휴지·세제·키친타월처럼 부피만 큰 생필품은 <a href="../daily/"><b>생필품, 하나씩만 골랐습니다</b></a>에서 종류마다 하나씩만 골라 두었습니다.</p>
+
+  <h2>이 글의 기준과 한계</h2>
+  <ul>
+    <li>가격은 <b>2026-12-16에 확인한 쿠팡 판매가</b>입니다. 쿠팡 상품 페이지는 이 작업 환경에서 차단(HTTP 403)되어 상품 정보 고시·가격추적 사이트·쿠팡 파트너스 콘솔 값으로 대조했습니다.</li>
+    <li>소비기한은 쿠팡 상품 정보 고시를 옮겼습니다. 캡슐 2종은 쿠팡 고시를 확인하지 못해 &ldquo;소비기한은 주문 전 상품 정보에서 확인하세요&rdquo;로 적었습니다.</li>
+    <li>실온 식품만 실었습니다. <b>즉석밥 자리는 비워 두었습니다</b> — 후보의 소비기한이 3개월 기준에 못 미쳤습니다.</li>
+    <li>효능 표현을 쓰지 않았습니다. 알레르기 성분은 포장의 성분 표시로 확인하세요.</li>
+    <li>가격은 바뀝니다. 결제 전 쿠팡 상품 페이지에서 최종 가격과 옵션을 확인하세요.</li>
+  </ul>
+
+  <div class="card">
+    <h3>English summary</h3>
+    <p class="small" style="margin:0">Four shelf-stable heavy groceries worth having delivered to the door (prices checked 2026-12-16): Sajo tuna 150 g × 12 at 23,720 KRW (best before 2030-09-12 or later); Trevi lemon sparkling drink 500 ml × 20 at 14,770 KRW (best before 2027-03-11 or later — a tight margin); Kanu Bold Dark Roast <b>Dolce Gusto compatible</b> capsules 16 × 3 (48 capsules) at 27,460 KRW; and Kanu Barista <b>machine-only</b> Proud Ocean capsules 9.5 g × 10 × 4 at 27,940 KRW. Capsule best-before dates should be checked on the product page before ordering. Instant rice is left out — its best-before date did not reach the three-month threshold. Check package labels for allergens.</p>
+  </div>
+
+  <p class="small">함께 보기: <a href="seol-gift-under-50000.html">5만 원 안쪽 설 선물, 고르는 시간 3분</a> · <a href="right-refill-for-your-machine.html">내 기계에 맞는 소모품</a> · <a href="index.html">가이드 목록</a></p>
+  <div class="disclosure-box" id="disclosure">
+    <h3>제휴 고지</h3>
+    <p><b>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b></p>
+    <p>이 페이지의 상품 링크는 쿠팡 파트너스 제휴 링크입니다. 구매하시면 GearPick에 일정액의 수수료가 지급되며, 구매 가격은 달라지지 않습니다. 가격·후기·소비기한은 2026-12-16에 확인한 값이고, 가격은 바뀔 수 있습니다. 결제 전 쿠팡 상품 페이지에서 최종 가격과 옵션을 확인하세요.</p>
+  </div>
+
+</article>
+
+</main>
+<footer><div class="wrap">
+  <p>GearPick · <a href="../">전체 카테고리로</a> · <a href="../guides/">가이드</a> · <a href="../digital/">디지털 키트</a> · <a href="#disclosure">제휴 고지</a></p>
+  <p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  <p>방문 통계를 위해 Google 애널리틱스를 사용합니다.</p>
+</div></footer>
+</body>
+</html>

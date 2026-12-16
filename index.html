@@ -170,6 +170,17 @@
   .rx-strip a:hover{text-decoration:underline; text-underline-offset:3px}
   .rx-strip b{color:var(--accent); font-weight:800}
 
+  /* 2027 설 선물 한 줄 — 2027-01-28에 내립니다 */
+  .season-strip{
+    background:var(--gold-soft);
+    border-bottom:1px solid color-mix(in srgb, var(--gold) 38%, transparent);
+    font-size:13px; line-height:1.5; color:var(--ink);
+  }
+  .season-strip .wrap{padding-top:8px; padding-bottom:8px; text-align:center}
+  .season-strip a{color:var(--ink); text-decoration:none; font-weight:600}
+  .season-strip a:hover{text-decoration:underline; text-underline-offset:3px}
+  .season-strip b{color:var(--gold); font-weight:800}
+
   .skip{position:absolute; left:-9999px; top:0; background:var(--accent); color:var(--accent-ink); padding:10px 16px; z-index:100}
   .skip:focus{left:12px; top:12px}
 
@@ -577,6 +588,13 @@
 <div class="rx-strip">
   <div class="wrap">
     <a href="https://janus1209-luke.github.io/rx/"><span class="lang-en"><b>귀찮음 처방전</b> (Annoyance Prescription) — one thing you keep putting off, finished today →</span><span class="lang-ko"><b>귀찮음 처방전</b> — 미루던 일 하나, 오늘 끝내는 방법 →</span></a>
+  </div>
+</div>
+
+<!-- 2027 설 선물 한 줄 (2027-01-28에 내립니다) -->
+<div class="season-strip">
+  <div class="wrap">
+    <a href="guides/seol-gift-under-50000.html"><span class="lang-en"><b>Lunar New Year 2027 gifts under ₩50,000</b> — two shelf-stable sets, picked in 3 minutes →</span><span class="lang-ko"><b>2027년 설 선물</b> — 5만 원 안쪽 선물세트 2종, 고르는 시간 3분 →</span></a>
   </div>
 </div>
 
@@ -1786,7 +1804,7 @@
             <li><span class="lang-en">One-page plan with a draft button, Excel export of all 36 months</span><span class="lang-ko">1페이지 계획서 초안 버튼, 36개월 표 엑셀 저장</span></li>
           </ul>
           <div class="meta"><span>HTML</span><span>PDF</span><span class="lang-en"><span>KR + EN</span></span><span class="lang-ko"><span>한/영</span></span></div>
-          <button class="sample-link" type="button" data-sample="shop"><span class="lang-en">Try the free calculator</span><span class="lang-ko">무료 계산기 써 보기</span></button>
+          <button class="sample-link" type="button" data-sample="shop"><span class="lang-en">Try the startup calculator</span><span class="lang-ko">창업계산기 써 보기</span></button>
           <div class="kit-actions">
             <button class="btn btn-quiet btn-sm" type="button" data-preview="shop" aria-haspopup="dialog"><span class="lang-en">Preview contents</span><span class="lang-ko">구성 미리보기</span></button>
             <button class="btn btn-primary btn-sm" type="button" data-buy="shop"><span class="lang-en">Buy</span><span class="lang-ko">구매</span></button>
@@ -2349,7 +2367,7 @@
       },
       sample: {
         en: "Free calculator online — no sign-up: it does the break-even estimate, and the paid file adds 36 months of cash, cases, the plan draft and Excel export.",
-        ko: "무료 계산기(회원가입 없이)로 손익분기부터 확인하세요. 유료 파일은 36개월 잔액·시나리오·계획서 초안·엑셀 저장까지 더합니다."
+        ko: "창업계산기(회원가입 없이)로 손익분기부터 확인하세요. 유료 파일은 36개월 잔액·시나리오·계획서 초안·엑셀 저장까지 더합니다."
       },
       who: {
         en: "For anyone about to sign a lease, take a loan or open a small shop who does not want a spreadsheet full of formulas.",

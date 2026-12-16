@@ -218,7 +218,7 @@ def load_catalog():
             it["coupangPrice"] = patch["coupangPrice"]
         if "marketLow" in patch:
             it["marketLow"] = patch["marketLow"]
-        for field in ("verdict", "good", "bad", "skip", "specs", "whyNow"):
+        for field in ("verdict", "good", "bad", "skip", "specs", "whyNow", "fitLink"):
             if field in patch:
                 it[field] = patch[field]
         if it["id"] in overrides:
@@ -310,6 +310,8 @@ footer a{color:var(--soft)}
 .guide p{margin:0;font-size:13px;color:var(--soft);line-height:1.6}
 .rocket{font-size:11px;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:4px 9px;border-radius:999px;white-space:nowrap}
 .instant{margin:-4px 0 18px;padding:10px 14px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;font-size:14px;color:var(--ink)}
+.fitlink{margin:0;font-size:13px;font-weight:700}
+.fitlink a{color:var(--accent)}
 """
 
 JS = """
@@ -379,6 +381,10 @@ def card_html(item, rank=None, n=None):
     good = '<ul class="good">' + "".join(f"<li>{html.escape(g)}</li>" for g in item["good"]) + "</ul>" if item["good"] else ""
     bad = '<ul class="bad">' + "".join(f"<li>{html.escape(b)}</li>" for b in item["bad"]) + "</ul>" if item.get("bad") else ""
     skip = f'<div class="skip"><b>이럴 땐 패스</b> {html.escape(item["skip"])}</div>' if item.get("skip") else ""
+    fit_line = ""
+    if item.get("fitLink"):
+        fl = item["fitLink"]
+        fit_line = f'        <p class="fitlink"><a href="{html.escape(fl["href"])}">{html.escape(fl["label"])} →</a></p>\n'
     why = f'<p class="verdict"><b>왜 지금:</b> {html.escape(item["whyNow"])}</p>' if item.get("whyNow") else ""
     low = ""
     if item.get("marketLow"):
@@ -398,7 +404,7 @@ def card_html(item, rank=None, n=None):
         {good}
         {bad}
         {skip}
-        {why}
+{fit_line}        {why}
         <div class="price"><span class="now">{money(item['coupangPrice'])}</span>{low}{gap_html(item)}</div>
         {src}
         <div class="cta">
@@ -646,18 +652,40 @@ LANG_CSS = """
 
 
 def sitemap(items):
-    from datetime import date
+    """사이트맵을 새로 쓰되, 기존 sitemap.xml에 있던 URL(예: /margin-check/ 같은 다른 경로)은
+    지우지 않고 그대로 보존한다."""
     today = "2026-12-16"
     urls = [("", "daily", "1.0"), ("tech/", "daily", "0.9"), ("home/", "daily", "0.9"),
             ("beauty/", "daily", "0.9"), ("outdoor/", "daily", "0.9"), ("digital/", "weekly", "0.9"),
-            ("guides/", "weekly", "0.8"), ("guides/store-break-even-guide.html", "monthly", "0.7")]
+            ("daily/", "weekly", "0.8"),
+            ("guides/", "weekly", "0.8"),
+            ("guides/store-break-even-guide.html", "monthly", "0.7"),
+            ("guides/robot-vacuum-maintenance-guide.html", "monthly", "0.7"),
+            ("guides/2027-startup-numbers-guide.html", "monthly", "0.7"),
+            ("guides/seol-gift-under-50000.html", "monthly", "0.7"),
+            ("guides/heavy-food-to-door.html", "monthly", "0.7"),
+            ("guides/right-refill-for-your-machine.html", "monthly", "0.7")]
     rows = ["<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    seen = set()
     for path, freq, prio in urls:
-        rows.append(f"  <url><loc>{SITE}/{path}</loc><lastmod>{today}</lastmod>"
+        loc = f"{SITE}/{path}"
+        seen.add(loc)
+        rows.append(f"  <url><loc>{loc}</loc><lastmod>{today}</lastmod>"
                     f"<changefreq>{freq}</changefreq><priority>{prio}</priority></url>")
-    for s in ("Finance_FCST_Sample.pdf", "AI_Prompt_Kit_Sample.pdf", "Outdoor_Planner_Sample.pdf"):
-        rows.append(f"  <url><loc>{SITE}/samples/{s}</loc><lastmod>{today}</lastmod></url>")
+    for name in ("Finance_FCST_Sample.pdf", "AI_Prompt_Kit_Sample.pdf", "Outdoor_Planner_Sample.pdf"):
+        loc = f"{SITE}/samples/{name}"
+        seen.add(loc)
+        rows.append(f"  <url><loc>{loc}</loc><lastmod>{today}</lastmod></url>")
+    # 기존 sitemap.xml에 있던 다른 URL은 지우지 않고 그대로 둔다.
+    xml_path = ROOT / "sitemap.xml"
+    if xml_path.exists():
+        for m in re.finditer(r"<url>.*?</url>", xml_path.read_text(encoding="utf-8"), re.S):
+            block = m.group(0)
+            loc_m = re.search(r"<loc>(.*?)</loc>", block)
+            if loc_m and loc_m.group(1).strip() not in seen:
+                seen.add(loc_m.group(1).strip())
+                rows.append("  " + block.strip())
     rows.append("</urlset>")
     return "\n".join(rows) + "\n"
 
