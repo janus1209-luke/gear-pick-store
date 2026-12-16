@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XSVJ68ZNSJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XSVJ68ZNSJ');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>가게 창업 전 고정비·손익분기점 3칸 계산법 — GearPick 가이드</title>
+<meta name="description" content="월 고정비·객단가·변동비율 세 칸으로 하루 필요 손님 수(손익분기점)를 계산하는 법. 항목별 체크리스트, 계산 예시, 민감도 비교, 36개월 회수 계산, 무료 계산기 링크. 2026-12-16 작성.">
+<link rel="canonical" href="https://janus1209-luke.github.io/gear-pick-store/guides/store-break-even-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="가게 창업 전 고정비·손익분기점 3칸 계산법">
+<meta property="og:description" content="고정비·객단가·변동비율 세 칸이면 하루 몇 명이면 남는지 나옵니다. 체크리스트와 계산 예시, 무료 계산기.">
+<meta property="og:url" content="https://janus1209-luke.github.io/gear-pick-store/guides/store-break-even-guide.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"가게·소상공인 창업 전 고정비·손익분기점 3칸으로 계산하는 법","description":"월 고정비·객단가·변동비율 세 칸으로 하루 필요 손님 수를 계산하는 방법과 체크리스트, 계산 예시, 민감도 비교.","datePublished":"2026-12-16","dateModified":"2026-12-16","inLanguage":"ko","author":{"@type":"Organization","name":"GearPick"},"publisher":{"@type":"Organization","name":"GearPick"},"mainEntityOfPage":"https://janus1209-luke.github.io/gear-pick-store/guides/store-break-even-guide.html"}</script>
+<style>
+:root{--bg:#f7f6f1;--surface:#fff;--surface2:#efeee6;--ink:#111614;--soft:#59605b;--line:#dedbd0;--accent:#14603f;--accent-soft:#e2f1e9;--gold:#9a5b05;--gold-soft:#fdf0d0;--radius:16px;--max:1120px}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0f0d;--surface:#141a17;--surface2:#1c2420;--ink:#eef2ef;--soft:#9aa69f;--line:#2a342f;--accent:#45d39a;--accent-soft:#0f2a20;--gold:#f0b64a;--gold-soft:#2c2109}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;gap:18px;height:60px}
+.brand{font-weight:800;letter-spacing:-.02em;text-decoration:none;color:var(--ink);font-size:17px}
+.brand b{color:var(--accent)}
+.bar nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.bar nav a{font-size:13px;padding:6px 10px;border-radius:999px;text-decoration:none;color:var(--soft)}
+.bar nav a[aria-current]{background:var(--accent-soft);color:var(--accent);font-weight:700}
+article{max-width:760px;margin:0 auto;padding:36px 0 60px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 10px}
+h1{font-size:clamp(26px,4.2vw,38px);line-height:1.24;letter-spacing:-.03em;margin:0 0 14px}
+.lede{color:var(--soft);font-size:16.5px;margin:0 0 16px}
+.byline{font-size:12.5px;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:18px;margin:0 0 26px}
+h2{font-size:clamp(20px,2.6vw,25px);line-height:1.32;letter-spacing:-.02em;margin:38px 0 12px}
+h3{font-size:17px;margin:24px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:20px}
+li{margin:0 0 6px}
+.formula{background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0;font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.9;overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-size:13px;font-weight:700}
+td.num{text-align:right;font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:20px 0}
+.card h3{margin-top:0}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;background:var(--accent);color:#fff}
+.btn.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+@media (prefers-color-scheme:dark){.btn{color:#06130d}.btn.alt{color:var(--accent)}}
+.warn{border-left:3px solid var(--gold);background:var(--gold-soft);padding:12px 16px;border-radius:0 10px 10px 0;font-size:14px;margin:16px 0}
+.small{font-size:12.5px;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:12.5px;color:var(--soft)}
+footer a{color:var(--soft)}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap bar-in">
+  <a class="brand" href="../">Gear<b>Pick</b></a>
+  <nav aria-label="카테고리"><a href="../tech/">테크·장비</a><a href="../home/">홈·리빙</a><a href="../beauty/">뷰티·건강</a><a href="../outdoor/">아웃도어·스포츠</a><a href="../digital/">디지털 키트</a><a href="../guides/" aria-current=page>가이드</a></nav>
+</div></header>
+<main class="wrap">
+<article>
+  <p class="kicker">가이드 01 · 창업 계산</p>
+  <h1>가게·소상공인 창업 전 고정비·손익분기점 3칸으로 계산하는 법</h1>
+  <p class="lede">"월 매출 3천만 원"은 감이 오지 않지만 "하루 손님 15명"은 자리와 인력으로 검증할 수 있습니다. 손익분기점을 객수로 바꿔 보는 이유입니다. 필요한 숫자는 세 칸뿐입니다 — 월 고정비, 객단가, 변동비율.</p>
+  <p class="byline">GearPick 가이드 · 작성 2026-12-16 · 마지막 확인 2026-12-16 · 약 7분</p>
+
+  <h2>먼저, 계산 한 줄</h2>
+  <div class="formula">
+공헌이익(손님 1명) = 객단가 × (1 − 변동비율)<br>
+손익분기 객수(월) = 월 고정비 ÷ 공헌이익<br>
+하루 필요 객수 = 손익분기 객수 ÷ 월 영업일수
+  </div>
+  <p>예시 숫자로 한 번 돌려 보겠습니다. <b>아래 숫자는 설명을 위한 가정값이고, 실제 가게의 값이 아닙니다.</b></p>
+  <table>
+    <tr><th>칸</th><th>가정값</th><th>계산</th></tr>
+    <tr><td>월 고정비</td><td class="num">3,000,000원</td><td>—</td></tr>
+    <tr><td>객단가</td><td class="num">12,000원</td><td>—</td></tr>
+    <tr><td>변동비율</td><td class="num">35%</td><td>—</td></tr>
+    <tr><td>공헌이익</td><td class="num">7,800원</td><td>12,000 × 0.65</td></tr>
+    <tr><td>손익분기 객수(월)</td><td class="num">385명</td><td>3,000,000 ÷ 7,800</td></tr>
+    <tr><td>하루 필요 객수(월 26일 영업)</td><td class="num">15명</td><td>385 ÷ 26</td></tr>
+  </table>
+  <p>이 가게는 <b>하루 15명</b>이 오면 손익분기, 16명째부터 남습니다. 이제 물어야 할 질문이 구체적으로 바뀝니다 — "이 자리에 하루 15명이 오는가", "15명을 채울 시간대가 있는가".</p>
+
+  <h2>1칸 — 월 고정비: 손님이 0명이어도 나가는 돈</h2>
+  <p>영업을 시작하기 전에 이미 정해져 있는 금액입니다. 한 번에 다 채우려 하지 말고, 계약서·고지서·급여명세에서 옮겨 적으세요.</p>
+  <table>
+    <tr><th>항목</th><th>무엇을 넣나</th><th>어디서 확인</th></tr>
+    <tr><td>임차료</td><td>월세 + 관리비 (부가세 포함 여부 확인)</td><td>임대차계약서, 관리비 고지서</td></tr>
+    <tr><td>인건비</td><td>급여 + 사업주 부담 4대보험 + 퇴직금 적립분(연 1개월분의 1/12) + 주휴·연차</td><td>근로계약, 급여명세, 보험 고지서</td></tr>
+    <tr><td>대표 급여</td><td>내가 받을 생활비(최소 생계비)</td><td>가계부</td></tr>
+    <tr><td>감가상각</td><td>인테리어·집기·장비 ÷ 내용연수(예: 5년 = 60개월)</td><td>견적서, 세무 기장 자료</td></tr>
+    <tr><td>고정 공과금</td><td>통신·인터넷 기본료, 보험(화재·배상), 세무·기장료</td><td>청구서, 보험증권</td></tr>
+    <tr><td>금융</td><td>대출 이자(원금 제외), 리스료</td><td>대출 상환표</td></tr>
+    <tr><td>고정 구독</td><td>POS·주문앱·예약 시스템 월 정액</td><td>결제 내역</td></tr>
+  </table>
+  <div class="warn"><b>가장 흔한 착각:</b> 대표 급여를 빼고 계산하는 것. 내 생활비를 빼면 손익분기가 실제보다 낮게 나와, 장사가 잘 되는 것처럼 보이다가 1년 뒤 통장이 비어 있습니다. 본인 급여를 넣고 계산한 뒤, 그 숫자를 보고 "이 정도는 벌어야 한다"를 정하세요.</div>
+  <p>보증금은 고정비가 아닙니다. 나갈 때 돌려받는 돈이라 매달 나가는 비용에 넣지 않지만, <b>초기 투자</b>로 따로 계산합니다(아래 4단계).</p>
+
+  <h2>2칸 — 객단가: 손님 한 명이 내는 돈</h2>
+  <p>객단가는 <b>매출 ÷ 결제 건수</b>입니다. "업종 평균 객단가"를 그대로 쓰면 안 됩니다. 메뉴 구성, 세트 비중, 사이즈 선택, 시간대 할인에 따라 같은 업종에서도 두 배 차이가 납니다.</p>
+  <p>아직 데이터가 없다면 <b>내 구성으로 가중평균</b>을 구하세요. 예시:</p>
+  <table>
+    <tr><th>대표 메뉴</th><th>가격</th><th>예상 비중</th><th>기여</th></tr>
+    <tr><td>A</td><td class="num">8,000원</td><td class="num">40%</td><td class="num">3,200원</td></tr>
+    <tr><td>B</td><td class="num">12,000원</td><td class="num">40%</td><td class="num">4,800원</td></tr>
+    <tr><td>C</td><td class="num">18,000원</td><td class="num">20%</td><td class="num">3,600원</td></tr>
+    <tr><th colspan="3">가중평균 객단가</th><th class="num">11,600원</th></tr>
+  </table>
+  <p>비중은 감으로 넣지 말고, 비슷한 가게 3곳의 메뉴판 구성(무엇이 가장 많이 나가는지)으로 시작하고 <b>첫 달 실제 결제 데이터로 교체</b>하세요. 객단가가 1,000원 바뀌면 필요 손님 수가 30명 가까이 바뀝니다(아래 민감도 표).</p>
+
+  <h2>3칸 — 변동비율: 손님이 늘 때 같이 나가는 돈</h2>
+  <p>매출에 비례해 늘어나는 비용입니다. 손님 0명이면 0원인 항목만 넣습니다.</p>
+  <ul>
+    <li>재료·원재료, 포장재</li>
+    <li>결제 수수료 — <b>내 가맹점 계약의 요율</b>을 넣으세요. 규모·업종·카드 종류에 따라 다르고 우대 요율도 있습니다</li>
+    <li>배달·예약 중개 수수료 — 채널마다 다르므로 채널별로 나눠서</li>
+    <li>소모품·세탁·판매 수수료(서비스업)</li>
+  </ul>
+  <p>변동비율 = 변동비 ÷ 매출. 첫 달은 매출과 변동비를 <b>같은 기간</b>으로 뽑아 나눠야 합니다. 카드 정산 자료와 재료 구입 내역이 가장 정확합니다.</p>
+  <div class="warn"><b>부가세는 여기 넣지 않습니다.</b> 부가세는 매출에 붙는 세금이라 손익분기 계산과 별도로 봅니다. 과세·면세 사업자 여부, 간이과세 여부를 세무사에게 한 번 확인하세요.</div>
+
+  <h2>4단계 — 계산한 뒤에 반드시 보는 세 가지</h2>
+
+  <h3>① 민감도: 무엇을 바꾸면 가장 크게 줄어드나</h3>
+  <p>위 예시(고정비 300만 원·객단가 1.2만 원·변동비율 35% → 월 385명)에서 한 가지만 바꿔 봅니다.</p>
+  <table>
+    <tr><th>바꾼 것</th><th>손익분기 객수</th><th>변화</th></tr>
+    <tr><td>그대로</td><td class="num">385명</td><td>—</td></tr>
+    <tr><td>객단가 +1,000원</td><td class="num">356명</td><td>−29명</td></tr>
+    <tr><td>변동비율 −5%p(35→30%)</td><td class="num">358명</td><td>−27명</td></tr>
+    <tr><td>월 고정비 −20만 원</td><td class="num">359명</td><td>−26명</td></tr>
+  </table>
+  <p>세 가지가 비슷해 보이지만 실행 난이도는 전혀 다릅니다. 월세 20만 원을 깎는 협상은 한 번이고, 객단가는 메뉴 구성·세트 설계로 매출 없이도 올릴 수 있습니다. <b>가장 싸게 실행할 수 있는 것부터</b> 손대세요.</p>
+
+  <h3>② 초기 투자 회수: 몇 개월이면 본전인가</h3>
+  <p>손익분기(0원)가 아니라 <b>초기 투자를 회수하는 시점</b>이 실제 목표입니다. 예시 — 초기 투자 5,000만 원(보증금 2,000만 + 인테리어·집기 3,000만), 하루 20명 × 26일 = 월 520명.</p>
+  <table>
+    <tr><th>계산</th><th>값</th></tr>
+    <tr><td>월 공헌이익</td><td class="num">7,800 × 520 = 4,056,000원</td></tr>
+    <tr><td>월 영업이익</td><td class="num">4,056,000 − 3,000,000 = 1,056,000원</td></tr>
+    <tr><td>회수 기간 (인테리어·집기 3,000만만)</td><td class="num">약 28개월</td></tr>
+    <tr><td>회수 기간 (보증금 포함 5,000만)</td><td class="num">약 47개월</td></tr>
+  </table>
+  <p>보증금은 나갈 때 돌아오는 돈이라 실제로 사라지는 돈(인테리어·집기)을 기준으로 보는 편이 현실적입니다. 두 숫자를 같이 적어 두면 나중에 헷갈리지 않습니다.</p>
+
+  <h3>③ 철수 기준: 안 될 때를 먼저 정한다</h3>
+  <p>숫자를 계산하는 진짜 이유는 "될 것 같다"를 확인하는 게 아니라 <b>안 되는 조건을 미리 정해 두는 것</b>입니다. 예: "6개월 안에 월 손님 300명을 못 넘으면 메뉴·가격을 재설계하고, 9개월에도 못 넘으면 재계약을 하지 않는다." 이 문장이 있으면 판단이 감정에서 분리됩니다.</p>
+
+  <h2>무료 계산기로 3분 만에 확인하기</h2>
+  <div class="card">
+    <h3>세 칸을 넣으면 하루 필요 손님 수가 바로 나옵니다</h3>
+    <p>가게 종류를 고르고 위 세 칸(고정비·객단가·변동비율)을 넣으면, 하루 필요 손님 수와 36개월 통장 잔액이 계산됩니다. 설치·회원가입·결제 없이 브라우저에서 바로 씁니다.</p>
+    <div class="cta">
+      <a class="btn" href="https://janus1209-luke.github.io/store-calculator/" rel="noopener" target="_blank">무료 손익분기 계산기 열기</a>
+      <a class="btn alt" href="../digital/">계산기·플래너 구성 보기</a>
+    </div>
+    <p class="small" style="margin:12px 0 0">계산기는 무료입니다. 값은 내 브라우저에서만 계산되고 서버에 저장되지 않습니다.</p>
+  </div>
+
+  <h2>계산기로 부족할 때 — 사업계획 파일</h2>
+  <p>무료 계산기는 <b>한 시점의 계산</b>에 강합니다. 그런데 은행·지원사업 제출용 계획서가 필요하거나, 초기 투자 회수까지 한 표로 봐야 하거나, 손님이 적은 달·많은 달을 나란히 비교해야 한다면 엑셀 모델이 편합니다.</p>
+  <p><a href="../digital/">디지털 키트</a>의 <b>가게 사업계획 계산기(shop-planner, $29)</b>는 다음을 한 파일에 담았습니다 — 36개월 현금흐름, 보수·기본·상향 시나리오, 손익분기·회수기간 자동 계산, 1페이지 계획서 초안(한국어·영어). HTML 파일 1개 + 사용법 PDF, 결제 후 즉시 다운로드입니다.</p>
+  <p class="small">계산기 하나로 충분하다면 사지 않으셔도 됩니다. 제출용 문서나 36개월 표가 필요할 때만 값어치가 있습니다. 사기 전에 <a href="../digital/">구성과 화면 미리보기</a>를 먼저 보세요.</p>
+
+  <h2>이 글의 기준과 한계</h2>
+  <ul>
+    <li>이 글은 일반적인 계산 방법을 설명하는 정보이며, 세무·법률·투자 조언이 아닙니다.</li>
+    <li>세율, 카드 수수료, 보증금·관리비 조건은 지역·업종·계약마다 다릅니다. <b>계약서·고지서·정산내역에 적힌 내 숫자</b>를 넣으세요.</li>
+    <li>이 글에는 업종 평균 객단가·평균 임대료 같은 <b>출처와 확인일이 없는 수치를 넣지 않았습니다.</b> 그런 숫자는 지역과 시점에 따라 크게 달라지고, 그대로 쓰면 계산이 틀어집니다.</li>
+    <li>본문의 모든 금액은 계산 방법을 보여 주기 위한 <b>가정값</b>이며 실제 시장 가격이 아닙니다.</li>
+  </ul>
+
+  <div class="card">
+    <h3>English summary</h3>
+    <p class="small" style="margin:0">Break-even in three boxes: monthly fixed cost, average spend per customer, and variable-cost ratio. Contribution per customer = spend × (1 − variable ratio); monthly break-even customers = fixed cost ÷ contribution; daily customers = monthly ÷ trading days. Worked example (illustrative): ₩3,000,000 fixed, ₩12,000 spend, 35% variable → ₩7,800 contribution → 385 customers a month → 15 a day over 26 trading days. Include your own salary in fixed costs, use your own menu mix for the average spend, and take the variable ratio from your real settlement data. Then test sensitivity, the payback period on fit-out, and write down your exit condition before you sign the lease. A free calculator is available at <a href="https://janus1209-luke.github.io/store-calculator/" rel="noopener" target="_blank">store-calculator</a>.</p>
+  </div>
+
+  <p class="small">마지막 확인 2026-12-16 · GearPick 가이드 · <a href="index.html">가이드 목록</a> · <a href="../digital/">디지털 키트</a></p>
+</article>
+</main>
+<footer><div class="wrap">
+  <p>GearPick · <a href="../">전체 카테고리로</a> · <a href="../guides/">가이드</a> · <a href="../digital/">디지털 키트</a> · <a href="../#disclosure">제휴 고지</a></p>
+  <p>이 글에는 제휴 링크가 없습니다. 방문 통계를 위해 Google 애널리틱스를 사용합니다.</p>
+</div></footer>
+</body>
+</html>

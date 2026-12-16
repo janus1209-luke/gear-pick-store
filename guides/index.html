@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XSVJ68ZNSJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XSVJ68ZNSJ');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>가이드 — 사기 전에 계산하는 글 · GearPick</title>
+<meta name="description" content="가게 창업 전 고정비·객단가·변동비율 세 칸으로 손익분기점을 계산하는 법. 무료 계산기로 바로 확인하고, 필요하면 사업계획 파일로 이어집니다. GearPick 가이드 1호.">
+<link rel="canonical" href="https://janus1209-luke.github.io/gear-pick-store/guides/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GearPick 가이드 — 사기 전에 계산하는 글">
+<meta property="og:description" content="가게 창업 전 고정비·객단가·변동비율 3칸으로 손익분기점 계산하기. 무료 계산기 체험 링크 포함.">
+<meta property="og:url" content="https://janus1209-luke.github.io/gear-pick-store/guides/">
+<style>
+:root{--bg:#f7f6f1;--surface:#fff;--surface2:#efeee6;--ink:#111614;--soft:#59605b;--line:#dedbd0;--accent:#14603f;--accent-soft:#e2f1e9;--gold:#9a5b05;--gold-soft:#fdf0d0;--radius:16px;--max:1120px}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0f0d;--surface:#141a17;--surface2:#1c2420;--ink:#eef2ef;--soft:#9aa69f;--line:#2a342f;--accent:#45d39a;--accent-soft:#0f2a20;--gold:#f0b64a;--gold-soft:#2c2109}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+img{max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;gap:18px;height:60px}
+.brand{font-weight:800;letter-spacing:-.02em;text-decoration:none;color:var(--ink);font-size:17px}
+.brand b{color:var(--accent)}
+.bar nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.bar nav a{font-size:13px;padding:6px 10px;border-radius:999px;text-decoration:none;color:var(--soft)}
+.bar nav a[aria-current]{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.head{padding:42px 0 10px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 10px}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.22;letter-spacing:-.03em;margin:0 0 14px}
+.lede{color:var(--soft);max-width:72ch;margin:0 0 18px}
+.facts{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:0 0 26px}
+.facts li{font-size:12.5px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--soft)}
+.list{display:grid;gap:16px;padding:0 0 40px}
+.post{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-decoration:none;color:inherit}
+.post:hover{border-color:var(--accent)}
+.post .no{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
+.post h2{font-size:21px;line-height:1.32;letter-spacing:-.02em;margin:6px 0 8px}
+.post p{margin:0 0 10px;color:var(--soft);font-size:14.5px}
+.post .meta{font-size:12.5px;color:var(--soft);margin:0}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:0 0 34px;font-size:13.5px;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:12.5px;color:var(--soft)}
+footer a{color:var(--soft)}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap bar-in">
+  <a class="brand" href="../">Gear<b>Pick</b></a>
+  <nav aria-label="카테고리"><a href="../tech/">테크·장비</a><a href="../home/">홈·리빙</a><a href="../beauty/">뷰티·건강</a><a href="../outdoor/">아웃도어·스포츠</a><a href="../digital/">디지털 키트</a><a href="../guides/" aria-current=page>가이드</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="head">
+    <p class="kicker">가이드 · Guides</p>
+    <h1>사기 전에 계산하는 글</h1>
+    <p class="lede">물건을 사기 전에, 가게를 열기 전에 먼저 계산하는 글을 씁니다. 광고 문구 대신 숫자와 확인일, 그리고 "이 경우엔 사지 마세요"를 함께 적습니다. 첫 글은 소상공인 창업 전 손익분기점 계산입니다.</p>
+    <ul class="facts"><li>1호 발행</li><li>2026-12-16 작성</li><li>무료 계산기 연결</li></ul>
+  </section>
+
+  <section class="list">
+    <a class="post" href="store-break-even-guide.html">
+      <span class="no">가이드 01</span>
+      <h2>가게·소상공인 창업 전 고정비·손익분기점 3칸으로 계산하는 법</h2>
+      <p>월 고정비, 객단가, 변동비율 — 세 숫자만 있으면 "하루에 손님이 몇 명 와야 남는지"가 나옵니다. 세 칸을 채우는 체크리스트, 계산 예시, 36개월 현금흐름과 철수 기준까지 한 번에 정리했습니다.</p>
+      <p class="meta">약 7분 · 무료 계산기로 바로 체험 · 마지막 확인 2026-12-16</p>
+    </a>
+  </section>
+
+  <div class="note">
+    이 페이지에는 쿠팡 파트너스 등 제휴 링크가 없습니다. <a href="../digital/">디지털 키트</a>는 GearPick이 직접 만든 유료 파일이고, 가이드에서 연결하는 무료 계산기는 회원가입·결제 없이 브라우저에서 쓰는 도구입니다. 글에 적은 숫자는 모두 출처가 있거나 "예시"라고 표시했습니다.
+  </div>
+</main>
+<footer><div class="wrap">
+  <p>GearPick · <a href="../">전체 카테고리로</a> · <a href="../digital/">디지털 키트</a> · <a href="../#disclosure">제휴 고지</a></p>
+  <p>방문 통계를 위해 Google 애널리틱스를 사용합니다.</p>
+</div></footer>
+</body>
+</html>

@@ -164,6 +164,9 @@ def load_catalog():
     new4_path = ROOT / "data/new-items-4.json"
     if new4_path.exists():
         new = new + json.loads(new4_path.read_text(encoding="utf-8"))
+    new5_path = ROOT / "data/new-items-5.json"
+    if new5_path.exists():
+        new = new + json.loads(new5_path.read_text(encoding="utf-8"))
     lows = legacy_market_lows()
     items = []
     for c in old:
@@ -410,7 +413,7 @@ def page(cat_key, items):
     cat = CATS[cat_key]
     nav = "".join(
         f'<a href="../{k}/" {"aria-current=page" if k == cat_key else ""}>{v["name"]}</a>'
-        for k, v in CATS.items())
+        for k, v in CATS.items()) + '<a href="../guides/">가이드</a>'
     subs = sorted({i.get("sub") or "" for i in items})
     chips = '<button type="button" data-filter="all" aria-pressed="true">전체</button>' + "".join(
         f'<button type="button" data-filter="{html.escape(s)}" aria-pressed="false">{html.escape(s)}</button>'
@@ -572,9 +575,10 @@ LANG_CSS = """
 
 def sitemap(items):
     from datetime import date
-    today = "2026-12-15"
+    today = "2026-12-16"
     urls = [("", "daily", "1.0"), ("tech/", "daily", "0.9"), ("home/", "daily", "0.9"),
-            ("beauty/", "daily", "0.9"), ("outdoor/", "daily", "0.9"), ("digital/", "weekly", "0.9")]
+            ("beauty/", "daily", "0.9"), ("outdoor/", "daily", "0.9"), ("digital/", "weekly", "0.9"),
+            ("guides/", "weekly", "0.8"), ("guides/store-break-even-guide.html", "monthly", "0.7")]
     rows = ["<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path, freq, prio in urls:
