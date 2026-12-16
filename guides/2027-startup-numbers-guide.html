@@ -85,6 +85,11 @@ table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:14px}
 th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
 th{background:var(--surface2);font-size:13px;font-weight:700}
 td.num{text-align:right;font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+table.notice td:first-child,table.notice th:first-child{width:38%}
+table.notice td:nth-child(2),table.notice th:nth-child(2){width:26%}
+table.notice td:nth-child(3),table.notice th:nth-child(3){width:24%}
+table.notice td:last-child,table.notice th:last-child{white-space:nowrap;width:1%}
+@media (max-width:600px){table{font-size:12.5px}th,td{padding:7px 8px}table.notice td:last-child,table.notice th:last-child{white-space:normal}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:20px 0}
 .card h3{margin-top:0}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
@@ -227,7 +232,7 @@ footer a{color:var(--soft)}
   <div class="warn"><b>예상 일정은 쓰지 않습니다.</b> "12월 말 공고 예정", "1월 초 접수" 같은 말은 기관이 공고문에 적기 전까지는 사실이 아닙니다. 아래 표는 <b>2026-12-16에 실제 공고문을 확인한 것</b>만 적었고, 확인된 공고가 없는 사업은 마감일을 비워 두었습니다. 합격을 보장하는 말도 쓰지 않습니다 — 선정은 기관의 평가로 정해집니다.</div>
 
   <h3>2026-12-16 기준, 원문이 확인되는 소상공인 공고</h3>
-  <table>
+  <table class="notice">
     <tr><th>공고</th><th>대상</th><th>신청기간·마감</th><th>원문</th></tr>
     <tr>
       <td>소상공인 경영안정 바우처 지원사업 시행 수정 공고<br><span class="small">중소벤처기업부 공고 제2026-673호 · 2026-12-15 · 사업자당 25만원 한도, 사용기한 2027-02-26</span></td>
