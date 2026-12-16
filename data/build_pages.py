@@ -223,6 +223,9 @@ def load_catalog():
                 it[field] = patch[field]
         if it["id"] in overrides:
             it["checked"] = CHECKED
+        # A card re-checked on a different day keeps its own date.
+        if patch.get("checked"):
+            it["checked"] = patch["checked"]
         it["rocket"] = bool(badges.get(it["id"]))
     retired = load_retired()
     kept = [it for it in items if it["id"] not in retired]
