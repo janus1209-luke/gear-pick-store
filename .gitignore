@@ -15,3 +15,6 @@ __pycache__/
 
 # Promo copy drafts (external posting is the user\x27s call) — not part of the site.
 promo-*.md
+
+# Internal operating playbook — lives in the private Drive folder, never public.
+CLAUDE_BRIEF.md

@@ -32,7 +32,6 @@ Consequences that shape every page here:
 /
 ├── index.html        The entire storefront: markup, CSS, JS, JSON-LD
 ├── README.md         This file
-├── CLAUDE_BRIEF.md   Handoff brief for continuing SEO, copy and template work
 └── deploy.sh         Publishes main → gh-pages (see Deploy below)
 ```
 
