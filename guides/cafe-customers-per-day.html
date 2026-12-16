@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- our own visits: open any page with ?noga=1 once. It sticks in localStorage and turns GA off on every page. -->
+<script>
+  try {
+    if (new URLSearchParams(location.search).get('noga') === '1') localStorage.setItem('noga', '1');
+    if (localStorage.getItem('noga') === '1') window['ga-disable-G-XSVJ68ZNSJ'] = true;
+  } catch (e) {}
+</script>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XSVJ68ZNSJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XSVJ68ZNSJ');
+</script>
+<!-- click events: buy_click · sample_open · coupang_click (same names as the free calculator) -->
+<script>
+  window.GP_PLACE = 'guide-cafe';
+  (function () {
+    function track(name, params) {
+      try { if (typeof gtag === 'function') gtag('event', name, params); } catch (e) {}
+    }
+    window.gpTrack = track;
+    function gumroadItem(href) {
+      var tail = String(href).split('/l/')[1] || '';
+      return tail.split('?')[0].split('/')[0] || String(href);
+    }
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (href.indexOf('gumroad.com') > -1) {
+        track('buy_click', { item: gumroadItem(href), place: window.GP_PLACE });
+        return;
+      }
+      if (/samples\/[^/]+\.pdf/i.test(href)) {
+        track('sample_open', { item: href.split('/').pop().split('?')[0], place: window.GP_PLACE });
+        return;
+      }
+      if (a.hasAttribute('data-affiliate-slot') || href.indexOf('link.coupang.com') > -1) {
+        track('coupang_click', { item: a.getAttribute('data-affiliate-slot') || 'coupang', place: window.GP_PLACE });
+      }
+    }, true);
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>카페 하루 손님 몇 명이면 남을까? 월세별 계산표 — GearPick 가이드</title>
+<meta name="description" content="월세 150만 원 카페라면 하루 29명이 본전, 사장이 월 200만 원을 가져가려면 52명입니다. 예시 숫자로 계산한 월세별 표와 내 가게 숫자로 바꾸는 법.">
+<link rel="canonical" href="https://janus1209-luke.github.io/gear-pick-store/guides/cafe-customers-per-day.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="카페 하루 손님 몇 명이면 남을까? 월세별 계산표">
+<meta property="og:description" content="월세 150만 원 카페라면 하루 29명이 본전, 사장이 월 200만 원을 가져가려면 52명입니다. 예시 숫자로 계산한 월세별 표와 내 가게 숫자로 바꾸는 법.">
+<meta property="og:url" content="https://janus1209-luke.github.io/gear-pick-store/guides/cafe-customers-per-day.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "카페 하루 손님 몇 명이면 남을까? 월세별 계산표", "description": "월세 150만 원 카페라면 하루 29명이 본전, 사장이 월 200만 원을 가져가려면 52명입니다. 예시 숫자로 계산한 월세별 표와 내 가게 숫자로 바꾸는 법.", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "inLanguage": "ko", "author": {"@type": "Organization", "name": "GearPick"}, "publisher": {"@type": "Organization", "name": "GearPick"}, "mainEntityOfPage": "https://janus1209-luke.github.io/gear-pick-store/guides/cafe-customers-per-day.html"}</script>
+<style>
+:root{--bg:#f7f6f1;--surface:#fff;--surface2:#efeee6;--ink:#111614;--soft:#59605b;--line:#dedbd0;--accent:#14603f;--accent-soft:#e2f1e9;--gold:#9a5b05;--gold-soft:#fdf0d0;--radius:16px;--max:1120px}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0f0d;--surface:#141a17;--surface2:#1c2420;--ink:#eef2ef;--soft:#9aa69f;--line:#2a342f;--accent:#45d39a;--accent-soft:#0f2a20;--gold:#f0b64a;--gold-soft:#2c2109}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;gap:18px;height:60px}
+.brand{font-weight:800;letter-spacing:-.02em;text-decoration:none;color:var(--ink);font-size:17px}
+.brand b{color:var(--accent)}
+.bar nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.bar nav a{font-size:13px;padding:6px 10px;border-radius:999px;text-decoration:none;color:var(--soft)}
+.bar nav a[aria-current]{background:var(--accent-soft);color:var(--accent);font-weight:700}
+article{max-width:760px;margin:0 auto;padding:36px 0 60px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 10px}
+h1{font-size:clamp(26px,4.2vw,38px);line-height:1.24;letter-spacing:-.03em;margin:0 0 14px}
+.lede{color:var(--soft);font-size:16.5px;margin:0 0 16px}
+.byline{font-size:12.5px;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:18px;margin:0 0 26px}
+h2{font-size:clamp(20px,2.6vw,25px);line-height:1.32;letter-spacing:-.02em;margin:38px 0 12px}
+h3{font-size:17px;margin:24px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:20px}
+li{margin:0 0 6px}
+.formula{background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0;font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.9;overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-size:13px;font-weight:700}
+td.num{text-align:right;font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:20px 0}
+.card h3{margin-top:0}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;background:var(--accent);color:#fff}
+.btn.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+@media (prefers-color-scheme:dark){.btn{color:#06130d}.btn.alt{color:var(--accent)}}
+.warn{border-left:3px solid var(--gold);background:var(--gold-soft);padding:12px 16px;border-radius:0 10px 10px 0;font-size:14px;margin:16px 0}
+.small{font-size:12.5px;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:12.5px;color:var(--soft)}
+footer a{color:var(--soft)}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap bar-in">
+  <a class="brand" href="../">Gear<b>Pick</b></a>
+  <nav aria-label="카테고리"><a href="../tech/">테크·장비</a><a href="../home/">홈·리빙</a><a href="../beauty/">뷰티·건강</a><a href="../outdoor/">아웃도어·스포츠</a><a href="../digital/">디지털 키트</a><a href="../guides/" aria-current=page>가이드</a></nav>
+</div></header>
+<main class="wrap">
+<article>
+  <p class="kicker">가이드 · 창업 계산</p>
+  <h1>카페, 하루 손님 몇 명이면 남을까?</h1>
+  <p class="lede">월세 150만 원에 다른 비용이 100만 원 드는 작은 카페를 예로 들면 <b>하루 29명이 본전</b>입니다. 사장이 가져가는 돈은 아직 0원입니다. 한 달에 200만 원을 가져가려면 <b>52명</b>이 필요합니다.</p>
+  <p class="byline">GearPick 가이드 · 작성 2026-12-17 · 약 3분</p>
+
+  <h2>월세별 하루 손님 수</h2>
+  <table>
+    <tr><th>월세</th><th>본전 (사장 몫 0원)</th><th>사장 몫 월 200만 원</th></tr>
+    <tr><td>150만 원</td><td class="num">29명</td><td class="num">52명</td></tr>
+    <tr><td>300만 원</td><td class="num">46명</td><td class="num">69명</td></tr>
+  </table>
+  <p>월세가 150만 원 오르면 손님이 매일 17명 더 와야 합니다. 비 오는 날과 한가한 평일까지 합친 평균입니다.</p>
+  <div class="warn">모든 숫자는 계산을 보여 주기 위한 <b>예시 가정</b>입니다. 카페 평균이 아닙니다. 소득세와 인테리어 비용, 대출 이자는 넣지 않았습니다.</div>
+
+  <h2>이렇게 계산했습니다</h2>
+  <h3>1. 손님 1명이 남기는 돈</h3>
+  <p>손님 한 명이 5,500원을 낸다고 보겠습니다. 이 가운데 500원은 손님에게 받은 부가세라서 먼저 뺍니다. 나머지 5,000원의 30%인 1,500원이 원두·우유·컵에, 낸 돈의 2%인 110원이 카드 수수료로 나간다고 보았습니다.</p>
+  <p class="small">실제로 내는 부가세는 재료를 살 때 낸 부가세 등을 빼고 정해지고, 과세 유형에 따라서도 다릅니다. 여기서는 간단히 500원을 모두 뺐습니다. 카드 수수료율도 가게 매출에 따라 다르니 내 조건을 확인하세요.</p>
+  <div class="formula">5,500원 − 500원 − 1,500원 − 110원 = 3,390원</div>
+  <h3>2. 매달 똑같이 나가는 돈</h3>
+  <p>월세 150만 원에 관리비, 전기, 인터넷 등을 100만 원으로 가정해 한 달 250만 원입니다. 전기료는 계절과 영업시간에 따라 크게 달라집니다. 직원 없이 사장 혼자 일하는 가게로 보았습니다.</p>
+  <h3>3. 하루 손님 수</h3>
+  <p>한 달에 26일 문을 연다고 보겠습니다.</p>
+  <div class="formula">2,500,000원 ÷ 3,390원 ÷ 26일 = 28.4명 → 29명<br>4,500,000원 ÷ 3,390원 ÷ 26일 = 51.1명 → 52명</div>
+  <p>두 번째 줄은 사장이 가져갈 200만 원을 더한 값입니다. 계약 전에는 이 숫자를 보세요. 본전만 맞추면 사장은 한 달 내내 일하고 가져가는 돈이 없습니다.</p>
+
+  <h2>손님이 쓰는 돈이 달라지면</h2>
+  <p>월세 150만 원, 사장 몫 200만 원은 그대로 두고 손님 한 명이 내는 돈만 바꿨습니다. 재료비는 똑같이 30%로 보았습니다.</p>
+  <table>
+    <tr><th>손님 1명이 내는 돈</th><th>남는 돈</th><th>하루 손님</th></tr>
+    <tr><td>4,400원</td><td class="num">2,712원</td><td class="num">64명</td></tr>
+    <tr><td>5,500원</td><td class="num">3,390원</td><td class="num">52명</td></tr>
+    <tr><td>6,600원</td><td class="num">4,068원</td><td class="num">43명</td></tr>
+  </table>
+  <p>한 명이 1,100원을 더 내면 하루 9명이 덜 와도 됩니다. 디저트를 함께 팔아 올린 금액이라면 재료비 비율이 달라지니 다시 계산해야 합니다.</p>
+
+  <h2>계약 전에 확인할 세 가지</h2>
+  <ul>
+    <li><b>혼자 만들 수 있는 양인가.</b> 하루 52명을 10시간에 나누면 한 시간에 5명꼴이지만, 손님은 점심과 출근 시간에 몰립니다.</li>
+    <li><b>그 자리에 그만큼 지나가는가.</b> 평일과 주말에 한 번씩, 비슷한 가게에 들어가는 손님을 한 시간만 세어 보세요.</li>
+    <li><b>한가한 달을 버틸 돈이 있는가.</b> 손님이 기준보다 적은 달에는 모자란 만큼 모아 둔 돈에서 나갑니다.</li>
+  </ul>
+
+  <div class="card">
+    <h3>내 가게 숫자로 바로 계산하기</h3>
+    <p>월세와 커피값만 바꿔도 하루 손님 수가 바로 나옵니다. 무료이고 가입하지 않아도 됩니다.</p>
+    <div class="cta"><a class="btn" href="https://janus1209-luke.github.io/store-calculator/?utm_source=guide-cafe&amp;utm_medium=store&amp;utm_campaign=guide" rel="noopener" target="_blank">창업계산기 열기</a></div>
+  </div>
+
+  <p class="small">이 글은 계산 방법을 설명하는 일반 정보이며 세무·투자 조언이 아닙니다. 더 자세한 방법은 <a href="store-break-even-guide.html">손익분기점 계산법</a>에 있습니다.</p>
+</article>
+</main>
+<footer><div class="wrap">
+  <p>GearPick · <a href="../">전체 카테고리로</a> · <a href="../guides/">가이드</a> · <a href="../digital/">디지털 키트</a> · <a href="../#disclosure">제휴 고지</a></p>
+  <p>이 글에는 제휴 링크가 없습니다. 창업계산기는 GearPick이 직접 만든 무료 도구이며, 계산기 안에서 GearPick의 유료 상품을 안내합니다. 방문 통계를 위해 Google 애널리틱스를 사용합니다.</p>
+</div></footer>
+</body>
+</html>
