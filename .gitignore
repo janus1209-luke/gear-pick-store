@@ -12,3 +12,6 @@ research-*.md
 # Python bytecode (build helpers)
 __pycache__/
 *.pyc
+
+# Promo copy drafts (external posting is the user\x27s call) — not part of the site.
+promo-*.md
