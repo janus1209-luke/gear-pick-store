@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<!-- our own visits: open any page with ?noga=1 once. It sticks in localStorage and turns GA off on every page. -->
+<script>
+  try {
+    if (new URLSearchParams(location.search).get('noga') === '1') localStorage.setItem('noga', '1');
+    if (localStorage.getItem('noga') === '1') window['ga-disable-G-XSVJ68ZNSJ'] = true;
+  } catch (e) {}
+</script>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XSVJ68ZNSJ"></script>
 <script>
@@ -8,6 +15,36 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-XSVJ68ZNSJ');
+</script>
+<!-- click events: buy_click · sample_open · coupang_click (same names as the free calculator) -->
+<script>
+  window.GP_PLACE = 'guide-robot-vacuum';
+  (function () {
+    function track(name, params) {
+      try { if (typeof gtag === 'function') gtag('event', name, params); } catch (e) {}
+    }
+    window.gpTrack = track;
+    function gumroadItem(href) {
+      var tail = String(href).split('/l/')[1] || '';
+      return tail.split('?')[0].split('/')[0] || String(href);
+    }
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (href.indexOf('gumroad.com') > -1) {
+        track('buy_click', { item: gumroadItem(href), place: window.GP_PLACE });
+        return;
+      }
+      if (/samples\/[^/]+\.pdf/i.test(href)) {
+        track('sample_open', { item: href.split('/').pop().split('?')[0], place: window.GP_PLACE });
+        return;
+      }
+      if (a.hasAttribute('data-affiliate-slot') || href.indexOf('link.coupang.com') > -1) {
+        track('coupang_click', { item: a.getAttribute('data-affiliate-slot') || 'coupang', place: window.GP_PLACE });
+      }
+    }, true);
+  })();
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">

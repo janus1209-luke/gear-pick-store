@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<!-- our own visits: open any page with ?noga=1 once. It sticks in localStorage and turns GA off on every page. -->
+<script>
+  try {
+    if (new URLSearchParams(location.search).get('noga') === '1') localStorage.setItem('noga', '1');
+    if (localStorage.getItem('noga') === '1') window['ga-disable-G-XSVJ68ZNSJ'] = true;
+  } catch (e) {}
+</script>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XSVJ68ZNSJ"></script>
 <script>
@@ -8,6 +15,36 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-XSVJ68ZNSJ');
+</script>
+<!-- click events: buy_click · sample_open · coupang_click (same names as the free calculator) -->
+<script>
+  window.GP_PLACE = 'digital';
+  (function () {
+    function track(name, params) {
+      try { if (typeof gtag === 'function') gtag('event', name, params); } catch (e) {}
+    }
+    window.gpTrack = track;
+    function gumroadItem(href) {
+      var tail = String(href).split('/l/')[1] || '';
+      return tail.split('?')[0].split('/')[0] || String(href);
+    }
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (href.indexOf('gumroad.com') > -1) {
+        track('buy_click', { item: gumroadItem(href), place: window.GP_PLACE });
+        return;
+      }
+      if (/samples\/[^/]+\.pdf/i.test(href)) {
+        track('sample_open', { item: href.split('/').pop().split('?')[0], place: window.GP_PLACE });
+        return;
+      }
+      if (a.hasAttribute('data-affiliate-slot') || href.indexOf('link.coupang.com') > -1) {
+        track('coupang_click', { item: a.getAttribute('data-affiliate-slot') || 'coupang', place: window.GP_PLACE });
+      }
+    }, true);
+  })();
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -76,6 +113,7 @@ h1{font-size:clamp(26px,4vw,40px);line-height:1.2;letter-spacing:-.03em;margin:0
 @media (prefers-color-scheme:dark){.btn{color:#06130d}}
 .btn:hover{filter:brightness(1.07)}
 .cta small{font-size:11.5px;color:var(--soft)}
+.instant{margin:-4px 0 18px;padding:10px 14px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;font-size:14px;color:var(--ink)}
 .note{margin:34px 0 0;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);font-size:13.5px;color:var(--soft)}
 .note b{color:var(--ink)}
 .note ol{margin:8px 0 0;padding-left:20px}
@@ -120,6 +158,7 @@ footer a{color:var(--soft)}
     <h1><span class="ko">사업계획서, 귀찮아서 미루고 있나요? 세 칸이면 계산이 끝납니다.</span><span class="en">Putting off your business plan? Three boxes and it is done.</span></h1>
     <p class="lede"><span class="ko">가게 종류를 고르고 세 칸만 채우면 하루 손님 몇 명이면 남는지 바로 나옵니다. 사업계획 계산기, 매출 FCST 엑셀, AI 업무 자동화 프롬프트 60개, 아웃도어 시즌 플래너 — 재고 없이 바로 내려받는 파일입니다. 결제하면 즉시 다운로드되고, 무료 계산기·무료 샘플로 먼저 확인할 수 있습니다.</span><span class="en">Pick a shop type, fill in three boxes, and you see how many customers you need to make money. Four kits and one bundle: a small shop planner, a revenue forecast model with three scenarios, 60 prompts for real office work, and a weekend planner for camping, MTB and golf. Pay on Gumroad with a card or PayPal and download at once, after trying the free calculator or a free sample. No subscription, no account, no stock.</span></p>
     <ul class="facts"><li><span class="ko">5개 상품</span><span class="en">4 kits + bundle</span></li><li><span class="ko">즉시 다운로드</span><span class="en">Instant download</span></li><li><span class="ko">무료 샘플</span><span class="en">Free samples</span></li><li><span class="ko">직접 만든 파일</span><span class="en">Made by us</span></li></ul>
+    <p class="instant"><b><span class="ko">결제하면 바로 내려받습니다. 배송을 기다릴 필요가 없습니다.</span><span class="en">Instant download, no shipping.</span></b></p>
   </section>
   <section class="grid">
       <article class="card" data-sub="키트" data-price="0" data-rank="0" data-name="가게 사업계획 계산기small shop business planner">
@@ -131,7 +170,7 @@ footer a{color:var(--soft)}
         <div class="price"><span class="now">$29</span><span class="low"><span class="ko">약 39,000원</span><span class="en">USD · card or PayPal</span></span><span class="gap"><span class="ko">즉시 다운로드</span><span class="en">Instant</span></span></div>
         <div class="cta">
           <a class="btn alt" href="https://janus1209-luke.github.io/store-calculator/" rel="noopener" target="_blank"><span class="ko">무료 계산기 먼저 써 보기</span><span class="en">Try the free calculator</span></a>
-          <a class="btn" href="https://janusphere2.gumroad.com/l/shop-planner" rel="noopener" target="_blank"><span class="ko">Gumroad에서 구매</span><span class="en">Buy on Gumroad</span></a>
+          <a class="btn" href="https://janusphere2.gumroad.com/l/shop-planner?utm_source=digital&amp;utm_medium=store&amp;utm_campaign=2027_plan" rel="noopener" target="_blank"><span class="ko">Gumroad에서 구매</span><span class="en">Buy on Gumroad</span></a>
           <small><span class="ko">결제 전 환불 정책 확인 · 무료 계산기 제공</span><span class="en">No refunds after download; defective files replaced or refunded</span></small>
         </div>
       </article>
@@ -144,7 +183,7 @@ footer a{color:var(--soft)}
         <div class="price"><span class="now">$15</span><span class="low"><span class="ko">약 20,500원</span><span class="en">USD · card or PayPal</span></span><span class="gap"><span class="ko">즉시 다운로드</span><span class="en">Instant</span></span></div>
         <div class="cta">
           <a class="btn alt" href="../samples/Finance_FCST_Sample.pdf" rel="noopener" target="_blank"><span class="ko">무료 샘플 먼저 보기</span><span class="en">Free sample first</span></a>
-          <a class="btn" href="https://janusphere2.gumroad.com/l/finance-fcst-kit" rel="noopener" target="_blank"><span class="ko">Gumroad에서 구매</span><span class="en">Buy on Gumroad</span></a>
+          <a class="btn" href="https://janusphere2.gumroad.com/l/finance-fcst-kit?utm_source=digital&amp;utm_medium=store&amp;utm_campaign=2027_plan" rel="noopener" target="_blank"><span class="ko">Gumroad에서 구매</span><span class="en">Buy on Gumroad</span></a>
           <small><span class="ko">결제 전 환불 정책 확인 · 무료 샘플 제공</span><span class="en">No refunds after download; defective files replaced or refunded</span></small>
         </div>
       </article>
@@ -157,7 +196,7 @@ footer a{color:var(--soft)}
         <div class="price"><span class="now">$19</span><span class="low"><span class="ko">약 26,000원</span><span class="en">USD · card or PayPal</span></span><span class="gap"><span class="ko">즉시 다운로드</span><span class="en">Instant</span></span></div>
         <div class="cta">
           <a class="btn alt" href="../samples/AI_Prompt_Kit_Sample.pdf" rel="noopener" target="_blank"><span class="ko">무료 샘플 먼저 보기</span><span class="en">Free sample first</span></a>
-          <a class="btn" href="https://janusphere2.gumroad.com/l/ai-prompt-kit" rel="noopener" target="_blank"><span class="ko">Gumroad에서 구매</span><span class="en">Buy on Gumroad</span></a>
+          <a class="btn" href="https://janusphere2.gumroad.com/l/ai-prompt-kit?utm_source=digital&amp;utm_medium=store&amp;utm_campaign=2027_plan" rel="noopener" target="_blank"><span class="ko">Gumroad에서 구매</span><span class="en">Buy on Gumroad</span></a>
           <small><span class="ko">결제 전 환불 정책 확인 · 무료 샘플 제공</span><span class="en">No refunds after download; defective files replaced or refunded</span></small>
         </div>
       </article>
@@ -170,7 +209,7 @@ footer a{color:var(--soft)}
         <div class="price"><span class="now">$15</span><span class="low"><span class="ko">약 20,500원</span><span class="en">USD · card or PayPal</span></span><span class="gap"><span class="ko">즉시 다운로드</span><span class="en">Instant</span></span></div>
         <div class="cta">
           <a class="btn alt" href="../samples/Outdoor_Planner_Sample.pdf" rel="noopener" target="_blank"><span class="ko">무료 샘플 먼저 보기</span><span class="en">Free sample first</span></a>
-          <a class="btn" href="https://janusphere2.gumroad.com/l/outdoor-planner" rel="noopener" target="_blank"><span class="ko">Gumroad에서 구매</span><span class="en">Buy on Gumroad</span></a>
+          <a class="btn" href="https://janusphere2.gumroad.com/l/outdoor-planner?utm_source=digital&amp;utm_medium=store&amp;utm_campaign=2027_plan" rel="noopener" target="_blank"><span class="ko">Gumroad에서 구매</span><span class="en">Buy on Gumroad</span></a>
           <small><span class="ko">결제 전 환불 정책 확인 · 무료 샘플 제공</span><span class="en">No refunds after download; defective files replaced or refunded</span></small>
         </div>
       </article>
@@ -183,7 +222,7 @@ footer a{color:var(--soft)}
         <div class="price"><span class="now">$49</span><span class="low"><span class="ko">약 65,500원 · 38,700원 절약</span><span class="en">USD · card or PayPal</span></span><span class="gap"><span class="ko">즉시 다운로드</span><span class="en">Instant</span></span></div>
         <div class="cta">
           <a class="btn alt" href="#preview"><span class="ko">무료 샘플·화면 먼저 보기</span><span class="en">See samples first</span></a>
-          <a class="btn" href="https://janusphere2.gumroad.com/l/all-in-one-bundle" rel="noopener" target="_blank"><span class="ko">Gumroad에서 구매</span><span class="en">Buy on Gumroad</span></a>
+          <a class="btn" href="https://janusphere2.gumroad.com/l/all-in-one-bundle?utm_source=digital&amp;utm_medium=store&amp;utm_campaign=2027_plan" rel="noopener" target="_blank"><span class="ko">Gumroad에서 구매</span><span class="en">Buy on Gumroad</span></a>
           <small><span class="ko">결제 전 환불 정책 확인 · 무료 샘플 제공</span><span class="en">No refunds after download; defective files replaced or refunded</span></small>
         </div>
       </article>

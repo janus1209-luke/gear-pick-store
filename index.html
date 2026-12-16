@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-lang="en" data-theme="auto">
 <head>
+<!-- our own visits: open any page with ?noga=1 once. It sticks in localStorage and turns GA off on every page. -->
+<script>
+  try {
+    if (new URLSearchParams(location.search).get('noga') === '1') localStorage.setItem('noga', '1');
+    if (localStorage.getItem('noga') === '1') window['ga-disable-G-XSVJ68ZNSJ'] = true;
+  } catch (e) {}
+</script>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XSVJ68ZNSJ"></script>
 <script>
@@ -8,6 +15,36 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-XSVJ68ZNSJ');
+</script>
+<!-- click events: buy_click · sample_open · coupang_click (same names as the free calculator) -->
+<script>
+  window.GP_PLACE = 'index';
+  (function () {
+    function track(name, params) {
+      try { if (typeof gtag === 'function') gtag('event', name, params); } catch (e) {}
+    }
+    window.gpTrack = track;
+    function gumroadItem(href) {
+      var tail = String(href).split('/l/')[1] || '';
+      return tail.split('?')[0].split('/')[0] || String(href);
+    }
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (href.indexOf('gumroad.com') > -1) {
+        track('buy_click', { item: gumroadItem(href), place: window.GP_PLACE });
+        return;
+      }
+      if (/samples\/[^/]+\.pdf/i.test(href)) {
+        track('sample_open', { item: href.split('/').pop().split('?')[0], place: window.GP_PLACE });
+        return;
+      }
+      if (a.hasAttribute('data-affiliate-slot') || href.indexOf('link.coupang.com') > -1) {
+        track('coupang_click', { item: a.getAttribute('data-affiliate-slot') || 'coupang', place: window.GP_PLACE });
+      }
+    }, true);
+  })();
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -2491,6 +2528,9 @@
   function openSample(key) {
     var url = SAMPLES[key];
     if (url) {
+      if (/\.pdf$/i.test(url) && window.gpTrack) {
+        window.gpTrack("sample_open", { item: url.split("/").pop(), place: window.GP_PLACE || "index" });
+      }
       window.open(url, "_blank", "noopener");
       return;
     }
@@ -2545,11 +2585,23 @@
     bundle: "https://janusphere2.gumroad.com/l/all-in-one-bundle"
   };
 
+  /* Gumroad campaign tags — the same three on every outbound checkout link. */
+  function withUtm(url) {
+    return url + "?utm_source=" + encodeURIComponent(window.GP_PLACE || "index") +
+      "&utm_medium=store&utm_campaign=2027_plan";
+  }
+
   checkoutBtn.addEventListener("click", function () {
     if (!consentCheck.checked) return;
     var url = CHECKOUT[consentKey];
     if (url) {
-      window.open(url, "_blank", "noopener");
+      if (window.gpTrack) {
+        window.gpTrack("buy_click", {
+          item: (url.split("/l/")[1] || url),
+          place: window.GP_PLACE || "index"
+        });
+      }
+      window.open(withUtm(url), "_blank", "noopener");
       consentDialog.close();
       return;
     }

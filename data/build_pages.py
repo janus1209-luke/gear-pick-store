@@ -296,6 +296,7 @@ footer a{color:var(--soft)}
 .guide h3{font-size:13px;margin:0 0 6px;color:var(--gold);letter-spacing:.02em}
 .guide p{margin:0;font-size:13px;color:var(--soft);line-height:1.6}
 .rocket{font-size:11px;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.instant{margin:-4px 0 18px;padding:10px 14px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;font-size:14px;color:var(--ink)}
 """
 
 JS = """
@@ -404,6 +405,62 @@ GA = """<!-- Google Analytics 4 -->
   gtag('config', 'G-XSVJ68ZNSJ');
 </script>
 """
+
+# --- Our own visits off, and the three click events --------------------------
+# Open any page with ?noga=1 once: the flag sticks in localStorage and every page
+# reads it before the GA tag loads. Both sites share the github.io origin, so one
+# visit covers the store and the free calculator.
+NOGA = """<!-- our own visits: open any page with ?noga=1 once. It sticks in localStorage and turns GA off on every page. -->
+<script>
+  try {
+    if (new URLSearchParams(location.search).get('noga') === '1') localStorage.setItem('noga', '1');
+    if (localStorage.getItem('noga') === '1') window['ga-disable-G-XSVJ68ZNSJ'] = true;
+  } catch (e) {}
+</script>
+"""
+
+# Event names and parameters are the same as the free calculator's:
+#   buy_click     Gumroad button   {item, place}
+#   sample_open   free sample PDF  {item, place}
+#   coupang_click Coupang button   {item, place}
+EVENTS_TPL = """<!-- click events: buy_click · sample_open · coupang_click (same names as the free calculator) -->
+<script>
+  window.GP_PLACE = '%(place)s';
+  (function () {
+    function track(name, params) {
+      try { if (typeof gtag === 'function') gtag('event', name, params); } catch (e) {}
+    }
+    window.gpTrack = track;
+    function gumroadItem(href) {
+      var tail = String(href).split('/l/')[1] || '';
+      return tail.split('?')[0].split('/')[0] || String(href);
+    }
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (href.indexOf('gumroad.com') > -1) {
+        track('buy_click', { item: gumroadItem(href), place: window.GP_PLACE });
+        return;
+      }
+      if (/samples\/[^/]+\.pdf/i.test(href)) {
+        track('sample_open', { item: href.split('/').pop().split('?')[0], place: window.GP_PLACE });
+        return;
+      }
+      if (a.hasAttribute('data-affiliate-slot') || href.indexOf('link.coupang.com') > -1) {
+        track('coupang_click', { item: a.getAttribute('data-affiliate-slot') || 'coupang', place: window.GP_PLACE });
+      }
+    }, true);
+  })();
+</script>
+"""
+
+UTM = "?utm_source=%(place)s&amp;utm_medium=store&amp;utm_campaign=2027_plan"
+
+
+def analytics(place):
+    """GA tag with the opt-out script before it and the event listeners after it."""
+    return NOGA + GA + (EVENTS_TPL % {"place": place})
 GA_NOTE_KO = "<p>방문 통계를 위해 Google 애널리틱스를 사용합니다.</p>"
 GA_NOTE_KOR = ('<p><span class="ko">방문 통계를 위해 Google 애널리틱스를 사용합니다.</span>'
                '<span class="en">We use Google Analytics for visitor statistics.</span></p>')
@@ -424,7 +481,7 @@ def page(cat_key, items):
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
-{GA}
+{analytics(cat_key)}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>{html.escape(title)}</title>
@@ -495,7 +552,7 @@ def digital_page():
         <p class="verdict en">{html.escape(k['desc_en'])}</p>
         <div class="price"><span class="now">{html.escape(k['price'])}</span><span class="low"><span class="ko">{html.escape(k['krw'])}</span><span class="en">USD · card or PayPal</span></span><span class="gap"><span class="ko">즉시 다운로드</span><span class="en">Instant</span></span></div>
         <div class="cta">
-          <a class="btn" href="{k['url']}" rel="noopener" target="_blank"><span class="ko">Gumroad에서 구매</span><span class="en">Buy on Gumroad</span></a>
+          <a class="btn" href="{k['url']}{UTM % {'place': 'digital'}}" rel="noopener" target="_blank"><span class="ko">Gumroad에서 구매</span><span class="en">Buy on Gumroad</span></a>
           <small><span class="ko">결제 전 환불 정책 확인 · 무료 샘플 제공</span><span class="en">No refunds after download; defective files replaced or refunded</span></small>
         </div>
       </article>""")
@@ -518,7 +575,7 @@ def digital_page():
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
-{GA}
+{analytics("digital")}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Digital kits · 디지털 키트 — GearPick</title>
@@ -545,6 +602,7 @@ def digital_page():
     <h1><span class="ko">{html.escape(cat['title'])}</span><span class="en">Zero stock, zero returns — files you download in a minute</span></h1>
     <p class="lede"><span class="ko">{html.escape(cat['lede'])}</span><span class="en">Four files we made ourselves: a revenue forecast model with three scenarios, 60 prompts for real office work, and a weekend planner for camping, MTB and golf. Pay on Gumroad with a card or PayPal, download at once, and read a free sample before you pay. No subscription, no account, no stock.</span></p>
     <ul class="facts"><li><span class="ko">4개 상품</span><span class="en">4 products</span></li><li><span class="ko">즉시 다운로드</span><span class="en">Instant download</span></li><li><span class="ko">무료 샘플</span><span class="en">Free samples</span></li><li><span class="ko">직접 만든 파일</span><span class="en">Made by us</span></li></ul>
+    <p class="instant"><b><span class="ko">결제하면 바로 내려받습니다. 배송을 기다릴 필요가 없습니다.</span><span class="en">Instant download, no shipping.</span></b></p>
   </section>
   <section class="grid">
 {chr(10).join(cards)}
