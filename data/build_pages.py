@@ -82,6 +82,14 @@ KITS = [
 
 DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
 
+# /rx/ "귀찮음 처방전" — companion free tool, one line under the top notice.
+# index.html is hand-maintained and carries the bilingual (EN/KO) version;
+# the generated Korean pages use this snippet so a rebuild keeps the link.
+RX_URL = "https://janus1209-luke.github.io/rx/"
+RX_STRIP = (f'<div class="rx-strip"><div class="wrap">'
+            f'<a href="{RX_URL}"><b>귀찮음 처방전</b> — 미루던 일 하나, 오늘 끝내는 방법 →</a>'
+            f'</div></div>')
+
 
 SUBS = {
     "tech-usbc-charger-140w": "충전",
@@ -288,6 +296,11 @@ footer a{color:var(--soft)}
 .top-disclosure{background:var(--gold-soft);border-bottom:1px solid color-mix(in srgb,var(--gold) 38%,transparent);font-size:12.5px;line-height:1.5;color:var(--ink)}
 .top-disclosure .wrap{padding-top:10px;padding-bottom:10px}
 .top-disclosure p{margin:0}
+.rx-strip{background:var(--accent-soft);border-bottom:1px solid color-mix(in srgb,var(--accent) 28%,transparent);font-size:13px;line-height:1.5;color:var(--ink)}
+.rx-strip .wrap{padding-top:8px;padding-bottom:8px;text-align:center}
+.rx-strip a{color:var(--ink);text-decoration:none;font-weight:600}
+.rx-strip a:hover{text-decoration:underline}
+.rx-strip b{color:var(--accent);font-weight:800}
 .hide{display:none!important}
 .guides{margin:22px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
 .guides h2{font-size:15px;letter-spacing:-.01em;margin:0 0 12px;color:var(--ink)}
@@ -491,6 +504,7 @@ def page(cat_key, items):
 </head>
 <body>
 <div class="top-disclosure" role="note" aria-label="제휴 고지"><div class="wrap"><p><b>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b></p></div></div>
+{RX_STRIP}
 <header class="bar"><div class="wrap bar-in">
   <a class="brand" href="../">Gear<b>Pick</b></a>
   <nav aria-label="카테고리">{nav}</nav>

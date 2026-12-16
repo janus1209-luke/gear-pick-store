@@ -159,6 +159,17 @@
   .top-disclosure p{margin:0}
   .top-disclosure b{font-weight:800}
 
+  /* companion free tool — /rx/ "귀찮음 처방전", one line at the top */
+  .rx-strip{
+    background:var(--accent-soft);
+    border-bottom:1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    font-size:13px; line-height:1.5; color:var(--ink);
+  }
+  .rx-strip .wrap{padding-top:8px; padding-bottom:8px; text-align:center}
+  .rx-strip a{color:var(--ink); text-decoration:none; font-weight:600}
+  .rx-strip a:hover{text-decoration:underline; text-underline-offset:3px}
+  .rx-strip b{color:var(--accent); font-weight:800}
+
   .skip{position:absolute; left:-9999px; top:0; background:var(--accent); color:var(--accent-ink); padding:10px 16px; z-index:100}
   .skip:focus{left:12px; top:12px}
 
@@ -561,6 +572,13 @@
 </div>
 
 <a class="skip" href="#main"><span class="lang-en">Skip to content</span><span class="lang-ko">본문으로 바로가기</span></a>
+
+<!-- companion free tool: /rx/ "귀찮음 처방전" — one line at the top -->
+<div class="rx-strip">
+  <div class="wrap">
+    <a href="https://janus1209-luke.github.io/rx/"><span class="lang-en"><b>귀찮음 처방전</b> (Annoyance Prescription) — one thing you keep putting off, finished today →</span><span class="lang-ko"><b>귀찮음 처방전</b> — 미루던 일 하나, 오늘 끝내는 방법 →</span></a>
+  </div>
+</div>
 
 <header class="site-header">
   <div class="wrap header-in">
