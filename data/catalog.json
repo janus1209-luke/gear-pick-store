@@ -1190,10 +1190,6 @@
   "whyNow": "다나와 최저가와의 차이가 3%대로 좁아졌습니다(8차 확인 때는 12%였습니다). 그래도 같은 색상 기준으로 쿠팡이 가장 낮고, 이 가격대에서 '한 버튼'은 카누 정도가 남았습니다.",
   "checked": "2026-12-16",
   "legacy": false,
-  "fitLink": {
-   "href": "../guides/heavy-food-to-door.html",
-   "label": "이 머신에 맞는 캡슐 보기"
-  },
   "rocket": false
  },
  {
@@ -1230,10 +1226,6 @@
   "whyNow": "다나와 최저가와 차이가 1%대라 '지금이라서 싸다'고는 말하지 않습니다. 대신 배송이 가장 빠르고 후기가 가장 많은 쪽이라, 고민을 줄이는 선택입니다.",
   "checked": "2026-12-16",
   "legacy": false,
-  "fitLink": {
-   "href": "../guides/heavy-food-to-door.html",
-   "label": "이 머신에 맞는 캡슐 보기"
-  },
   "rocket": true
  },
  {
